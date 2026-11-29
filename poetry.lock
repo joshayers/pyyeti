@@ -206,6 +206,19 @@ files = [
 dev = ["freezegun (>=1.0,<2.0)", "jinja2 (>=3.0)", "pytest (>=6.0)", "pytest-cov", "pytz", "setuptools", "tzdata ; sys_platform == \"win32\""]
 
 [[package]]
+name = "backports-strenum"
+version = "1.3.1"
+description = "Base class for creating enumerated constants that are also subclasses of str"
+optional = true
+python-versions = ">=3.8.6,<3.11"
+groups = ["main"]
+markers = "python_version == \"3.10\" and extra == \"gpu\""
+files = [
+    {file = "backports_strenum-1.3.1-py3-none-any.whl", hash = "sha256:cdcfe36dc897e2615dc793b7d3097f54d359918fc448754a517e6f23044ccf83"},
+    {file = "backports_strenum-1.3.1.tar.gz", hash = "sha256:77c52407342898497714f0596e86188bb7084f89063226f4ba66863482f42414"},
+]
+
+[[package]]
 name = "beautifulsoup4"
 version = "4.15.0"
 description = "Screen-scraping library"
@@ -777,7 +790,7 @@ description = "Python library for calculating contours of 2D quadrilateral grids
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
-markers = "python_version == \"3.11\""
+markers = "python_version == \"3.11\" or python_version >= \"3.14\""
 files = [
     {file = "contourpy-1.3.3-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:709a48ef9a690e1343202916450bc48b9e51c049b089c7f79a267b46cffcdaa1"},
     {file = "contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:23416f38bfd74d5d28ab8429cc4d63fa67d5068bd711a85edb1c3fb0c3e2f381"},
@@ -870,7 +883,7 @@ description = "Python library for calculating contours of 2D quadrilateral grids
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
-markers = "python_version >= \"3.12\""
+markers = "python_version <= \"3.14\" and python_version >= \"3.12\""
 files = [
     {file = "contourpy-1.4.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:186ba929df36d61b6127da2e89cd1357e4cb79aca647381ab1a6feb0b152877b"},
     {file = "contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8"},
@@ -1223,6 +1236,399 @@ files = [
 ]
 
 [[package]]
+name = "cuda-bindings"
+version = "13.4.4"
+description = "Python bindings for CUDA"
+optional = true
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "python_version == \"3.10\" and extra == \"gpu\""
+files = [
+    {file = "cuda_bindings-13.4.4-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:90f85a00fc89dd4a8f7c4beb0a2f3f788b845c8496fe84adc1217830206db9e0"},
+    {file = "cuda_bindings-13.4.4-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:85d961133658fff3167cfcf69de1beac8e46453c15fd4bcaa4a96d3ef1110c69"},
+    {file = "cuda_bindings-13.4.4-cp310-cp310-win_amd64.whl", hash = "sha256:87899d738c2c093821b8306e96585fbceb3a9d69a1e1598b9e4639aabf9548ce"},
+    {file = "cuda_bindings-13.4.4-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b8b2e4235b552edb42cdbe39de7a9259ceec631e21c7344b76177db9cc6c58b4"},
+    {file = "cuda_bindings-13.4.4-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e1cef1eaf5a08cc3bf3675ca9d3f97f3fc7085998556c848b4053e74ba4ba392"},
+    {file = "cuda_bindings-13.4.4-cp311-cp311-win_amd64.whl", hash = "sha256:93ad74e8181a89e7886be9d06414a772701081c9edcf6c84d9fc1ccda50f6767"},
+    {file = "cuda_bindings-13.4.4-cp311-cp311-win_arm64.whl", hash = "sha256:0d714d5a85174530b58b39a8e06664ebc6296e62a90d66b0b2eb4dbdfaaabe5b"},
+    {file = "cuda_bindings-13.4.4-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b346bfe1dda49537537c06cc4727b2210d949d8aee883cb591bca46581629d00"},
+    {file = "cuda_bindings-13.4.4-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:433efa31e33c2868621b5f6036bd3bf5de9c45c5546cb1361a5f6ff3415b8bb5"},
+    {file = "cuda_bindings-13.4.4-cp312-cp312-win_amd64.whl", hash = "sha256:db0cdac6a8d8bd72f3dcb755ad4fcc904e0bd75a30091422fedbcfa9fc06b09a"},
+    {file = "cuda_bindings-13.4.4-cp312-cp312-win_arm64.whl", hash = "sha256:f8ac692e0377c51d0bda32ae6782caafa007a5de171571ac844e616391c89a16"},
+    {file = "cuda_bindings-13.4.4-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0c3f4cc887eac0d5edb5d7396cc78b336bee151a97e2ba7acf59e8b9380132d0"},
+    {file = "cuda_bindings-13.4.4-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5d6adc44f098472d8ac2d6211923eea6081830521852dc77f8c9237bf9320a59"},
+    {file = "cuda_bindings-13.4.4-cp313-cp313-win_amd64.whl", hash = "sha256:978927d7b911e80fa5a7308284c39c79b1182c48f47ed62717fc7f5c22f6ded4"},
+    {file = "cuda_bindings-13.4.4-cp313-cp313-win_arm64.whl", hash = "sha256:f5bf66473514863aeede6cdefd887e6e22d74dbbac0933cd166ab4498935d04e"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:4a429132f06d0c3a853aa419aabe4c0a7bfc3f3886fb4c336d81729f63754d31"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:680e70dcb8b61fdae16d3bb4876c41d55aadc9fe8b3825ea567f2f2c85606b0a"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314-win_amd64.whl", hash = "sha256:a8109e8ca1e40b666fc94d7bc4a172dfb99746a7d3fd933ee17b3f36f48f24ab"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314-win_arm64.whl", hash = "sha256:939d2672199048649fd2118e4df9df770a517711e50d25c05f880f3606b78142"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:03a8fd2a25530dbae26ecd4462d418156028e35b3f3b081440ff6368506e10eb"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0ce9208c7cf03a947ac11553b08ee2fca594ac63d34360639a9060980f546a62"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314t-win_amd64.whl", hash = "sha256:76dafd37ff5191f183ea9c1d981f7bb541df5c0bec502bcc4cc84a3eea706b40"},
+    {file = "cuda_bindings-13.4.4-cp314-cp314t-win_arm64.whl", hash = "sha256:caba27cd9a5f910aaadb54878f52ad91be1abbe3b3cfb955c999709c1a1798b0"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:50bc70ef3b225f4794f5b374773629836bbfdf4a21fc975ac25e7daad67494b8"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6781fe08ed5f4b5163a3c6577e079bc28955811382d35995c916bf052ee0994e"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315-win_amd64.whl", hash = "sha256:cc8f35176be380fa241dfe9b8583a16db9c4b043fecb4b2932898e1699e5a0fb"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315-win_arm64.whl", hash = "sha256:cc1acee5720dbe077777fe540eee84ec4547286bbed3cba24d1c764d4b930317"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a4c97f8430d7f7c4a4d0f245510d26647dd81ea3fc65941f7a815ad395cbc30e"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:baa0f5f1f9a05032e7deb97051e85aa18b4e3c6db914f1c813bb2f02e5c72db4"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315t-win_amd64.whl", hash = "sha256:d9e00ee968781e06ab09f8c87f75586f04829988d66b4a0d6efbccfd03576b71"},
+    {file = "cuda_bindings-13.4.4-cp315-cp315t-win_arm64.whl", hash = "sha256:787936778fb69a66afa5d7769086640cbf938a3b83f2b8171174a46d115e87ce"},
+]
+
+[package.dependencies]
+cuda-pathfinder = ">=1.4.2"
+cuda-toolkit = [
+    {version = "==13.*", extras = ["nvfatbin", "nvjitlink", "nvrtc", "nvvm"], optional = true, markers = "extra == \"all\""},
+    {version = "==13.*", optional = true, markers = "extra == \"all\""},
+    {version = "==13.*", extras = ["cufile"], optional = true, markers = "sys_platform == \"linux\" and extra == \"all\""},
+]
+nvidia-cudla = {version = "==13.*", optional = true, markers = "platform_system == \"Linux\" and platform_machine == \"aarch64\" and extra == \"all\""}
+
+[package.extras]
+all = ["cuda-toolkit (==13.*)", "cuda-toolkit[cufile] (==13.*) ; sys_platform == \"linux\"", "cuda-toolkit[nvfatbin,nvjitlink,nvrtc,nvvm] (==13.*)", "nvidia-cudla (==13.*) ; platform_system == \"Linux\" and platform_machine == \"aarch64\""]
+
+[[package]]
+name = "cuda-bindings"
+version = "13.5.0"
+description = "Python bindings for CUDA"
+optional = true
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version >= \"3.11\" and extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:71c15ed97099a8ef416515d80ddd10770e0f6339234e16855a526d2896516631"},
+    {file = "cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:08b7e8d674c3266facb00453a7e34ea7d3ea965c2f594bb728f269f45f39fbe2"},
+    {file = "cuda_bindings-13.5.0-cp311-cp311-win_amd64.whl", hash = "sha256:0d7a5d92be00b2a618fd7c62482f6c69584fd5ac498193b236600810d7ebaf74"},
+    {file = "cuda_bindings-13.5.0-cp311-cp311-win_arm64.whl", hash = "sha256:4d850299e6ba1ca9caec78b3d87b6b7590ed1d6c9a404272798f40b1e19e3f24"},
+    {file = "cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:40eadfad6ae1554f8c1aa456620a85a49a275fc902f2c6dd93ee8c488b2c5e9f"},
+    {file = "cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a46a8cc84112d769d0f57bf3ae3fedc115cf09348f14da85a1a8200968b6f262"},
+    {file = "cuda_bindings-13.5.0-cp312-cp312-win_amd64.whl", hash = "sha256:2e8d562f928fe0bb254b1ade02133f9f6bc5e395efd2f1fbdb8533d64bf16e1f"},
+    {file = "cuda_bindings-13.5.0-cp312-cp312-win_arm64.whl", hash = "sha256:64d9c337209736eadc807a36925f11528a4815fed9869df77f259bc9341bc1e1"},
+    {file = "cuda_bindings-13.5.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cf525b2c2113fdfd2b10899a3e5d280520e970aa13c6ca021e83d9d02f895ed1"},
+    {file = "cuda_bindings-13.5.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d47b6f6d0398f97c82e2525eefb02e7252848e48c902824f6a6b6467a5902894"},
+    {file = "cuda_bindings-13.5.0-cp313-cp313-win_amd64.whl", hash = "sha256:da463a68cfc0702639f4c09098581cd617284d26c905455b4aae13649ebf2cef"},
+    {file = "cuda_bindings-13.5.0-cp313-cp313-win_arm64.whl", hash = "sha256:9046ec1bfeb2dc0ed656f0c5a11787d2c9cfda9d2c8806ebf353456abd638b16"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:da7fafa0eb222b980dc931281d1b53f822c34efb33e72ae14b0e1ce216232afd"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:99746f2928150042191edf7952323bb22e8f104f7bcee787bd7e2001a8bba70b"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314-win_amd64.whl", hash = "sha256:2dbc7f6148fd1a66b49bf8465b78f155535eaaa344cd7675e94dd2a997892175"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314-win_arm64.whl", hash = "sha256:81b3bb88206439c51b6b6de4fa3c5f9cfbb1d705cd4fa586dc6197e53c8adc52"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:643ed0f6aae2bec657a7ad8872a62912178c28e94bb533ce60dbc46c1c0950dc"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9b69fdaa27b1f69746bb23b7fa6a458c88dffcb4d7cf27062ad2f1b6245a18c0"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314t-win_amd64.whl", hash = "sha256:8634b0c407655ef6e5a51ce6073c2dac5dfdc3e13a3169ea41491138513071f7"},
+    {file = "cuda_bindings-13.5.0-cp314-cp314t-win_arm64.whl", hash = "sha256:580a2cde3a1259086420b5d5339914f408c4ef7fa4d5cfdfe057abfdbf2b134a"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:92baf83790a1c7f33cce41d89d7e4b5bea67d683f08007c781d88d5e55a9cb33"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:991ace38a09fc664228209fd023d1394f5209aeee4728f14c1f7647908cb5a70"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315-win_amd64.whl", hash = "sha256:190553fd300936e14cd4a8c64c1127a301a99e64b31c77fb825cd1d9eee677aa"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315-win_arm64.whl", hash = "sha256:dc1e7af961296aec608ff5ea79144c4c6284ca71fc41a8c09424c32171361987"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f1faaea572a382e903d8bfe2a066de2879d04775198c0fb28f3791bf1221b8a1"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fb26fb0532d9bb0f5d5469493530c71fe6dce8614e20006beaa546408a97e4bc"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315t-win_amd64.whl", hash = "sha256:a290fb4db7382bb3cfbc4485e5aa2f631f3a2f838c5d15bc00be743456e47722"},
+    {file = "cuda_bindings-13.5.0-cp315-cp315t-win_arm64.whl", hash = "sha256:f812952466b140cb13a756d2e38709b6f6cc32afcf9ec6d16708afd8b165ff98"},
+]
+
+[package.dependencies]
+cuda-pathfinder = ">=1.4.2"
+cuda-toolkit = [
+    {version = "==13.*", extras = ["nvfatbin", "nvjitlink", "nvrtc", "nvvm"], optional = true, markers = "extra == \"all\""},
+    {version = "==13.*", optional = true, markers = "extra == \"all\""},
+    {version = "==13.*", extras = ["cufile"], optional = true, markers = "sys_platform == \"linux\" and extra == \"all\""},
+]
+nvidia-cudla = {version = "==13.*", optional = true, markers = "platform_system == \"Linux\" and platform_machine == \"aarch64\" and extra == \"all\""}
+
+[package.extras]
+all = ["cuda-toolkit (==13.*)", "cuda-toolkit[cufile] (==13.*) ; sys_platform == \"linux\"", "cuda-toolkit[nvfatbin,nvjitlink,nvrtc,nvvm] (==13.*)", "nvidia-cudla (==13.*) ; platform_system == \"Linux\" and platform_machine == \"aarch64\""]
+
+[[package]]
+name = "cuda-core"
+version = "1.2.2"
+description = "cuda.core: pythonic CUDA module"
+optional = true
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "python_version == \"3.10\" and extra == \"gpu\""
+files = [
+    {file = "cuda_core-1.2.2-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3f68e5659cbda6b7d6271a63299778386a8836b99a91061619545163fd15f569"},
+    {file = "cuda_core-1.2.2-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2e73547ea81ba0de8af9b48b17da86045735b7d5003251b001553c4eb83c9ebd"},
+    {file = "cuda_core-1.2.2-cp310-cp310-win_amd64.whl", hash = "sha256:c8beec95e3db7bca7b45e4c612a233414de658cf2175116e3c1627750398799f"},
+    {file = "cuda_core-1.2.2-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:50f2d3e484f50dd7ceaf34e2107aafdf3b7cbcacd73ae38889ca6e477ca3ad5b"},
+    {file = "cuda_core-1.2.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:55a0ea9e590e54e696f04f20b037f52dbac3af09bce0039602324cd4151daab9"},
+    {file = "cuda_core-1.2.2-cp311-cp311-win_amd64.whl", hash = "sha256:3c31e986bcaecb221ef520020f50ba4650d2a2de51fd1f88cffb1df55176d98a"},
+    {file = "cuda_core-1.2.2-cp311-cp311-win_arm64.whl", hash = "sha256:e0f70cde75b11a2de47cebf17b3479442dea02aae9cc43957175dcdfd5680e5c"},
+    {file = "cuda_core-1.2.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:29f0b14a513374e47c6bbd7f1185d735a9a8c3573abf8da4e836805c3d6c7d82"},
+    {file = "cuda_core-1.2.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0b299eee52edece08b77428cfc22b33b29be1bc69c42878d2e6114031eac17e6"},
+    {file = "cuda_core-1.2.2-cp312-cp312-win_amd64.whl", hash = "sha256:d4e6aebf81ade4dd5cf8e2dcf3af25567921bb9439af051f1c2b250f0185d21b"},
+    {file = "cuda_core-1.2.2-cp312-cp312-win_arm64.whl", hash = "sha256:c06a0cdbaba040833cff49f0671d5fe2465d553b839b65967e5f25065b5a8847"},
+    {file = "cuda_core-1.2.2-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1094bb311722d3dde862235645244451f39f07f34ce310b894d3f02d0acafbb0"},
+    {file = "cuda_core-1.2.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:365baf1e7ac2227f3d847dd83f0cdc75b7d05fa7580f2926e05caca56cea8ea3"},
+    {file = "cuda_core-1.2.2-cp313-cp313-win_amd64.whl", hash = "sha256:4f346d42c8df86aa75d76f2d41c01efff719cb55beb7b02bbdadf19f9eee3901"},
+    {file = "cuda_core-1.2.2-cp313-cp313-win_arm64.whl", hash = "sha256:f43ebc01ed8143d2fc7a2ae5bec1c64f96b35d72f55f728198ded869605bcbfd"},
+    {file = "cuda_core-1.2.2-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7911da1a70e9d6b115db16f4995c4c00b9bb18457e4e5145b3ff27aa4dc291cd"},
+    {file = "cuda_core-1.2.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5fd8ac1b7138babe1dc5476650aaab54810292885e5db9e18808ba616f4ccdce"},
+    {file = "cuda_core-1.2.2-cp314-cp314-win_amd64.whl", hash = "sha256:aba19b094d58931142a890b22b5cdd3ce4568a23b737da42b42cf6c1dcd859f6"},
+    {file = "cuda_core-1.2.2-cp314-cp314-win_arm64.whl", hash = "sha256:9ef12d40b381dfb098b444285ccdcda4492e6c062d120e315b24029c8c09e445"},
+    {file = "cuda_core-1.2.2-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:202679860274849e0fd61ecb8390286555ec764f0772db7ccc7768cfc1406d6c"},
+    {file = "cuda_core-1.2.2-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e833404527908776bc46991484f825dede7df7e9bca544334a292e845c794eb8"},
+    {file = "cuda_core-1.2.2-cp314-cp314t-win_amd64.whl", hash = "sha256:25dc19a7e3cfb1cb0a602361141a62c2b48771ac649e2e4ea9e16266c2ffb51d"},
+    {file = "cuda_core-1.2.2-cp314-cp314t-win_arm64.whl", hash = "sha256:287a6f19c2fdec64242dcc49605b95bb2b9432374ab33b632374c8dc1bfefe7b"},
+    {file = "cuda_core-1.2.2-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:112fd0fe6f190580f05dcf47d8e74aa664cfac9232c47520b6b10a5dd6873c96"},
+    {file = "cuda_core-1.2.2-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4c093f2b5a952e6a8150d5420ef46241707f8a8d6821a3e6fa23e22019d95e50"},
+    {file = "cuda_core-1.2.2-cp315-cp315-win_amd64.whl", hash = "sha256:b025faca9b6d4a78d03a3d54f2fefddc087383213665b0b43df379460d6b8e53"},
+    {file = "cuda_core-1.2.2-cp315-cp315-win_arm64.whl", hash = "sha256:08537b22c7f1bc9383956c1e66262b8130d660d7785730e1b1020bdfc3b6ebe5"},
+    {file = "cuda_core-1.2.2-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:14ddf9fbf7ffc486d4abc9e147a593e2ba8d8004699bea137dffb704a255d4b6"},
+    {file = "cuda_core-1.2.2-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:25a823c4c0a9007e46662b9612dfdd5252fe7955c50e04861bc4cbdaa0e7062f"},
+    {file = "cuda_core-1.2.2-cp315-cp315t-win_amd64.whl", hash = "sha256:d1feed1fa543c01cd115d31cbb7d74145d742b1252b2a748c71e37cb2ce194b2"},
+    {file = "cuda_core-1.2.2-cp315-cp315t-win_arm64.whl", hash = "sha256:95a9228d6a82f38838f493eecf205673a181833baa97961a1ee625ada67ea3c8"},
+]
+
+[package.dependencies]
+"backports.strenum" = {version = "*", markers = "python_version < \"3.11\""}
+cuda-bindings = {version = "==13.*", extras = ["all"], optional = true, markers = "extra == \"cu13\""}
+cuda-pathfinder = ">=1.4.2"
+cuda-toolkit = {version = "==13.*", optional = true, markers = "extra == \"cu13\""}
+numpy = "*"
+
+[package.extras]
+cu12 = ["cuda-bindings[all] (==12.*)", "cuda-toolkit (==12.*)"]
+cu13 = ["cuda-bindings[all] (==13.*)", "cuda-toolkit (==13.*)"]
+
+[[package]]
+name = "cuda-core"
+version = "1.3.1"
+description = "cuda.core: pythonic CUDA module"
+optional = true
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version >= \"3.11\" and extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "cuda_core-1.3.1-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:30d4a0e2b8859b05a70f4f2b0b3acb050d391fa669f6960c0ef9d658d843054f"},
+    {file = "cuda_core-1.3.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6a412d94cf1290747ba5aef6a7c2f2ec7069c9a1f52f08a99123a3a12527119e"},
+    {file = "cuda_core-1.3.1-cp311-cp311-win_amd64.whl", hash = "sha256:03482ba1db608066a2444e49b176aeaf4d5ea64a5da122641bd58f6cbc53d9b6"},
+    {file = "cuda_core-1.3.1-cp311-cp311-win_arm64.whl", hash = "sha256:8cc38b1a68d3900a897d2dbc59428107be4660a7c4e8be44a75a95f12ad3ae16"},
+    {file = "cuda_core-1.3.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7461cd981e1ac4f942f15560a79f74a1320957e3d052a499fa931a662826d643"},
+    {file = "cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:20860d7953dcdf8c01c649f0b3f89d06b0d8ecd20937075f35df61e75af597f5"},
+    {file = "cuda_core-1.3.1-cp312-cp312-win_amd64.whl", hash = "sha256:77d9f60ec5e284ecd171218d81565d0ae5c9a041afa1f56b35a7fc6e8c2c7a25"},
+    {file = "cuda_core-1.3.1-cp312-cp312-win_arm64.whl", hash = "sha256:adcaff4a55679a3cfc16a9600a4ff843bb33f085e0d28001d0b86a196ee0cf52"},
+    {file = "cuda_core-1.3.1-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1aa46fa42d9cff50eb2f141fb92bcdecd9f7c4ed661b1b1654348610b2d81fdb"},
+    {file = "cuda_core-1.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:22ae812e5cf8e971c3a976637182a6f050eaa59efe783cdc6f5d9b71278084f8"},
+    {file = "cuda_core-1.3.1-cp313-cp313-win_amd64.whl", hash = "sha256:07d84dabb3208df065bdf300f21ea6f824ac3e1caad1bc6aad09de2a403f6e18"},
+    {file = "cuda_core-1.3.1-cp313-cp313-win_arm64.whl", hash = "sha256:8c82f89eca14b40c96b651781c482f1c671dc82f42aa900bf0a4c3ad47e6394d"},
+    {file = "cuda_core-1.3.1-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:8c36aa82e5d29012c997af9e68cff0d5a6f56273d494d0adaf9130ab13c2aec9"},
+    {file = "cuda_core-1.3.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8f5dff7210a49638afee8e2151a1736476d00ae21bf8fba32913162e013c9402"},
+    {file = "cuda_core-1.3.1-cp314-cp314-win_amd64.whl", hash = "sha256:780cf7d2e894dfe89528d70ae0c20ec3632fe9d92f13784afb5b4cd2e4cd86b3"},
+    {file = "cuda_core-1.3.1-cp314-cp314-win_arm64.whl", hash = "sha256:edf4e88b864eeeab356ec3724ee8fea034499f92eea827c30eda489941904a67"},
+    {file = "cuda_core-1.3.1-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0e6609547cca06002f9279ea66b6c6342a73e7b6dd6d4d4edd47bade85077300"},
+    {file = "cuda_core-1.3.1-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0ae885913486a647745d3669cb2743e26732a9d7002f521b25095cf3296a7e7a"},
+    {file = "cuda_core-1.3.1-cp314-cp314t-win_amd64.whl", hash = "sha256:b758328de9d73e52f755c3791c895594ed4df2c26d774a7cb36a4e02cb161682"},
+    {file = "cuda_core-1.3.1-cp314-cp314t-win_arm64.whl", hash = "sha256:bbddc7ac4f7ac3b3c9e46ed710b2c78cb0715910dff1431cd97f3c2737da400e"},
+    {file = "cuda_core-1.3.1-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:da243cf2b8860279d1669a90d90b7d1a69d4c8365e91a13694f49fe010b134dd"},
+    {file = "cuda_core-1.3.1-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2684a11dfbc874fec17bba2d309073dacb55c81f2e798dfc6aef83d5fd0bc763"},
+    {file = "cuda_core-1.3.1-cp315-cp315-win_amd64.whl", hash = "sha256:75e22a820c00d5a2d736c3856f1fb4d51e97dcead42f367746371b6d9fb8874a"},
+    {file = "cuda_core-1.3.1-cp315-cp315-win_arm64.whl", hash = "sha256:ea393dd8592f640138d140df12d7559e2a4bbe6f7fad754c5153712aee85313c"},
+    {file = "cuda_core-1.3.1-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a5a3644b878add1eec164c3fc47f0af1d0f61b9c2a8e6e72f0f045166d6ed502"},
+    {file = "cuda_core-1.3.1-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5dea3a7e44b75e0c4dade08444931305e7d4d79211967929c401af3d80c38689"},
+    {file = "cuda_core-1.3.1-cp315-cp315t-win_amd64.whl", hash = "sha256:6fd47b84bb018779c73ae03d3edfbf73f28d27fa7e5bdbee81640e138484d06d"},
+    {file = "cuda_core-1.3.1-cp315-cp315t-win_arm64.whl", hash = "sha256:63e9f479ee629af9af3e3895dead969b52c6a2c8c1c2c29cd803f3c8786c12fb"},
+]
+
+[package.dependencies]
+cuda-bindings = [
+    {version = "*", extras = ["all"], optional = true, markers = "extra == \"cu13\""},
+    {version = ">=13.5.0,<14", optional = true, markers = "extra == \"minimal-sysctk13\""},
+]
+cuda-pathfinder = ">=1.4.2"
+cuda-toolkit = {version = "==13.*", optional = true, markers = "extra == \"cu13\""}
+numpy = "*"
+
+[package.extras]
+cu12 = ["cuda-bindings[all]", "cuda-core[minimal-sysctk12]", "cuda-toolkit (==12.*)"]
+cu13 = ["cuda-bindings[all]", "cuda-core[minimal-sysctk13]", "cuda-toolkit (==13.*)"]
+minimal-sysctk12 = ["cuda-bindings (>=12.9.8,<13)"]
+minimal-sysctk13 = ["cuda-bindings (>=13.5.0,<14)"]
+
+[[package]]
+name = "cuda-pathfinder"
+version = "1.8.3"
+description = "Pathfinder for CUDA components"
+optional = true
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "python_version == \"3.10\" and extra == \"gpu\""
+files = [
+    {file = "cuda_pathfinder-1.8.3-py3-none-any.whl", hash = "sha256:e29e59829c297a7a5233bd9cc71094fc5bddbd076951482670178f9eade39b1f"},
+]
+
+[[package]]
+name = "cuda-pathfinder"
+version = "1.9.1"
+description = "Pathfinder for CUDA components"
+optional = true
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version >= \"3.11\" and extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "cuda_pathfinder-1.9.1-py3-none-any.whl", hash = "sha256:b743c132f90ad2d1e71d43fd28f31ebcde518f943e50fd44aca62b2a80d5230d"},
+]
+
+[[package]]
+name = "cuda-toolkit"
+version = "13.5.0"
+description = "CUDA Toolkit meta-package"
+optional = true
+python-versions = "*"
+groups = ["main"]
+markers = "extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "cuda_toolkit-13.5.0-py2.py3-none-any.whl", hash = "sha256:d5b168b8284af2bad07f313b4d9fd5af0d1c7d6a26b7b019f735784ef718a737"},
+]
+
+[package.dependencies]
+nvidia-cublas = {version = "==13.10.0.20.*", optional = true, markers = "sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and (extra == \"cublas\" or extra == \"cusolver\") or sys_platform == \"linux\" and (extra == \"cublas\" or extra == \"cusolver\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"}
+nvidia-cuda-nvrtc = [
+    {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"win32\" and (extra == \"cublas\" or extra == \"nvrtc\") and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (extra == \"cublas\" or extra == \"nvrtc\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"},
+    {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and (extra == \"cublas\" or extra == \"nvrtc\") or sys_platform == \"linux\" and (extra == \"cublas\" or extra == \"nvrtc\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"},
+]
+nvidia-cuda-runtime = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"cudart\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"cudart\""}
+nvidia-cufft = {version = "==12.5.0.14.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"cufft\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"cufft\""}
+nvidia-cufile = {version = "==1.20.0.107.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"cufile\""}
+nvidia-curand = {version = "==10.4.5.25.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"curand\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"curand\""}
+nvidia-cusolver = {version = "==12.4.1.2.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"cusolver\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"cusolver\""}
+nvidia-cusparse = {version = "==12.9.4.2.*", optional = true, markers = "sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and (extra == \"cusolver\" or extra == \"cusparse\") or sys_platform == \"linux\" and (extra == \"cusolver\" or extra == \"cusparse\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"}
+nvidia-nvfatbin = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvfatbin\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvfatbin\""}
+nvidia-nvjitlink = [
+    {version = ">=13.5.37,<14", optional = true, markers = "sys_platform == \"linux\" and (extra == \"cufft\" or extra == \"cusolver\" or extra == \"cusparse\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and (extra == \"cufft\" or extra == \"cusolver\" or extra == \"cusparse\")"},
+    {version = ">=13.5.37,<14", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvjitlink\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvjitlink\""},
+]
+nvidia-nvvm = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvvm\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvvm\""}
+
+[package.extras]
+all = ["nvidia-cublas (==13.10.0.20.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-cccl (==13.3.5.0.6.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-crt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-culibos (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")", "nvidia-cuda-cuobjdump (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-cupti (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-cuxxfilt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-nvcc (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-nvdisasm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-nvrtc (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-opencl (==13.5.25.*) ; sys_platform == \"linux\" and platform_machine == \"x86_64\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-profiler-api (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-runtime (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-sanitizer-api (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-tileiras (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cudla (==13.5.25.*) ; sys_platform == \"linux\" and platform_machine == \"aarch64\"", "nvidia-cufft (==12.5.0.14.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cufile (==1.20.0.107.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")", "nvidia-curand (==10.4.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cusolver (==12.4.1.2.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cusparse (==12.9.4.2.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-npp (==13.2.0.93.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvfatbin (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjpeg (==13.3.2.43.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvml-dev (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvptxcompiler (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvtx (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvvm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cccl = ["nvidia-cuda-cccl (==13.3.5.0.6.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+crt = ["nvidia-cuda-crt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cublas = ["nvidia-cublas (==13.10.0.20.*) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")", "nvidia-cuda-nvrtc (==13.5.37.*) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
+cudart = ["nvidia-cuda-runtime (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cudla = ["nvidia-cudla (==13.5.25.*) ; sys_platform == \"linux\" and platform_machine == \"aarch64\""]
+cufft = ["nvidia-cufft (==12.5.0.14.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
+cufile = ["nvidia-cufile (==1.20.0.107.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
+culibos = ["nvidia-cuda-culibos (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
+cuobjdump = ["nvidia-cuda-cuobjdump (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cupti = ["nvidia-cuda-cupti (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+curand = ["nvidia-curand (==10.4.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cusolver = ["nvidia-cublas (==13.10.0.20.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cusolver (==12.4.1.2.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cusparse (==12.9.4.2.*) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")", "nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cusparse = ["nvidia-cusparse (==12.9.4.2.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cuxxfilt = ["nvidia-cuda-cuxxfilt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+npp = ["nvidia-npp (==13.2.0.93.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvcc = ["nvidia-cuda-crt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-nvcc (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-runtime (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvvm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvdisasm = ["nvidia-cuda-nvdisasm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvfatbin = ["nvidia-nvfatbin (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvjitlink = ["nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvjpeg = ["nvidia-nvjpeg (==13.3.2.43.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvml = ["nvidia-nvml-dev (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvptxcompiler = ["nvidia-nvptxcompiler (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvrtc = ["nvidia-cuda-nvrtc (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvtx = ["nvidia-nvtx (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+nvvm = ["nvidia-nvvm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+opencl = ["nvidia-cuda-opencl (==13.5.25.*) ; sys_platform == \"linux\" and platform_machine == \"x86_64\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+profiler = ["nvidia-cuda-profiler-api (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+sanitizer = ["nvidia-cuda-sanitizer-api (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+tileiras = ["nvidia-cuda-nvcc (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-tileiras (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvvm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+
+[[package]]
+name = "cupy-cuda13x"
+version = "13.6.0"
+description = "CuPy: NumPy & SciPy for GPU"
+optional = true
+python-versions = ">=3.9"
+groups = ["main"]
+markers = "python_version >= \"3.14\" and extra == \"gpu\""
+files = [
+    {file = "cupy_cuda13x-13.6.0-cp310-cp310-manylinux2014_aarch64.whl", hash = "sha256:93896a5d36788eadb8d983cb0076c1203df6f1d5ef148464680e8f1b13da2235"},
+    {file = "cupy_cuda13x-13.6.0-cp310-cp310-manylinux2014_x86_64.whl", hash = "sha256:a6682bdad8e40fff560e29588fef20d08a1c036e9634dac6fe9c85ea094e448c"},
+    {file = "cupy_cuda13x-13.6.0-cp310-cp310-win_amd64.whl", hash = "sha256:53a9780f746e53958087ed44f5a8a7f1faf2268f6fefc2a48070d25261299db4"},
+    {file = "cupy_cuda13x-13.6.0-cp311-cp311-manylinux2014_aarch64.whl", hash = "sha256:81948cb0d21da5f0a56aef75bb6b0801486f5898276de2e53d171949422b7c4e"},
+    {file = "cupy_cuda13x-13.6.0-cp311-cp311-manylinux2014_x86_64.whl", hash = "sha256:82a71002b1bf3305efac27c0f4fd6771c8581569232ca3f8a19daf8664559339"},
+    {file = "cupy_cuda13x-13.6.0-cp311-cp311-win_amd64.whl", hash = "sha256:bc4e776c94329e92f0ba336aa0873b83ef0217c9f72cf9dd9ff0afa9b65c818c"},
+    {file = "cupy_cuda13x-13.6.0-cp312-cp312-manylinux2014_aarch64.whl", hash = "sha256:a3bb49fb023757bfaf0b82c5a1740739a2108ea46d944d699bcff92963c7b87f"},
+    {file = "cupy_cuda13x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl", hash = "sha256:f06b2585b68639fdf3975be06a91e3106b1306a43d77848b6c28df7f8ea98299"},
+    {file = "cupy_cuda13x-13.6.0-cp312-cp312-win_amd64.whl", hash = "sha256:58da388fb3b3b15aec66634a73f03681579baa1d22cb32f7543a29086c0a1ec5"},
+    {file = "cupy_cuda13x-13.6.0-cp313-cp313-manylinux2014_aarch64.whl", hash = "sha256:d6d83733691d3114f1a5b792c9e1288e2fb4c432023ce86853a37a16193e1760"},
+    {file = "cupy_cuda13x-13.6.0-cp313-cp313-manylinux2014_x86_64.whl", hash = "sha256:015a052ec46bad154a74ff04c9c5aea2a8ab441f2d6ae3824bdfe3db0eeb4d2e"},
+    {file = "cupy_cuda13x-13.6.0-cp313-cp313-win_amd64.whl", hash = "sha256:ccde134a3fdfffbf6ba6fb933173a11efce4108730aeb86a672dc09507acdb98"},
+    {file = "cupy_cuda13x-13.6.0-cp39-cp39-manylinux2014_aarch64.whl", hash = "sha256:0c6586c28a3209b3022c4482d3020e77fca9c82095839ba95ef86e61c5be3dc8"},
+    {file = "cupy_cuda13x-13.6.0-cp39-cp39-manylinux2014_x86_64.whl", hash = "sha256:3e60748647b5bda97ece87ea75c71d1375ec6437fd1fe48a15a24b08e007b5ad"},
+    {file = "cupy_cuda13x-13.6.0-cp39-cp39-win_amd64.whl", hash = "sha256:4ea757682ebf4b45b38cc4e14c73da5e6499f7eabcd0fe15d88eb04e60f66e9c"},
+]
+
+[package.dependencies]
+fastrlock = ">=0.5"
+numpy = ">=1.22,<2.6"
+
+[package.extras]
+all = ["Cython (>=3)", "optuna (>=2.0)", "scipy (>=1.7,<1.17)"]
+test = ["hypothesis (>=6.37.2,<6.55.0)", "mpmath", "packaging", "pytest (>=7.2)"]
+
+[[package]]
+name = "cupy-cuda13x"
+version = "14.2.0"
+description = "CuPy: NumPy & SciPy for GPU"
+optional = true
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "cupy_cuda13x-14.2.0-cp310-cp310-manylinux2014_aarch64.whl", hash = "sha256:006987701f5b9e248c357358159c9e38252b38dbb65fbc7ec15dc38d04fca462"},
+    {file = "cupy_cuda13x-14.2.0-cp310-cp310-manylinux2014_x86_64.whl", hash = "sha256:351e33aa4260dd89359b243cc8ce3ee76c08e4ed4d1bafaaaec2b882f42e59f8"},
+    {file = "cupy_cuda13x-14.2.0-cp310-cp310-win_amd64.whl", hash = "sha256:4da9acbeec38eb7afa9fbeecad658950d990f36d16fe76c12c2d217ae0b8da32"},
+    {file = "cupy_cuda13x-14.2.0-cp311-cp311-manylinux2014_aarch64.whl", hash = "sha256:a22e2f17c97940cd566f351f186d8fe04285280d052ca1512ff223febbe9979c"},
+    {file = "cupy_cuda13x-14.2.0-cp311-cp311-manylinux2014_x86_64.whl", hash = "sha256:f94843e54500a9c8c169135f79572bfaba946efe4f7178e834c227280c1b0c12"},
+    {file = "cupy_cuda13x-14.2.0-cp311-cp311-win_amd64.whl", hash = "sha256:3893acd8d4dc78d113736045eaa306e496ee7bd8253bd959513ba28c91ed396d"},
+    {file = "cupy_cuda13x-14.2.0-cp311-cp311-win_arm64.whl", hash = "sha256:e0ad42a1ef35549282e2087a7c1e6ec8b7aa624a95e8fc0a60da777ca87e71de"},
+    {file = "cupy_cuda13x-14.2.0-cp312-cp312-manylinux2014_aarch64.whl", hash = "sha256:0a9b6538079c5151dcd99cf44b94cc3f1242315b7de0498b4619cef9b2a7c2c8"},
+    {file = "cupy_cuda13x-14.2.0-cp312-cp312-manylinux2014_x86_64.whl", hash = "sha256:9aafadbe29db3d4285026044aafeb28f2a3de4bd0df70718ec6892b7d27a4ded"},
+    {file = "cupy_cuda13x-14.2.0-cp312-cp312-win_amd64.whl", hash = "sha256:9e8bc8a7693c5c212cd1450d728f47e1f05aa07ae003de30415893d0daf7d243"},
+    {file = "cupy_cuda13x-14.2.0-cp312-cp312-win_arm64.whl", hash = "sha256:0dae6d788752c987c1cd87adb903640620820feb895339e8bc51a01fba0fb804"},
+    {file = "cupy_cuda13x-14.2.0-cp313-cp313-manylinux2014_aarch64.whl", hash = "sha256:449af7f608dc70ce64e8c45cf5a6ea0bbef51623e7c806b1a43445ae3c76e1e0"},
+    {file = "cupy_cuda13x-14.2.0-cp313-cp313-manylinux2014_x86_64.whl", hash = "sha256:5b79a606f6639d9bed74ef7072f36756a95a804c86d7adb367b39307ac771600"},
+    {file = "cupy_cuda13x-14.2.0-cp313-cp313-win_amd64.whl", hash = "sha256:f9a2a55abf889f6df68b5f62cd5f3ec4a2f305ac57ed09becd52e16201edcd86"},
+    {file = "cupy_cuda13x-14.2.0-cp313-cp313-win_arm64.whl", hash = "sha256:5ddaf38291f60ec20e8c7889b28e339bf17ad1b4df768b8bb5e6c9f9e445efbb"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314-manylinux2014_aarch64.whl", hash = "sha256:7ac57c4e16c62f265b5ecc2b45d6bbafe9dc70a99b849ed6cfb8d16f32204589"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314-manylinux2014_x86_64.whl", hash = "sha256:ff0bdebd1b43c0c6db53095784c787c4e4eae671356cf521c4b7482ed78a1a7e"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314-win_amd64.whl", hash = "sha256:b99a8bf9d5391954c0c08675a8cb39219923fe2ee249faa3546ebbf75783a360"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314-win_arm64.whl", hash = "sha256:c61c59ba665948c0a855926997ee96026420b628816b2e406998ec797caddb22"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314t-manylinux2014_aarch64.whl", hash = "sha256:e8bb453551deced08ec5c4576da61ebf1e2b4a45aeff48e09f47ec332f7cad3d"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314t-manylinux2014_x86_64.whl", hash = "sha256:313500c5d415f65d388e84a9d2eb7f07f97c23c85dc5785f986e75d46d9c9693"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314t-win_amd64.whl", hash = "sha256:c517fc55502a7e3d1a8b9310abad95cec61dded5a38d328fe0220bcf7b036268"},
+    {file = "cupy_cuda13x-14.2.0-cp314-cp314t-win_arm64.whl", hash = "sha256:83885db963eb0b95a0757b4907a37115a1d2aebfa9cf43b99ebac8db35713d37"},
+]
+
+[package.dependencies]
+cuda-pathfinder = ">=1.3.4,<2"
+numpy = ">=2.0,<2.6"
+
+[package.extras]
+all = ["Cython (>=3,!=3.2.6)", "optuna (>=2.0)", "scipy (>=1.14,<1.18)"]
+ctk = ["cuda-toolkit[cublas,cudart,cufft,curand,cusolver,cusparse,nvrtc] (==13.*)"]
+test = ["hypothesis (>=6.37.2,<6.55.0)", "mpmath", "packaging", "pytest (>=7.2)"]
+
+[[package]]
+name = "cutensor-cu13"
+version = "2.8.1"
+description = "NVIDIA cuTENSOR"
+optional = true
+python-versions = "*"
+groups = ["main"]
+markers = "extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "cutensor_cu13-2.8.1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:bc3a9a5182cfc58b8fdbf245045784bf134c5e039b948271df8e4299646cb46a"},
+    {file = "cutensor_cu13-2.8.1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:49a6e319c956c2b80e4322d43a9442d595deea176413cd2fa2d45967edea09c5"},
+    {file = "cutensor_cu13-2.8.1-py3-none-win_amd64.whl", hash = "sha256:7e32a123f03fbbbe361c825fcd19c844ea53442a28740b4fea192d1f2095b864"},
+]
+
+[package.extras]
+mp = ["nvidia-nccl-cu13 (>=2.30,<3) ; platform_system == \"Linux\""]
+
+[[package]]
 name = "cycler"
 version = "0.12.1"
 description = "Composable style cycles"
@@ -1407,6 +1813,121 @@ files = [
 
 [package.extras]
 devel = ["colorama", "json-spec", "jsonschema", "pylint", "pytest", "pytest-benchmark", "pytest-cache", "validictory"]
+
+[[package]]
+name = "fastrlock"
+version = "0.8.4"
+description = "Fast, re-entrant optimistic lock implemented in Cython"
+optional = true
+python-versions = "*"
+groups = ["main"]
+markers = "python_version >= \"3.14\" and extra == \"gpu\""
+files = [
+    {file = "fastrlock-0.8.4-cp310-cp310-macosx_11_0_universal2.whl", hash = "sha256:c516fe2ac4f5110052270d4df2c6a6425ccd5b2409ee657320f71bc59f93387f"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:e33cb9570106a67bb8085644a13ea127701b08f36bcb7e7f47c5fd188b2a495d"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a8c629d855d709e72dc84a23d6fa030ec40815d24e56be249d822679fdb65942"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl", hash = "sha256:3a06345636cab24076d7dd81539a5bb431579e34fec3e4b5e9c5208376031237"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:14ac0a166a0f5e63662bdaea3f147021edbbcd7c33db197e76506023488e330a"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_24_aarch64.whl", hash = "sha256:6857633c6ebca9eb079958bc39d0d952abda51d8f497c6f404928b2b0163e277"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:33920349c03574ec198047182980831e305da7479564b26e37c211ae0a693b84"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux_2_5_i686.manylinux1_i686.manylinux_2_24_i686.whl", hash = "sha256:589a30bd98219c39c81c9394add13aa7b620e1ed9f610796554baac456908512"},
+    {file = "fastrlock-0.8.4-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_24_x86_64.whl", hash = "sha256:e9d16c8ea49041cafc22bccf7c5418c4207ee14003608c19d6230e2cca54f703"},
+    {file = "fastrlock-0.8.4-cp310-cp310-musllinux_1_1_aarch64.whl", hash = "sha256:8e7fa05ddca06722d361b6916c01651c6c80e5452a7fdaa31a27375e3a10c0e9"},
+    {file = "fastrlock-0.8.4-cp310-cp310-musllinux_1_1_x86_64.whl", hash = "sha256:cd9d0c9a30155a3e1531934b2167f70da3f55e69265f5ac9b987d84a6fc2993b"},
+    {file = "fastrlock-0.8.4-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:656c7eefdb69ee9bae54032eaae1db9913a42ccd797eb73de3288a3ea6b21826"},
+    {file = "fastrlock-0.8.4-cp310-cp310-musllinux_1_2_armv7l.whl", hash = "sha256:71035c2bd57848564c9a86471fb3f9ece7d4a7ba909733a07210aae6ed3a3530"},
+    {file = "fastrlock-0.8.4-cp310-cp310-musllinux_1_2_riscv64.whl", hash = "sha256:d36ecedf52d5da7594fb2a63ca12732b33eaf38e24020570a0584bb1251dcca3"},
+    {file = "fastrlock-0.8.4-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:365fc42b26894e28d838fcf5db2dbdfb971dd4ab10e1bff069048cc458dcbcb6"},
+    {file = "fastrlock-0.8.4-cp310-cp310-win_amd64.whl", hash = "sha256:fdf2b851f168762bf8ce34177970f41d0e71108db6b8ae93e81e6572a8ead8a5"},
+    {file = "fastrlock-0.8.4-cp311-cp311-macosx_11_0_universal2.whl", hash = "sha256:10df7b18ee0d18f631bfacc889b7eaf5fa2e2c2f42b18ed3447bcf5060488b90"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:91afda5f106bbb8a3bfaae1c919061c4158064bb0305866011d5a091d61f034b"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f44d4446ee4ae6b9181e08b10001ed0cbd0dc2e0b83a03da8690567aee8e1b5e"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl", hash = "sha256:0571887e5df15d7181847eb61c86e8f64d16caf3dbd145dc2b08e593a3738fe9"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:3909bf6292e314d370c62aa012c21600d255d3ab94738b335996f58da2de1dad"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_24_aarch64.whl", hash = "sha256:1bf0cfc9b8fc6d7e30747dd0e11272ba74a18b94aefc4986cf06da6a17eb19db"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:c2680752aa3cd1ad2a4b1feb746efab116609a08ba245878b8c8d949d81d5ba4"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux_2_5_i686.manylinux1_i686.manylinux_2_24_i686.whl", hash = "sha256:d669e48fe9ec89a185f3a3c96db1bd71a9acdb261f72ba0ae4125e25644ecff9"},
+    {file = "fastrlock-0.8.4-cp311-cp311-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_24_x86_64.whl", hash = "sha256:fab249cb94bea3dedc739029c63e1525f9b516079a3da14c28592d2ca6f59038"},
+    {file = "fastrlock-0.8.4-cp311-cp311-musllinux_1_1_aarch64.whl", hash = "sha256:9aa95b3f064dc71d4c40c18d7759c81703f4cfb79e237c9bc13f0b42ff56c18d"},
+    {file = "fastrlock-0.8.4-cp311-cp311-musllinux_1_1_x86_64.whl", hash = "sha256:888af9606b924499495e8d3064b5b19e4ee56b81b7b02272cd31bdc12d6501be"},
+    {file = "fastrlock-0.8.4-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:3794fcb377c2d2712877899fd5c579b6a69664a6390f4be9b344a1e811fcce44"},
+    {file = "fastrlock-0.8.4-cp311-cp311-musllinux_1_2_armv7l.whl", hash = "sha256:da94df8cbaa44eb8747b745da0001a9ade72cfc8d4267ae8ce549bdf9892b58b"},
+    {file = "fastrlock-0.8.4-cp311-cp311-musllinux_1_2_riscv64.whl", hash = "sha256:1859996dc573f5be8e70be72f0766ca26b288a9093e6efe576a8ee5f47fe6f54"},
+    {file = "fastrlock-0.8.4-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:49a78abaafce3ed67018b49bf0ac458ec48d1dae985aee2e931fe1869ded2b45"},
+    {file = "fastrlock-0.8.4-cp311-cp311-win_amd64.whl", hash = "sha256:7bc9078e7626556096306133f5080d84c54ce0d97bb013c8e05cd6eeb3144648"},
+    {file = "fastrlock-0.8.4-cp311-cp311-win_arm64.whl", hash = "sha256:ac7f729294bdee76651b864e6b311ca8834f7f6b24ae6c3fcea5c83d49c5ccb3"},
+    {file = "fastrlock-0.8.4-cp312-cp312-macosx_11_0_universal2.whl", hash = "sha256:8dc721ec8a4011e0efd99df137cb0857e24307c31ab04cf11737cad7f32e3b5d"},
+    {file = "fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:858d79547fe7a4248f7bbc38ee5e3e7f369120f2be3e254d52882da6f8625a67"},
+    {file = "fastrlock-0.8.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:914f3ca2904ba7297c70ca0949481c82906ddcef408709445060f62981bd9977"},
+    {file = "fastrlock-0.8.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl", hash = "sha256:67f6836f9467209c55d826697024d4c76ca9bc9a88702881a3129275e4456416"},
+    {file = "fastrlock-0.8.4-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:a65810f63620e867e0991b11f69666009f4622f0dec785218a940e3fd988e20a"},
+    {file = "fastrlock-0.8.4-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:de125ae84db61db0df7d771df7036e93effd99f774ab008569950ca96233a4e2"},
+    {file = "fastrlock-0.8.4-cp312-cp312-musllinux_1_1_aarch64.whl", hash = "sha256:56f5f4a95fc0d2353ede73b96792e03ef5f64a016123fd607e05758a36b44f65"},
+    {file = "fastrlock-0.8.4-cp312-cp312-musllinux_1_1_x86_64.whl", hash = "sha256:68ff57365ff3ca4dd0e05036797bee8fb3532e7cbddfe58c040ec733370c91a6"},
+    {file = "fastrlock-0.8.4-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:061fa90d6c9b8b97d400182e7e5ea105ed44af88ef44fce887dd601a0fea5658"},
+    {file = "fastrlock-0.8.4-cp312-cp312-musllinux_1_2_armv7l.whl", hash = "sha256:9c75926e8919a21c436b9d19c03b8137908193a5788c48954b9d19880597bbaf"},
+    {file = "fastrlock-0.8.4-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:f5e46acfbeb427aa892f33cce783ad74cfa5c2c4c3533b72804eb8817713a0d1"},
+    {file = "fastrlock-0.8.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:733f76348459ec841c9c5285d882f5f99d857c661a68645691a45367a5ba2611"},
+    {file = "fastrlock-0.8.4-cp312-cp312-win_amd64.whl", hash = "sha256:c9ca7fa617a7df0108753a80fd5b7af9c018b59eb0efb4dfefec4f712e23d660"},
+    {file = "fastrlock-0.8.4-cp312-cp312-win_arm64.whl", hash = "sha256:8618ba8c203d2122616b01d3433c39dae40f605be5dd81f95d5933d9d583bfd4"},
+    {file = "fastrlock-0.8.4-cp313-cp313-macosx_11_0_universal2.whl", hash = "sha256:4a9f8544ec48c74a2ea69abf54e7c41266899ecf782ad768849781ece4363723"},
+    {file = "fastrlock-0.8.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:47914740a0c7a0488ab7f7ee82447b37a3ec47c03651be5c94d5ae7e74667271"},
+    {file = "fastrlock-0.8.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5607599565066566f3e5d249516c84c457311996ea347edfd0442fe82781041f"},
+    {file = "fastrlock-0.8.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl", hash = "sha256:443c2349ca9bb4fb5cc60845a7461ebd9000f722837521c2a4ea0e25d50f2e97"},
+    {file = "fastrlock-0.8.4-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:97d6acf88f1846c64672dfd107b19cd9eaee3b9a7d3139c8ddc18f0f2562b146"},
+    {file = "fastrlock-0.8.4-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:11c1b9f4023bf2f5efb89af11173531afdcf503b357bb331b422add25b221635"},
+    {file = "fastrlock-0.8.4-cp313-cp313-musllinux_1_1_aarch64.whl", hash = "sha256:f302053402934eb6d06e020da024d1677361e6d95810f1385d0abc16b8dc6055"},
+    {file = "fastrlock-0.8.4-cp313-cp313-musllinux_1_1_x86_64.whl", hash = "sha256:599afec7ff21a9559b60fae902412b551084b57cc4b18ae403cae5e511aeef2c"},
+    {file = "fastrlock-0.8.4-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:354c1b6586a7c3ccb64d9ec690895e4bb69ae5ca666aa9ad37b457905dfc98fe"},
+    {file = "fastrlock-0.8.4-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:a9fbaa27f639fde564fe030fcfb304f52296be386dedcfb1104138f6512684d3"},
+    {file = "fastrlock-0.8.4-cp313-cp313-musllinux_1_2_riscv64.whl", hash = "sha256:539ba48f92617bb18a958287ba19dc36d4da9152cc7be962cccf7c203f06496c"},
+    {file = "fastrlock-0.8.4-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:174b549e3d493f13ba1647948a837ed7b5d6ffe5808ab6ac2fa183e41ea206f9"},
+    {file = "fastrlock-0.8.4-cp313-cp313-win_amd64.whl", hash = "sha256:3b5c253f007d1d255c771c9a21f955d0c550bee217a74efee65bb33a8a22b3ec"},
+    {file = "fastrlock-0.8.4-cp313-cp313-win_arm64.whl", hash = "sha256:c14fc3e0cf2c9667992e7a3b5bf8ef73d109721c2d3356a383f2bad1d6226797"},
+    {file = "fastrlock-0.8.4-cp314-cp314-macosx_11_0_universal2.whl", hash = "sha256:1a67aaa0234734c5735a91dd45cee9e3cd16c1cc08a5f2a8964447065d0c1ac0"},
+    {file = "fastrlock-0.8.4-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:657394005eec273d04fee70fcc32667f751fa36d56fe04d4a0c7e8235f6f9d4c"},
+    {file = "fastrlock-0.8.4-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cf8aaa4a9368675c68e7522d0dcd74c891e84ddbd3b9cb1823290095eca0ad10"},
+    {file = "fastrlock-0.8.4-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl", hash = "sha256:f6d025fa47760c4d2b0ef96c531607ecc21c3937759e3aa77cfa548b1b17772f"},
+    {file = "fastrlock-0.8.4-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:7a39ccd93881e9b92c163158dee16510ce92c9fd1266273e1a6964cb52a32891"},
+    {file = "fastrlock-0.8.4-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:1a6406dcb04d82952e8e32d447a116a94403e8e54b4e007f7556dacc0eab1388"},
+    {file = "fastrlock-0.8.4-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:e8c2f5474b116fdce40a6d814fb4d344159d9af6abafeb884a7e3b57063acabb"},
+    {file = "fastrlock-0.8.4-cp314-cp314-musllinux_1_2_armv7l.whl", hash = "sha256:f570829451f4ede3c871c10f65196fb70e9f49a9f648244216199344acbd2898"},
+    {file = "fastrlock-0.8.4-cp314-cp314-musllinux_1_2_riscv64.whl", hash = "sha256:14735bcac0b34bb105ee69af20f28d6894649fdea4af6e48231e0969631f491a"},
+    {file = "fastrlock-0.8.4-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:7a0b6f70297ffa803624119ffbe24d4226b4259d2a33740ef70362d33caaddba"},
+    {file = "fastrlock-0.8.4-cp314-cp314-win_amd64.whl", hash = "sha256:6d98048369ca4b758ecf59f96467d7196e83be4228ca661a34471e08b85d5c66"},
+    {file = "fastrlock-0.8.4-cp314-cp314-win_arm64.whl", hash = "sha256:b02682a08c87a759fcc3feaa8b871c8ff5b9d3e83f8a2f360a2586296dd79c41"},
+    {file = "fastrlock-0.8.4-cp315-cp315-macosx_11_0_universal2.whl", hash = "sha256:b61cef46a0c77800fb13407c9c9cd0b739ad0a03eee74027f88469a7d4f80f9e"},
+    {file = "fastrlock-0.8.4-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:ba0bbafcc0ece15c6e231bdf0cb01849e400592112996dc085d7777a37ce09e5"},
+    {file = "fastrlock-0.8.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d546bb38d5873f1c0ec648b96d1972f12f76df315e8184e5c7390189178be39f"},
+    {file = "fastrlock-0.8.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl", hash = "sha256:182d09ed93466c311a368ce1550c9d24bd00523e507e1effab428ba412560c0a"},
+    {file = "fastrlock-0.8.4-cp315-cp315-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:84c44db7c38b13b1be496f509fb899a73d3b60aef733ac50c3c29417f41ef426"},
+    {file = "fastrlock-0.8.4-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:5ae3766f0477af8ee211e1054c2fdc304375498609eca10724ae9522c4225f7d"},
+    {file = "fastrlock-0.8.4-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:ae7c971148b7017235056f9fbe11b5b578b0d9a11c4589e7e7eaf4501a6afdd4"},
+    {file = "fastrlock-0.8.4-cp315-cp315-musllinux_1_2_armv7l.whl", hash = "sha256:03cee3fd46524aae2c40ab53955c8f85b04a52aeb3f86883155ab8b1d0a4322c"},
+    {file = "fastrlock-0.8.4-cp315-cp315-musllinux_1_2_riscv64.whl", hash = "sha256:d0a970d2ae2509efc7f9343ca0bcb6a152f95d736ca68fe511a961ccaab74de2"},
+    {file = "fastrlock-0.8.4-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:f67c122b69258f12ea884daf4d7d499523543ba5f6c586ff4e0b3dc51739b5d9"},
+    {file = "fastrlock-0.8.4-cp315-cp315-win_amd64.whl", hash = "sha256:60d24820db475097c4469d22d438c1cdc34b8f06b25c9836eced90d937a71cfa"},
+    {file = "fastrlock-0.8.4-cp315-cp315-win_arm64.whl", hash = "sha256:bbb2ab1ac065faf5870c5c5987506cec78afdddfa4491ba5d95010b6ee22f166"},
+    {file = "fastrlock-0.8.4-cp39-cp39-macosx_11_0_universal2.whl", hash = "sha256:03b59a9c7b7360cae9b1f3a2c95b5c37e9daaf0f81467afa6f56865aaa07ec61"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:ba50c84f50b4e936266fac7fd4a3d94015dcca182f860b892c531fb6716bc021"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:172d92d5f00ae8b981ef151aca6c91a57e064056797beb5f8565c06fc8f2bd2d"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl", hash = "sha256:bbc61f6fbe4f0d5b1d958f32617f61a0d205c97a45ee53b2e9d31e4e8185d4cd"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:fdf2f16a87e225f26f71aadad240cb5c356833f289dfe3fb2aaa5cb0ead5c04c"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_24_aarch64.whl", hash = "sha256:0d0965454e1d59442b1b61f124ba7bc7649f68f0c182b9bfea91943e8102ca10"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:df25ca1f1b094342c353f031790bb2b10ca3b1e6f3f416e73c47a72270405589"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux_2_5_i686.manylinux1_i686.manylinux_2_24_i686.whl", hash = "sha256:b28466feb1bf2f2de8a664ebb84c734bb2f191133f5b0a78ef42e2b87f83bb50"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:ebff7b3a4a0dccf617dfe5edd988e1eff21160e77a980b8a1acee3146b053af4"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_24_x86_64.whl", hash = "sha256:dc83b367dcf0ed30911aed2a99422ad808390446ef56ebff5ddaacc1731c9bfd"},
+    {file = "fastrlock-0.8.4-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.whl", hash = "sha256:db8ef623381fc5cbe468f8366488246365a902ec3ebb69dc2abecba5437f11bb"},
+    {file = "fastrlock-0.8.4-cp39-cp39-musllinux_1_1_aarch64.whl", hash = "sha256:d1e4673fc89ccc21d222f37edc3ad2f1666b2a124e7d9b3c24b0a30bccb54de3"},
+    {file = "fastrlock-0.8.4-cp39-cp39-musllinux_1_1_x86_64.whl", hash = "sha256:e9519d0d43acb26018653e6231f78274879a425ed9a5cf82a32a5b3a6766da66"},
+    {file = "fastrlock-0.8.4-cp39-cp39-musllinux_1_2_aarch64.whl", hash = "sha256:297dd479ab9e272b8d0408783d78c660dc22ae94f601e776b5e4f416a37ef46a"},
+    {file = "fastrlock-0.8.4-cp39-cp39-musllinux_1_2_armv7l.whl", hash = "sha256:d398911c0efeef0e87cfac68523a832a23225a517cb3bc8327fa821849934b7a"},
+    {file = "fastrlock-0.8.4-cp39-cp39-musllinux_1_2_riscv64.whl", hash = "sha256:2aa18c901119f8543ada8c577c3d080be9a80fec06176eceecba2623a8cb09fe"},
+    {file = "fastrlock-0.8.4-cp39-cp39-musllinux_1_2_x86_64.whl", hash = "sha256:7e08afe00aa2adeb24dd285acaaddf2857d72a58cfe0bc9b826373a10c12d29f"},
+    {file = "fastrlock-0.8.4-cp39-cp39-win_amd64.whl", hash = "sha256:dca169b48857e9ca55d188eda293c117a0a1787d1ca7e5d5812a37b4db502205"},
+    {file = "fastrlock-0.8.4.tar.gz", hash = "sha256:60273f82753f59440c3ae55bdf89adeee028535cf700183b317feab708b38686"},
+]
 
 [[package]]
 name = "flake8"
@@ -3251,6 +3772,53 @@ numpy = ">=1.22,<2.6"
 
 [[package]]
 name = "numpy"
+version = "1.26.4"
+description = "Fundamental package for array computing in Python"
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+markers = "python_version >= \"3.14\""
+files = [
+    {file = "numpy-1.26.4-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:9ff0f4f29c51e2803569d7a51c2304de5554655a60c5d776e35b4a41413830d0"},
+    {file = "numpy-1.26.4-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:2e4ee3380d6de9c9ec04745830fd9e2eccb3e6cf790d39d7b98ffd19b0dd754a"},
+    {file = "numpy-1.26.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:d209d8969599b27ad20994c8e41936ee0964e6da07478d6c35016bc386b66ad4"},
+    {file = "numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:ffa75af20b44f8dba823498024771d5ac50620e6915abac414251bd971b4529f"},
+    {file = "numpy-1.26.4-cp310-cp310-musllinux_1_1_aarch64.whl", hash = "sha256:62b8e4b1e28009ef2846b4c7852046736bab361f7aeadeb6a5b89ebec3c7055a"},
+    {file = "numpy-1.26.4-cp310-cp310-musllinux_1_1_x86_64.whl", hash = "sha256:a4abb4f9001ad2858e7ac189089c42178fcce737e4169dc61321660f1a96c7d2"},
+    {file = "numpy-1.26.4-cp310-cp310-win32.whl", hash = "sha256:bfe25acf8b437eb2a8b2d49d443800a5f18508cd811fea3181723922a8a82b07"},
+    {file = "numpy-1.26.4-cp310-cp310-win_amd64.whl", hash = "sha256:b97fe8060236edf3662adfc2c633f56a08ae30560c56310562cb4f95500022d5"},
+    {file = "numpy-1.26.4-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:4c66707fabe114439db9068ee468c26bbdf909cac0fb58686a42a24de1760c71"},
+    {file = "numpy-1.26.4-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:edd8b5fe47dab091176d21bb6de568acdd906d1887a4584a15a9a96a1dca06ef"},
+    {file = "numpy-1.26.4-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:7ab55401287bfec946ced39700c053796e7cc0e3acbef09993a9ad2adba6ca6e"},
+    {file = "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5"},
+    {file = "numpy-1.26.4-cp311-cp311-musllinux_1_1_aarch64.whl", hash = "sha256:96ff0b2ad353d8f990b63294c8986f1ec3cb19d749234014f4e7eb0112ceba5a"},
+    {file = "numpy-1.26.4-cp311-cp311-musllinux_1_1_x86_64.whl", hash = "sha256:60dedbb91afcbfdc9bc0b1f3f402804070deed7392c23eb7a7f07fa857868e8a"},
+    {file = "numpy-1.26.4-cp311-cp311-win32.whl", hash = "sha256:1af303d6b2210eb850fcf03064d364652b7120803a0b872f5211f5234b399f20"},
+    {file = "numpy-1.26.4-cp311-cp311-win_amd64.whl", hash = "sha256:cd25bcecc4974d09257ffcd1f098ee778f7834c3ad767fe5db785be9a4aa9cb2"},
+    {file = "numpy-1.26.4-cp312-cp312-macosx_10_9_x86_64.whl", hash = "sha256:b3ce300f3644fb06443ee2222c2201dd3a89ea6040541412b8fa189341847218"},
+    {file = "numpy-1.26.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:03a8c78d01d9781b28a6989f6fa1bb2c4f2d51201cf99d3dd875df6fbd96b23b"},
+    {file = "numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b"},
+    {file = "numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:675d61ffbfa78604709862923189bad94014bef562cc35cf61d3a07bba02a7ed"},
+    {file = "numpy-1.26.4-cp312-cp312-musllinux_1_1_aarch64.whl", hash = "sha256:ab47dbe5cc8210f55aa58e4805fe224dac469cde56b9f731a4c098b91917159a"},
+    {file = "numpy-1.26.4-cp312-cp312-musllinux_1_1_x86_64.whl", hash = "sha256:1dda2e7b4ec9dd512f84935c5f126c8bd8b9f2fc001e9f54af255e8c5f16b0e0"},
+    {file = "numpy-1.26.4-cp312-cp312-win32.whl", hash = "sha256:50193e430acfc1346175fcbdaa28ffec49947a06918b7b92130744e81e640110"},
+    {file = "numpy-1.26.4-cp312-cp312-win_amd64.whl", hash = "sha256:08beddf13648eb95f8d867350f6a018a4be2e5ad54c8d8caed89ebca558b2818"},
+    {file = "numpy-1.26.4-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:7349ab0fa0c429c82442a27a9673fc802ffdb7c7775fad780226cb234965e53c"},
+    {file = "numpy-1.26.4-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:52b8b60467cd7dd1e9ed082188b4e6bb35aa5cdd01777621a1658910745b90be"},
+    {file = "numpy-1.26.4-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:d5241e0a80d808d70546c697135da2c613f30e28251ff8307eb72ba696945764"},
+    {file = "numpy-1.26.4-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:f870204a840a60da0b12273ef34f7051e98c3b5961b61b0c2c1be6dfd64fbcd3"},
+    {file = "numpy-1.26.4-cp39-cp39-musllinux_1_1_aarch64.whl", hash = "sha256:679b0076f67ecc0138fd2ede3a8fd196dddc2ad3254069bcb9faf9a79b1cebcd"},
+    {file = "numpy-1.26.4-cp39-cp39-musllinux_1_1_x86_64.whl", hash = "sha256:47711010ad8555514b434df65f7d7b076bb8261df1ca9bb78f53d3b2db02e95c"},
+    {file = "numpy-1.26.4-cp39-cp39-win32.whl", hash = "sha256:a354325ee03388678242a4d7ebcd08b5c727033fcff3b2f536aea978e15ee9e6"},
+    {file = "numpy-1.26.4-cp39-cp39-win_amd64.whl", hash = "sha256:3373d5d70a5fe74a2c1bb6d2cfd9609ecf686d47a2d7b1d37a8f3b6bf6003aea"},
+    {file = "numpy-1.26.4-pp39-pypy39_pp73-macosx_10_9_x86_64.whl", hash = "sha256:afedb719a9dcfc7eaf2287b839d8198e06dcd4cb5d276a3df279231138e83d30"},
+    {file = "numpy-1.26.4-pp39-pypy39_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:95a7476c59002f2f6c590b9b7b998306fba6a5aa646b1e22ddfeaf8f78c3a29c"},
+    {file = "numpy-1.26.4-pp39-pypy39_pp73-win_amd64.whl", hash = "sha256:7e50d0a0cc3189f9cb0aeb3a6a6af18c16f59f004b866cd2be1c14b36134a4a0"},
+    {file = "numpy-1.26.4.tar.gz", hash = "sha256:2a02aba9ed12e4ac4eb3ea9421c420301a0c6460d9830d74a9df87efa4912010"},
+]
+
+[[package]]
+name = "numpy"
 version = "2.2.6"
 description = "Fundamental package for array computing in Python"
 optional = false
@@ -3405,7 +3973,7 @@ description = "Fundamental package for array computing in Python"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
-markers = "python_version >= \"3.12\""
+markers = "python_version <= \"3.14\" and python_version >= \"3.12\""
 files = [
     {file = "numpy-2.5.5-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:7da9a248f149cfbb220c6da964a59c8d051d516704f7758acfb81eb382a05d97"},
     {file = "numpy-2.5.5-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:b96e9ee49ccbdb5676359f852a4497f7a9c5df6c377d8877f5330d6fd3ff42e4"},
@@ -3476,6 +4044,309 @@ files = [
 ]
 
 [[package]]
+name = "nvidia-cublas"
+version = "13.10.0.20"
+description = "CUBLAS native runtime libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cublas-13.10.0.20-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:dcc6d63884c53d07e267ce7e6feac17b2538cebaafec5db865736c3e28e4dc84"},
+    {file = "nvidia_cublas-13.10.0.20-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:c5f3418c0a845232a8cabc58f6fa52cfae7d8bd3680d94c3907aca710fd48d70"},
+    {file = "nvidia_cublas-13.10.0.20-py3-none-win_amd64.whl", hash = "sha256:c310b749eea855b88fafb906de08d6819b87216c6711640771764fea5dcd8546"},
+    {file = "nvidia_cublas-13.10.0.20-py3-none-win_arm64.whl", hash = "sha256:05929d6a64af9edce1951ff82a514d630fc1a2369bcfe1ab195f5e85266dbfed"},
+]
+
+[package.dependencies]
+nvidia-cuda-nvrtc = "*"
+
+[[package]]
+name = "nvidia-cuda-nvrtc"
+version = "13.5.37"
+description = "NVRTC native runtime libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cuda_nvrtc-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:86b4d68058807988b7d9af5b44917a0601e9c337f35ccd657bfb3c759ff8d8bc"},
+    {file = "nvidia_cuda_nvrtc-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:36e4fa2a8ada293f5693d308e531c196ab6f91cf7a0ff479bf96a537d43a6096"},
+    {file = "nvidia_cuda_nvrtc-13.5.37-py3-none-win_amd64.whl", hash = "sha256:e8e6c10b251385707ae3abd7b4ee118de6736fd7678d0f0f4eab4d759f679c21"},
+    {file = "nvidia_cuda_nvrtc-13.5.37-py3-none-win_arm64.whl", hash = "sha256:d47388d9054a9f16c705d86e59d7e6c57e85beece36d23d1657833531fa913aa"},
+]
+
+[[package]]
+name = "nvidia-cuda-runtime"
+version = "13.5.37"
+description = "CUDA Runtime native Libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cuda_runtime-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:de2dc5a7367974228b0a69588a9acc9340d3768bef1bf38bf0801eb08497cd2d"},
+    {file = "nvidia_cuda_runtime-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:df2b79a8852f10d1fef8c848489c49eebb5754051bf870202a862831412b179d"},
+    {file = "nvidia_cuda_runtime-13.5.37-py3-none-win_amd64.whl", hash = "sha256:f225d3fa5ea6bfbb58fc4979ef72375cbe661d9107f0d8a4ff22cc151525e4a9"},
+    {file = "nvidia_cuda_runtime-13.5.37-py3-none-win_arm64.whl", hash = "sha256:dcbcb895bc2098b4a6784b12b0a1ceafb09359dc95f4f92ea688ac935a106877"},
+]
+
+[[package]]
+name = "nvidia-cudla"
+version = "13.5.25"
+description = "CUDLA native runtime libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "platform_system == \"Linux\" and platform_machine == \"aarch64\" and extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "nvidia_cudla-13.5.25-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1bf70ed15c0e37773193c9bbb69067b91578282aa896b54e057eba05d3063f52"},
+]
+
+[[package]]
+name = "nvidia-cudss-cu13"
+version = "0.8.0.10"
+description = "cuDSS - runtime libraries"
+optional = true
+python-versions = "*"
+groups = ["main"]
+markers = "extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "nvidia_cudss_cu13-0.8.0.10-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:a1718da03f06b89dda93a35d989a52449249af0aad2d7a517d4120519b97eed1"},
+    {file = "nvidia_cudss_cu13-0.8.0.10-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:c203d28a015f3184dbcd13581cad03c06a7ce4501692794f2a8b70fc56a376c9"},
+    {file = "nvidia_cudss_cu13-0.8.0.10-py3-none-win_amd64.whl", hash = "sha256:c084261bdc9cf3468d0fda5a20c56aa29b54b888d143bbdd39205c19fe3639a3"},
+]
+
+[package.dependencies]
+cuda-toolkit = {version = "==13.*", extras = ["cublas"]}
+
+[package.extras]
+nccl = ["nvidia-nccl-cu13"]
+
+[[package]]
+name = "nvidia-cufft"
+version = "12.5.0.14"
+description = "CUFFT native runtime libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cufft-12.5.0.14-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:091cde103312d6e09366122fe3f67092dcfd94cc9785029d695d6bcffaa76fdf"},
+    {file = "nvidia_cufft-12.5.0.14-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b8be26837a5abad2b5b74f3e92dd29f622a42934b355be0961a48712cbba23ad"},
+    {file = "nvidia_cufft-12.5.0.14-py3-none-win_amd64.whl", hash = "sha256:78e7585159ecf37d73af1ce43a5dea7fd3360e1af71cde08f070c07966a336bc"},
+    {file = "nvidia_cufft-12.5.0.14-py3-none-win_arm64.whl", hash = "sha256:77eaacecf83758e8e20458a199d56359d46596e3a2814af741f27d1f483381e9"},
+]
+
+[package.dependencies]
+nvidia-nvjitlink = "*"
+
+[[package]]
+name = "nvidia-cufile"
+version = "1.20.0.107"
+description = "cuFile GPUDirect libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "nvidia_cufile-1.20.0.107-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:cbd04b0f7b7ae24c1e7c3c52514b80cf89e7157db19c9ae6f3c274fc72af83e6"},
+    {file = "nvidia_cufile-1.20.0.107-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:d134f10ce336c411664d79e3538e4797b38a41d3388edad1ec4a1a8c64c8c03a"},
+]
+
+[[package]]
+name = "nvidia-curand"
+version = "10.4.5.25"
+description = "CURAND native runtime libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_curand-10.4.5.25-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:07c75d8ba14b627d1a01d2c1bfa1eece88f25d564d3aae7e6b6fb44f7bbec9c1"},
+    {file = "nvidia_curand-10.4.5.25-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:22bb226a857e5888fe6b54ae465fc4371296bcff13a35f79e19691bcf454f529"},
+    {file = "nvidia_curand-10.4.5.25-py3-none-win_amd64.whl", hash = "sha256:f6a02a70f5b9715235df31a164a4bf3237a45be1600a5f435f5e4a0d8682eb22"},
+    {file = "nvidia_curand-10.4.5.25-py3-none-win_arm64.whl", hash = "sha256:c998546b8bd1c746f2872cc11ec4c79b006dfed2a5b0acd25e7b710522b2d7f4"},
+]
+
+[[package]]
+name = "nvidia-cusolver"
+version = "12.4.1.2"
+description = "CUDA solver native runtime libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cusolver-12.4.1.2-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:1f54c8e0d5b1ebd183b4c5a79f0709fa90241e8254da381ca5b969ee97c8de32"},
+    {file = "nvidia_cusolver-12.4.1.2-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:b3b8e02fd2f2df869369af075dc3a179d43f6f7b85e94632a7dce556697be044"},
+    {file = "nvidia_cusolver-12.4.1.2-py3-none-win_amd64.whl", hash = "sha256:6b7be7d7dd60ba0e91cae19357a1d8c57dae321c0df99d92792ec025d791cc88"},
+    {file = "nvidia_cusolver-12.4.1.2-py3-none-win_arm64.whl", hash = "sha256:8ec8a68b661ecdb89f4724a993ea9fab5c8096fc14aee5452344628a11529715"},
+]
+
+[package.dependencies]
+nvidia-cublas = "*"
+nvidia-cusparse = "*"
+nvidia-nvjitlink = "*"
+
+[[package]]
+name = "nvidia-cusparse"
+version = "12.9.4.2"
+description = "CUSPARSE native runtime libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cusparse-12.9.4.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:e2ce97f185c9c4b285e4a8fbf02cb96dd1b8dd66736ebe2f0a8da5f6012a4fb7"},
+    {file = "nvidia_cusparse-12.9.4.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:072667e58c851a318738f5527a12eb225cbf058803f2ea451c722d8cf8edddec"},
+    {file = "nvidia_cusparse-12.9.4.2-py3-none-win_amd64.whl", hash = "sha256:2defba1fbe76140c9eedc9fe82d58f11a0e2b7fd2c12dc5fb1267cc076689669"},
+    {file = "nvidia_cusparse-12.9.4.2-py3-none-win_arm64.whl", hash = "sha256:50d7a8c47c377c44ec1db681710156a28246ddfe3bde7be801daa85aba5483cc"},
+]
+
+[package.dependencies]
+nvidia-nvjitlink = "*"
+
+[[package]]
+name = "nvidia-nvfatbin"
+version = "13.5.37"
+description = "NVIDIA compiler library for fatbin interaction"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_nvfatbin-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:35e17e8abcfc1fb5ffe08746ca6bc4e497e9305beab28b17d722a8f2f50f7581"},
+    {file = "nvidia_nvfatbin-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f0f5795d078a00be414e623f39e51e5b6f0dd932762b74db595a2fded3bd2ef0"},
+    {file = "nvidia_nvfatbin-13.5.37-py3-none-win_amd64.whl", hash = "sha256:1a11ec84928c24e8dae01305c7e47fff31146c4efba3fe92605339f6e5273c7c"},
+    {file = "nvidia_nvfatbin-13.5.37-py3-none-win_arm64.whl", hash = "sha256:6e3be223a2392f22b8bd789f394151fe4c8223fa52027cf0b86617feabe79069"},
+]
+
+[[package]]
+name = "nvidia-nvjitlink"
+version = "13.5.37"
+description = "Nvidia JIT LTO Library"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:280d7cb9649704145f074b8dbde500de04ce02d0872e066e20a83c17bcaa93eb"},
+    {file = "nvidia_nvjitlink-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:893f6f9a55b2720ed94913b5ba3332e972da8c78dfa2863d0244403dbd528ffc"},
+    {file = "nvidia_nvjitlink-13.5.37-py3-none-win_amd64.whl", hash = "sha256:4465d4e8f2212118220b580c82523c5654f93a62906bd51d29d79bdfc12376c1"},
+    {file = "nvidia_nvjitlink-13.5.37-py3-none-win_arm64.whl", hash = "sha256:eb30348ae64c525180a280025dd12a089c3e2e1dc4e19cdd58f68c6edc622404"},
+]
+
+[[package]]
+name = "nvidia-nvvm"
+version = "13.5.37"
+description = "NVVM Libraries"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_nvvm-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:c41bfa362e407405163f103c2229f0765f8cc2ed7d148b754dc77f228bf7e070"},
+    {file = "nvidia_nvvm-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b659bd3115b7ac7ec8931e67d0e2c0dd09cd35b08a6a7372df6f8f22c67da80a"},
+    {file = "nvidia_nvvm-13.5.37-py3-none-win_amd64.whl", hash = "sha256:9422cd190cedabca85f88de6674e0ee16f508915698517e04bfaf193f1809c21"},
+    {file = "nvidia_nvvm-13.5.37-py3-none-win_arm64.whl", hash = "sha256:1d7fa33c5c54685233eceb8b9e2911df710b20af538019713fb8ab94ce5b1717"},
+]
+
+[[package]]
+name = "nvmath-python"
+version = "0.1.0"
+description = "NVIDIA Math Python libraries"
+optional = true
+python-versions = ">=3.9"
+groups = ["main"]
+markers = "python_version >= \"3.14\" and extra == \"gpu\""
+files = [
+    {file = "nvmath_python-0.1.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:fb1b32201d6f5afb09c91872000b8ac96b2546999be44f914cfca09bba609a45"},
+    {file = "nvmath_python-0.1.0-cp310-cp310-manylinux_2_28_aarch64.whl", hash = "sha256:145695f4f85b721d7d1e83c2b0a0b8807f3b35e2a04eaa4e4e1332ab530f6855"},
+    {file = "nvmath_python-0.1.0-cp310-cp310-win_amd64.whl", hash = "sha256:ed8954af76d80b90c32021896425bdd099e0640439ae01737c7b53b9d7983dac"},
+    {file = "nvmath_python-0.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a20abbb5b2f06cd6e7dcda29449a9b5c70b51b17d7ef3e74897761c1379af5b4"},
+    {file = "nvmath_python-0.1.0-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:dcfce93dabb47330f400a4271e1cc6612177ff93b7999dc89c31145c753ceac3"},
+    {file = "nvmath_python-0.1.0-cp311-cp311-win_amd64.whl", hash = "sha256:789c82b72e70c3d7daca0b0591b43b0387b07a5e6cca58025c5fcd7b355f7721"},
+    {file = "nvmath_python-0.1.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e82cfe48d1270ac9a29bb18519fa83e9c040a7de206aadd051e7e4b51d1b56ba"},
+    {file = "nvmath_python-0.1.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:cc173b46bb0d6e6ad11e9d50d13f14bda1a9f276fe8cc243d8a63092a0b218f1"},
+    {file = "nvmath_python-0.1.0-cp312-cp312-win_amd64.whl", hash = "sha256:4864d2f45e7eb9666efe03db2edb911070abd31b7e5f96459e1a5a145633016a"},
+    {file = "nvmath_python-0.1.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a964c33b1716725c0dfba5cf94b11989339af4abb8c2c7f64fc7e36c1c25b3cd"},
+    {file = "nvmath_python-0.1.0-cp39-cp39-manylinux_2_28_aarch64.whl", hash = "sha256:b5a4cbf53c746684ab6586c1c555f2b36442e16311f2e1accfc343bdce6f62e0"},
+    {file = "nvmath_python-0.1.0-cp39-cp39-win_amd64.whl", hash = "sha256:ea2d7f2c6a048049648ae101532b728bce2ee5e3ed1f7a874c4d8a473ff66fb0"},
+]
+
+[package.dependencies]
+numpy = ">=1.23,<2"
+pywin32 = {version = "*", markers = "platform_system == \"Windows\""}
+
+[package.extras]
+cu11 = ["cupy-cuda11x", "nvidia-cublas-cu11", "nvidia-cuda-nvrtc-cu11", "nvidia-cufft-cu11", "nvidia-curand-cu11", "nvidia-cusolver-cu11", "nvidia-cusparse-cu11"]
+cu12 = ["cupy-cuda12x", "nvidia-cublas-cu12", "nvidia-cuda-nvrtc-cu12", "nvidia-cufft-cu12", "nvidia-curand-cu12", "nvidia-cusolver-cu12", "nvidia-cusparse-cu12"]
+dx = ["cuda-python (>=12)", "cupy-cuda12x", "numba (==0.59)", "nvidia-cuda-cccl-cu12 (>=12.5.39,<12.6.0) ; platform_machine == \"x86_64\"", "nvidia-cuda-nvcc-cu12 (<12.4)", "nvidia-cuda-nvrtc-cu12 (<12.4)", "nvidia-cuda-runtime-cu12 (<12.4)", "nvidia-mathdx (>=24.4.0,<24.5.0)", "pynvjitlink-cu12 (==0.1.14)"]
+sysctk11 = ["cupy-cuda11x"]
+sysctk12 = ["cupy-cuda12x"]
+
+[[package]]
+name = "nvmath-python"
+version = "1.0.1"
+description = "NVIDIA Math Python libraries"
+optional = true
+python-versions = "<3.15,>=3.10"
+groups = ["main"]
+markers = "extra == \"gpu\" and python_version <= \"3.14\""
+files = [
+    {file = "nvmath_python-1.0.1-cp310-cp310-manylinux_2_28_aarch64.whl", hash = "sha256:c6f07cd271dd184e3da55a1f0b5e371a7d896cc5f8b8d1929e3ce9ff3b65759d"},
+    {file = "nvmath_python-1.0.1-cp310-cp310-manylinux_2_28_x86_64.whl", hash = "sha256:77f700577624c4ce108cc9c78496703e38f22efc1d0e93be5c8e8f9817b72b9e"},
+    {file = "nvmath_python-1.0.1-cp310-cp310-win_amd64.whl", hash = "sha256:fe769394907df0e079224418e098288dcd62ac0e21c25696728e2ef83dcaa53c"},
+    {file = "nvmath_python-1.0.1-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:108aff9d96dcbb824a89b96eff868a8cce4fa15fc4992b9dae8dfffdf002892c"},
+    {file = "nvmath_python-1.0.1-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:31b2268f04afb55aa98f1943128cb702a976c715e159151a3d51c9f84a506be9"},
+    {file = "nvmath_python-1.0.1-cp311-cp311-win_amd64.whl", hash = "sha256:f492ba8d8b04c0072613b0ef4d1960ae0f4036fb1cedc72d6e027ccead9cd657"},
+    {file = "nvmath_python-1.0.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:de14e5334cc356159a0495b6220d33f5beae6811061c6e8b8795e6e7d5a84638"},
+    {file = "nvmath_python-1.0.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:453a55ff890665d0a3ca0b53911159aa1d8df873d864ac905f964ddc1c96a4b6"},
+    {file = "nvmath_python-1.0.1-cp312-cp312-win_amd64.whl", hash = "sha256:45834829f3e77fd300098aad670d280a93e3fce58e0326721f19ae0b5bf3c33f"},
+    {file = "nvmath_python-1.0.1-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:310f13b87f3dcdcdf1e689abb791875b59bff3652ece83112d6f35378bbb7528"},
+    {file = "nvmath_python-1.0.1-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:2da9d611e278fd48cfb3fe6d28d6232d5f529146e828c5e787d5e2e58c9966c4"},
+    {file = "nvmath_python-1.0.1-cp313-cp313-win_amd64.whl", hash = "sha256:b6e0f0782d3acde5e1fae36367966c2a320854dc73ae0b68c242d3efc7dc2087"},
+    {file = "nvmath_python-1.0.1-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:cfca72f7845e883ba981ff4da95ee6d096fc76acf4e26930db7b9d8861505282"},
+    {file = "nvmath_python-1.0.1-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:726d8b208a025fb443f98ce9a5c0d6e07c0261dd41e8a83773db24927d789e4d"},
+    {file = "nvmath_python-1.0.1-cp314-cp314-win_amd64.whl", hash = "sha256:8fc4cf19f2527b4291a3b33634245c824fe5c808b8463b592769fe66a371f1c5"},
+    {file = "nvmath_python-1.0.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:2f370680e51fbb42aec7e731cb59b4373441cd72dbf279dd273563793938310f"},
+    {file = "nvmath_python-1.0.1-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:4f66036f87b0ad975cd506e30b30e87b3731b933481a68cd6c98c129cd4c8ca0"},
+]
+
+[package.dependencies]
+cuda-bindings = [
+    {version = "*"},
+    {version = ">=13.0.1,<14", optional = true, markers = "extra == \"sysctk13\""},
+]
+cuda-core = [
+    {version = ">=0.5.0,<2"},
+    {version = "*", extras = ["cu13"], optional = true, markers = "extra == \"cu13\""},
+]
+cuda-pathfinder = ">=1.5.1,<2.0"
+cuda-toolkit = {version = "==13.*", extras = ["cublas", "cudart", "cufft", "curand", "cusolver", "cusparse", "nvrtc"], optional = true, markers = "extra == \"cu13\""}
+cutensor-cu13 = {version = ">=2.5.0,<3", optional = true, markers = "extra == \"sysctk13\" or extra == \"cu13\""}
+numpy = ">=1.25,<3"
+nvidia-cudss-cu13 = {version = "==0.8.*", optional = true, markers = "extra == \"cu13\""}
+pywin32 = {version = "*", markers = "platform_system == \"Windows\""}
+
+[package.extras]
+cpu = ["mkl ; platform_machine == \"x86_64\" or platform_machine == \"AMD64\"", "nvpl-blas (>=0.3,<1) ; platform_system == \"Linux\" and platform_machine == \"aarch64\"", "nvpl-fft (>=0.3,<1) ; platform_system == \"Linux\" and platform_machine == \"aarch64\""]
+cu12 = ["cuda-core[cu12]", "cutensor-cu12 (>=2.5.0,<3)", "nvidia-cublas-cu12", "nvidia-cuda-nvrtc-cu12", "nvidia-cuda-runtime-cu12", "nvidia-cudss-cu12 (==0.8.*)", "nvidia-cufft-cu12", "nvidia-curand-cu12", "nvidia-cusolver-cu12", "nvidia-cusparse-cu12", "nvmath-python[sysctk12]"]
+cu12-distributed = ["nvidia-cublasmp-cu12 (>=0.8.1,<0.10) ; platform_system == \"Linux\"", "nvidia-cufftmp-cu12 ; platform_system == \"Linux\"", "nvidia-cusolvermp-cu12 (>=0.8.0,<0.10) ; platform_system == \"Linux\"", "nvidia-nvshmem-cu12 (>=3.2.5) ; platform_system == \"Linux\"", "nvmath-python[cu12]", "nvmath-python[sysctk12-distributed]"]
+cu12-dx = ["nvidia-cuda-cccl-cu12 (>12.4.127)", "nvidia-cuda-nvrtc-cu12 (!=12.4.*,!=12.5.0)", "nvmath-python[cu12]", "nvmath-python[sysctk12-dx]"]
+cu13 = ["cuda-core[cu13]", "cuda-toolkit[cublas,cudart,cufft,curand,cusolver,cusparse,nvrtc] (==13.*)", "cutensor-cu13 (>=2.5.0,<3)", "nvidia-cudss-cu13 (==0.8.*)", "nvmath-python[sysctk13]"]
+cu13-distributed = ["cuda-toolkit[cublas] (>=13.0.2) ; platform_system == \"Linux\"", "nvidia-cublasmp-cu13 (>=0.8.1,<0.10) ; platform_system == \"Linux\"", "nvidia-cufftmp-cu13 (>=12.1.3.2) ; platform_system == \"Linux\"", "nvidia-cusolvermp-cu13 (>=0.8.0,<0.10) ; platform_system == \"Linux\"", "nvidia-nvshmem-cu13 (>=3.2.5) ; platform_system == \"Linux\"", "nvmath-python[cu13]", "nvmath-python[sysctk13-distributed]"]
+cu13-dx = ["cuda-toolkit[cccl,nvrtc] (==13.*)", "nvidia-libmathdx-cu13[cu13-tile] ; python_version >= \"3.11\"", "nvidia-libmathdx-cu13[cu13]", "nvmath-python[cu13]", "nvmath-python[sysctk13-dx]"]
+numba = ["cffi", "llvmlite", "numba", "numba-cuda (>=0.28.1,<1)", "numba-cuda-mlir (>=0.4.1,<1) ; python_version >= \"3.11\"", "numpy (<2.5)"]
+sysctk12 = ["cuda-bindings (>=12.9.2,<13)", "cutensor-cu12 (>=2.5.0,<3)"]
+sysctk12-distributed = ["nccl4py (>=0.3.1,<0.4) ; platform_system == \"Linux\"", "nvidia-nccl-cu12 (>=2.29.2) ; platform_system == \"Linux\"", "nvmath-python[sysctk12]"]
+sysctk12-dx = ["nvidia-libmathdx-cu12 (>=0.3.1.9,<0.3.2)", "nvmath-python[numba]", "nvmath-python[sysctk12]"]
+sysctk13 = ["cuda-bindings (>=13.0.1,<14)", "cutensor-cu13 (>=2.5.0,<3)"]
+sysctk13-distributed = ["nccl4py (>=0.3.1,<0.4) ; platform_system == \"Linux\"", "nvidia-nccl-cu13 (>=2.29.2) ; platform_system == \"Linux\"", "nvmath-python[sysctk13]"]
+sysctk13-dx = ["nvidia-libmathdx-cu13[sysctk13-tile] ; python_version >= \"3.11\"", "nvidia-libmathdx-cu13[sysctk13] (>=0.4.2,<0.6)", "nvmath-python[numba]", "nvmath-python[sysctk13]"]
+
+[[package]]
 name = "openpyxl"
 version = "3.1.5"
 description = "A Python library to read/write Excel 2010 xlsx/xlsm files"
@@ -3523,7 +4394,7 @@ description = "Powerful data structures for data analysis, time series, and stat
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
-markers = "python_version == \"3.10\""
+markers = "python_version == \"3.10\" or python_version >= \"3.14\""
 files = [
     {file = "pandas-2.3.3-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:376c6446ae31770764215a6c937f72d917f214b43560603cd60da6408f183b6c"},
     {file = "pandas-2.3.3-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:e19d192383eab2f4ceb30b412b22ea30690c9e618f78870357ae1d682912015a"},
@@ -3583,7 +4454,10 @@ files = [
 ]
 
 [package.dependencies]
-numpy = {version = ">=1.22.4", markers = "python_version < \"3.11\""}
+numpy = [
+    {version = ">=1.22.4", markers = "python_version < \"3.11\""},
+    {version = ">=1.26.0", markers = "python_version >= \"3.12\""},
+]
 python-dateutil = ">=2.8.2"
 pytz = ">=2020.1"
 tzdata = ">=2022.7"
@@ -3620,7 +4494,7 @@ description = "Powerful data structures for data analysis, time series, and stat
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
-markers = "python_version >= \"3.11\""
+markers = "python_version <= \"3.14\" and python_version >= \"3.11\""
 files = [
     {file = "pandas-3.1.1-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:e30c12af3911e750b9c073e0bbc6460655753d0121c5d8c4a1d942462d45eee0"},
     {file = "pandas-3.1.1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:78837bfc15a272896def947e9b47a671363f5291c5266105c68c06d6a1b0045e"},
@@ -4390,10 +5264,42 @@ description = "World timezone definitions, modern and historical"
 optional = false
 python-versions = "*"
 groups = ["main"]
-markers = "python_version == \"3.10\""
+markers = "python_version == \"3.10\" or python_version >= \"3.14\""
 files = [
     {file = "pytz-2026.6-py2.py3-none-any.whl", hash = "sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"},
     {file = "pytz-2026.6.tar.gz", hash = "sha256:3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284"},
+]
+
+[[package]]
+name = "pywin32"
+version = "312"
+description = "Python for Windows Extensions"
+optional = true
+python-versions = ">=3.9"
+groups = ["main"]
+markers = "platform_system == \"Windows\" and extra == \"gpu\""
+files = [
+    {file = "pywin32-312-cp310-cp310-win32.whl", hash = "sha256:772235332b5d1024c696f11cea1ae4be7930f0a8b894bb43db14e3f435f1ff7e"},
+    {file = "pywin32-312-cp310-cp310-win_amd64.whl", hash = "sha256:5dbc35d2b5320dc07f25fa31269cfb767471002b17de5eb067d03da68c7cb2db"},
+    {file = "pywin32-312-cp310-cp310-win_arm64.whl", hash = "sha256:3020656e34f1cf7faeb7bccd2b84653a607c6ff0c55ada85e6487d61716deabd"},
+    {file = "pywin32-312-cp311-cp311-win32.whl", hash = "sha256:17948aeadbdb091f0ced6ef0841620794e68327b94ee415571c1203594b7215c"},
+    {file = "pywin32-312-cp311-cp311-win_amd64.whl", hash = "sha256:d11417d84412f859b722fad0841b3614459ed0047f7542d8362e77884f6b6e8a"},
+    {file = "pywin32-312-cp311-cp311-win_arm64.whl", hash = "sha256:b2200a054ca6d6625c4842fc56a4976a4b47f96b73dbe5538c3f813a80359f47"},
+    {file = "pywin32-312-cp312-cp312-win32.whl", hash = "sha256:dab4f65ac9c4e48400a2a0530c46c3c579cd5905ecd11b80692373915269208b"},
+    {file = "pywin32-312-cp312-cp312-win_amd64.whl", hash = "sha256:b457f6d628a47e8a7346ce22acb7e1a46a4a78b52e1d17e1af56871bd19a93bc"},
+    {file = "pywin32-312-cp312-cp312-win_arm64.whl", hash = "sha256:6017c58e12f6809fbb0555b75df144c2922a9ffd18e4b9b5afa863b6c1a9d950"},
+    {file = "pywin32-312-cp313-cp313-win32.whl", hash = "sha256:7a27df850933d16a8eabfbaeb73d52b273e2da667f80d70b01a89d1f6828d02c"},
+    {file = "pywin32-312-cp313-cp313-win_amd64.whl", hash = "sha256:c53e878d15a1c44788082bfe712a905433473aa38f86375b7cf8b45e3acbaaf9"},
+    {file = "pywin32-312-cp313-cp313-win_arm64.whl", hash = "sha256:59aba5d5940842075343a5ddc6b11f1cdf0d1567fe745290359dfbcc7c2eb831"},
+    {file = "pywin32-312-cp314-cp314-win32.whl", hash = "sha256:a77a90fbb6881238d2ca9c6fd797b25817f3768fe78d214a90137ff055a75f5b"},
+    {file = "pywin32-312-cp314-cp314-win_amd64.whl", hash = "sha256:a4dd3a848290ef724347b19f301045831d8e802fa4464f491b98b1e0a081432e"},
+    {file = "pywin32-312-cp314-cp314-win_arm64.whl", hash = "sha256:9fce94568364e0155e6dfb781ac5d95903be8baf28670632beab1b523f300daa"},
+    {file = "pywin32-312-cp315-cp315-win32.whl", hash = "sha256:5c1fbe4a937a73ae9297384a3da38518cbc694c68ad8a809b2e19acd350f03ed"},
+    {file = "pywin32-312-cp315-cp315-win_amd64.whl", hash = "sha256:c2f03a0f73f804a13c2735b99392b0cd426bb4f2c4d0178e5ac966a0f21618d5"},
+    {file = "pywin32-312-cp315-cp315-win_arm64.whl", hash = "sha256:a8597d28f267b39074aef51fa593530082b39cbe5a074226096857b1fed2dfb9"},
+    {file = "pywin32-312-cp39-cp39-win32.whl", hash = "sha256:d620900033cc7531e50727c3c8333091df5dd3ffe6d68cdca38c03f5821408d5"},
+    {file = "pywin32-312-cp39-cp39-win_amd64.whl", hash = "sha256:dc90147579a905b8635e1b0ec6514967dcb07e6e0d9c42f1477feef14cac23bb"},
+    {file = "pywin32-312-cp39-cp39-win_arm64.whl", hash = "sha256:02ebca0f0242b75292e218065004310d6a477407c09fa449bfe4f6022bc0c0fc"},
 ]
 
 [[package]]
@@ -5055,7 +5961,7 @@ description = "Fundamental algorithms for scientific computing in Python"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
-markers = "python_version == \"3.11\""
+markers = "python_version == \"3.11\" or python_version >= \"3.14\""
 files = [
     {file = "scipy-1.17.1-cp311-cp311-macosx_10_14_x86_64.whl", hash = "sha256:1f95b894f13729334fb990162e911c9e5dc1ab390c58aa6cbecb389c5b5e28ec"},
     {file = "scipy-1.17.1-cp311-cp311-macosx_12_0_arm64.whl", hash = "sha256:e18f12c6b0bc5a592ed23d3f7b891f68fd7f8241d69b7883769eb5d5dfb52696"},
@@ -5135,7 +6041,7 @@ description = "Fundamental algorithms for scientific computing in Python"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
-markers = "python_version >= \"3.12\""
+markers = "python_version <= \"3.14\" and python_version >= \"3.12\""
 files = [
     {file = "scipy-1.18.1-cp312-cp312-macosx_10_15_x86_64.whl", hash = "sha256:457fd7a2a8edeb044ab6ffbc0aa03ff6cd18491356e5e0c834d76ce621b916d1"},
     {file = "scipy-1.18.1-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:e708533e8b2ae2497d65346538a7dcc92814410b25b81432eac66de0f2af8265"},
@@ -5976,9 +6882,10 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 [extras]
 dev = ["black", "build", "flake8", "ipython", "isort", "notebook", "openpyxl", "pygments", "pytest", "pytest-cov", "sphinx", "sphinx-copybutton", "sphinx-toggleprompt", "xlsxwriter"]
 docs = ["ipython", "notebook", "openpyxl", "pygments", "sphinx", "sphinx-copybutton", "sphinx-toggleprompt", "xlsxwriter"]
+gpu = ["cupy-cuda13x", "nvmath-python"]
 test = ["pytest", "pytest-cov"]
 
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10"
-content-hash = "65c68d6568b52d928b9a473587a537719332c29df81b843360a0380d99a9af86"
+content-hash = "da4f38bcd8fa551292a477d8cfad680b0cdf79bb053680f2901c9579374f709d"
