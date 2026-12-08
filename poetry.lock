@@ -1296,7 +1296,7 @@ description = "Python bindings for CUDA"
 optional = true
 python-versions = ">=3.11"
 groups = ["main"]
-markers = "python_version >= \"3.11\" and extra == \"gpu\" and python_version <= \"3.14\""
+markers = "python_version >= \"3.11\" and extra == \"gpu\""
 files = [
     {file = "cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:71c15ed97099a8ef416515d80ddd10770e0f6339234e16855a526d2896516631"},
     {file = "cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:08b7e8d674c3266facb00453a7e34ea7d3ea965c2f594bb728f269f45f39fbe2"},
@@ -1400,7 +1400,7 @@ description = "cuda.core: pythonic CUDA module"
 optional = true
 python-versions = ">=3.11"
 groups = ["main"]
-markers = "python_version >= \"3.11\" and extra == \"gpu\" and python_version <= \"3.14\""
+markers = "python_version >= \"3.11\" and extra == \"gpu\""
 files = [
     {file = "cuda_core-1.3.1-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:30d4a0e2b8859b05a70f4f2b0b3acb050d391fa669f6960c0ef9d658d843054f"},
     {file = "cuda_core-1.3.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6a412d94cf1290747ba5aef6a7c2f2ec7069c9a1f52f08a99123a3a12527119e"},
@@ -1466,7 +1466,7 @@ description = "Pathfinder for CUDA components"
 optional = true
 python-versions = ">=3.11"
 groups = ["main"]
-markers = "python_version >= \"3.11\" and extra == \"gpu\" and python_version <= \"3.14\""
+markers = "python_version >= \"3.11\" and extra == \"gpu\""
 files = [
     {file = "cuda_pathfinder-1.9.1-py3-none-any.whl", hash = "sha256:b743c132f90ad2d1e71d43fd28f31ebcde518f943e50fd44aca62b2a80d5230d"},
 ]
@@ -1478,18 +1478,20 @@ description = "CUDA Toolkit meta-package"
 optional = true
 python-versions = "*"
 groups = ["main"]
-markers = "extra == \"gpu\" and python_version <= \"3.14\""
+markers = "extra == \"gpu\""
 files = [
     {file = "cuda_toolkit-13.5.0-py2.py3-none-any.whl", hash = "sha256:d5b168b8284af2bad07f313b4d9fd5af0d1c7d6a26b7b019f735784ef718a737"},
 ]
 
 [package.dependencies]
 nvidia-cublas = {version = "==13.10.0.20.*", optional = true, markers = "sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and (extra == \"cublas\" or extra == \"cusolver\") or sys_platform == \"linux\" and (extra == \"cublas\" or extra == \"cusolver\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"}
+nvidia-cuda-crt = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvcc\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvcc\""}
+nvidia-cuda-nvcc = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvcc\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvcc\""}
 nvidia-cuda-nvrtc = [
     {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"win32\" and (extra == \"cublas\" or extra == \"nvrtc\") and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (extra == \"cublas\" or extra == \"nvrtc\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"},
     {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and (extra == \"cublas\" or extra == \"nvrtc\") or sys_platform == \"linux\" and (extra == \"cublas\" or extra == \"nvrtc\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"},
 ]
-nvidia-cuda-runtime = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"cudart\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"cudart\""}
+nvidia-cuda-runtime = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"win32\" and (extra == \"cudart\" or extra == \"nvcc\") and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (extra == \"cudart\" or extra == \"nvcc\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"}
 nvidia-cufft = {version = "==12.5.0.14.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"cufft\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"cufft\""}
 nvidia-cufile = {version = "==1.20.0.107.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"cufile\""}
 nvidia-curand = {version = "==10.4.5.25.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"curand\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"curand\""}
@@ -1500,14 +1502,17 @@ nvidia-nvjitlink = [
     {version = ">=13.5.37,<14", optional = true, markers = "sys_platform == \"linux\" and (extra == \"cufft\" or extra == \"cusolver\" or extra == \"cusparse\") and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and (extra == \"cufft\" or extra == \"cusolver\" or extra == \"cusparse\")"},
     {version = ">=13.5.37,<14", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvjitlink\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvjitlink\""},
 ]
-nvidia-nvvm = {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvvm\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvvm\""}
+nvidia-nvvm = [
+    {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvcc\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvcc\""},
+    {version = "==13.5.37.*", optional = true, markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"nvvm\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and extra == \"nvvm\""},
+]
 
 [package.extras]
 all = ["nvidia-cublas (==13.10.0.20.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-cccl (==13.3.5.0.6.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-crt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-culibos (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")", "nvidia-cuda-cuobjdump (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-cupti (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-cuxxfilt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-nvcc (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-nvdisasm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-nvrtc (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-opencl (==13.5.25.*) ; sys_platform == \"linux\" and platform_machine == \"x86_64\" or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-profiler-api (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-runtime (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-sanitizer-api (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cuda-tileiras (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cudla (==13.5.25.*) ; sys_platform == \"linux\" and platform_machine == \"aarch64\"", "nvidia-cufft (==12.5.0.14.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cufile (==1.20.0.107.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")", "nvidia-curand (==10.4.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cusolver (==12.4.1.2.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-cusparse (==12.9.4.2.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-npp (==13.2.0.93.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvfatbin (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjpeg (==13.3.2.43.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvml-dev (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvptxcompiler (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvtx (==13.5.25.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvvm (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
 cccl = ["nvidia-cuda-cccl (==13.3.5.0.6.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
 crt = ["nvidia-cuda-crt (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
 cublas = ["nvidia-cublas (==13.10.0.20.*) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")", "nvidia-cuda-nvrtc (==13.5.37.*) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
-cudart = ["nvidia-cuda-runtime (==13.5.37.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"]
+cudart = ["nvidia-cuda-runtime (==13.5.37.*) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
 cudla = ["nvidia-cudla (==13.5.25.*) ; sys_platform == \"linux\" and platform_machine == \"aarch64\""]
 cufft = ["nvidia-cufft (==12.5.0.14.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")", "nvidia-nvjitlink (>=13.5.37,<14) ; sys_platform == \"win32\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") or sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
 cufile = ["nvidia-cufile (==1.20.0.107.*) ; sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"]
@@ -3771,6 +3776,108 @@ llvmlite = "==0.50.*"
 numpy = ">=1.22,<2.6"
 
 [[package]]
+name = "numba-cuda-mlir"
+version = "0.5.4"
+description = "numba-cuda-mlir Python Compiler"
+optional = true
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "python_version == \"3.10\" and extra == \"gpu\""
+files = [
+    {file = "numba_cuda_mlir-0.5.4-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e724f8cfc2fdabebc1e7edd00ca9487301498f935bb010a8f7cd8b6afaefbf6e"},
+    {file = "numba_cuda_mlir-0.5.4-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8d605b148d17a66ed325299261a2dfc5c8f6471d85c8484a9b9e90cd7d9e7dc7"},
+    {file = "numba_cuda_mlir-0.5.4-cp310-cp310-win_amd64.whl", hash = "sha256:4ebf5b9143e1e9a2a3f7146eb6c4f4af6eb2615d266eb46c863f9c6e9e5e70f2"},
+    {file = "numba_cuda_mlir-0.5.4-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d83f0a69ab1f875e89721736e57a269bd2d19fcf4f6854e1c2c89ce43e34f028"},
+    {file = "numba_cuda_mlir-0.5.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4c25063c9f22afd953a8f6e548f5b5756249581336018187989eb9f4990e1be3"},
+    {file = "numba_cuda_mlir-0.5.4-cp311-cp311-win_amd64.whl", hash = "sha256:ea2c04e659bc234df405efca782e8faeae1832c9c83d9451754df8f7ca8ce0cc"},
+    {file = "numba_cuda_mlir-0.5.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:39dac9cabea7fd95aa9f322c6b160af814c03ad3427bb3646fbe2ce00ac2eeed"},
+    {file = "numba_cuda_mlir-0.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:327206fdfb112543cbae36c5f8961e5776a8189df19a03df0c6abb342a02c3f4"},
+    {file = "numba_cuda_mlir-0.5.4-cp312-cp312-win_amd64.whl", hash = "sha256:d40b0b4654bb4c2f7be58fe31aff5ba37db6ee7ce63da7f088d2e9221319e2e6"},
+    {file = "numba_cuda_mlir-0.5.4-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:4d8b9fda2800adf48dfd0cfb49b6cd71e9abab5b8d67856306233500bba71aaa"},
+    {file = "numba_cuda_mlir-0.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:958adab0338aaa7e6c7e39d028812f7506e185f9c763756b95bbdc07ee3ba21a"},
+    {file = "numba_cuda_mlir-0.5.4-cp313-cp313-win_amd64.whl", hash = "sha256:16058cd453ec717f091f47a630c7e014a585a592f39feb388b9e491921cc02f0"},
+    {file = "numba_cuda_mlir-0.5.4-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5bd42215cf146d61eefbd0e848d0e2d4f3f48009fe21e5ae58174f984cca7f8e"},
+    {file = "numba_cuda_mlir-0.5.4-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:669a14c69524e62169ca00c5a46c327c04141cb55676cde2ed01ef3774944053"},
+    {file = "numba_cuda_mlir-0.5.4-cp314-cp314-win_amd64.whl", hash = "sha256:a034c4461e2105a15deefc4ebc25c8ba1eb78f690115079fb186aaf98f735a19"},
+    {file = "numba_cuda_mlir-0.5.4-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b1ba33820a4a3948c91a2eacecaf217e39ac9bdc528b680f473587c893028ffc"},
+    {file = "numba_cuda_mlir-0.5.4-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:938f671ed6a0fba6104965b5898493240f89cf4a8aaae49baa69bfdfdf1e4c9b"},
+    {file = "numba_cuda_mlir-0.5.4-cp314-cp314t-win_amd64.whl", hash = "sha256:73e0ac4b4b6d7953eeb7a772d906dc63ec6bfbc46ec927c952ed4e0c5e9fb586"},
+]
+
+[package.dependencies]
+cuda-bindings = [
+    {version = ">=12.9.1,<14.0.0"},
+    {version = "==13.*", optional = true, markers = "extra == \"cu13\""},
+]
+cuda-core = ">=0.5.1,<2.0.0"
+cuda-toolkit = {version = "==13.*", extras = ["cudart", "nvcc", "nvrtc"], optional = true, markers = "extra == \"cu13\""}
+numpy = "*"
+nvidia-nvjitlink = {version = ">=13.0.0,<14.0.0", optional = true, markers = "extra == \"cu13\""}
+typing-extensions = {version = "*", markers = "python_version < \"3.12\""}
+
+[package.extras]
+cu12 = ["cuda-bindings (>=12.9.1,<13.0.0)", "cuda-toolkit[cudart,nvcc,nvrtc] (==12.*)", "nvidia-nvjitlink-cu12 (>=12.3.0,<13.0.0)"]
+cu13 = ["cuda-bindings (==13.*)", "cuda-toolkit[cudart,nvcc,nvrtc] (==13.*)", "nvidia-nvjitlink (>=13.0.0,<14.0.0)"]
+
+[[package]]
+name = "numba-cuda-mlir"
+version = "0.6.1"
+description = "numba-cuda-mlir Python Compiler"
+optional = true
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version >= \"3.11\" and extra == \"gpu\""
+files = [
+    {file = "numba_cuda_mlir-0.6.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e3d28dd9da036b07b73772c68926fb9f3b5312d3f1a0c50d2066eb38d1fdfeb7"},
+    {file = "numba_cuda_mlir-0.6.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:236d27e51979a08ab1726fbaa17dbf24c4273d401f7f888fd7a16294ad34c03e"},
+    {file = "numba_cuda_mlir-0.6.1-cp311-cp311-win_amd64.whl", hash = "sha256:1f8571ab0a4e76901c2d5de65aa5c609c5dad0ca332ae8fef9e38cb22069ca41"},
+    {file = "numba_cuda_mlir-0.6.1-cp311-cp311-win_arm64.whl", hash = "sha256:e2ae340f5446d988ada7645233cb1ff0ec8c89060af560a2e2172eca15ac6aef"},
+    {file = "numba_cuda_mlir-0.6.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9a36e343d8003e8f37c671a31ab078b2cf01bd94f1fa771415481e3b892b8ab9"},
+    {file = "numba_cuda_mlir-0.6.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:93cccec5d34db24f8d032611152ca19d5d2f01381f1862009e0d418b7032ec65"},
+    {file = "numba_cuda_mlir-0.6.1-cp312-cp312-win_amd64.whl", hash = "sha256:01472e0ced94e8a6539b7822fa2d3c2edf5dcf9a9d3c2b763c0de58d5e5d4e36"},
+    {file = "numba_cuda_mlir-0.6.1-cp312-cp312-win_arm64.whl", hash = "sha256:bb345a55414cdc3935b9a936aba291d7f74ccaaf7e84fb8f4ad84df686191708"},
+    {file = "numba_cuda_mlir-0.6.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f15061dcc3557541049dd6cf757f07f6d7eedaccc7ee1e7ea78d1826ea6188a3"},
+    {file = "numba_cuda_mlir-0.6.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e3fde4076ac74d4dbbb1a86e9c035d2f3f5b97a12343cd23ecf6cbacd93d9b7c"},
+    {file = "numba_cuda_mlir-0.6.1-cp313-cp313-win_amd64.whl", hash = "sha256:a8c9a582c73de03647dc8e0d246e0c92dd39b0a162cdca7bebc25f000b0b9a35"},
+    {file = "numba_cuda_mlir-0.6.1-cp313-cp313-win_arm64.whl", hash = "sha256:71ed4687b95ecd556926e5ec156df0f3232e5b58404975295c514b6bd5652ddf"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ed4b7756934dce6b330032044d1fa04eca7fdf81876e5669c2d14be6561af3fd"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a5b73549efcba5a8348a6ed86d59f917f2ddc23db5d8694935641f5226398a24"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314-win_amd64.whl", hash = "sha256:04dd507f26337c1a811ee7283e61239c6a48b2275a3592873eaa2577fcd2bd80"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314-win_arm64.whl", hash = "sha256:dfefdd2a78834881d86be391e211493139050f34efe731b2396b820319fe626e"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:18765c06a7a1c58c885d767c823f1466321078e490a06347a4690a84e6a58b36"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a1b6341f9fe325488d71a2974bc9666c5570658bb225d17011257e51bb026288"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314t-win_amd64.whl", hash = "sha256:eda5c532a5d2fac68bbde15d854cd614a007ea9c9b90621319da59491576865e"},
+    {file = "numba_cuda_mlir-0.6.1-cp314-cp314t-win_arm64.whl", hash = "sha256:30e2c05fc210355ebb87f420f20842186f5f314a75f9bc18b8c28c808d772158"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ec3048da62d24eb1aa4ded50bb9c8b13869e5aeead48e5c332e0626dab3f2f3f"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b0986ec770d5f4921e6a2f007a0f5d32ce9b057cb098eddc4f7b8f12c2d52d71"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315-win_amd64.whl", hash = "sha256:9a19f266dfdf3446b59de4ed0f06f64d8f61b7b329cd55b0c4fd052751ae2440"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315-win_arm64.whl", hash = "sha256:30af659edebd17f1b98454ef9a921633ac142f9da213d85079c976d45542de14"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6cb2848e59a0ed5face8fceab71cccd7a6e7f7ce3b16a3a1253a1be7173ca2ac"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f70e751b2fee73f8fcb92af6f919bb512cee9ae34871aa6a08c817462ec30650"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315t-win_amd64.whl", hash = "sha256:0a80d114495ff11feb20d05999cc98a5ba68b86155681442f543e59d4e39b5e2"},
+    {file = "numba_cuda_mlir-0.6.1-cp315-cp315t-win_arm64.whl", hash = "sha256:55db208fb5cd9fa51777551820dd38ca8c9eefcc40ed3bb94bb7acf8d0782bcd"},
+]
+
+[package.dependencies]
+cuda-bindings = [
+    {version = ">=12.9.1,<14.0.0"},
+    {version = "==13.*", optional = true, markers = "extra == \"cu13\""},
+]
+cuda-core = [
+    {version = ">=0.5.1,<2.0.0"},
+    {version = ">=0.5.1,<2.0.0", extras = ["cu13"], optional = true, markers = "extra == \"cu13\""},
+]
+cuda-pathfinder = ">=1.8.3,<2.0"
+cuda-toolkit = {version = "==13.*", extras = ["cudart", "nvcc", "nvrtc"], optional = true, markers = "extra == \"cu13\""}
+numpy = "*"
+nvidia-nvjitlink = {version = ">=13.0.0,<14.0.0", optional = true, markers = "extra == \"cu13\""}
+typing-extensions = {version = "*", markers = "python_version < \"3.12\""}
+
+[package.extras]
+cu12 = ["cuda-bindings (>=12.9.1,<13.0.0)", "cuda-core[cu12] (>=0.5.1,<2.0.0)", "cuda-toolkit[cudart,nvcc,nvrtc] (==12.*)", "nvidia-nvjitlink-cu12 (>=12.3.0,<13.0.0)"]
+cu13 = ["cuda-bindings (==13.*)", "cuda-core[cu13] (>=0.5.1,<2.0.0)", "cuda-toolkit[cudart,nvcc,nvrtc] (==13.*)", "nvidia-nvjitlink (>=13.0.0,<14.0.0)"]
+
+[[package]]
 name = "numpy"
 version = "1.26.4"
 description = "Fundamental package for array computing in Python"
@@ -4050,7 +4157,7 @@ description = "CUBLAS native runtime libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"linux\" and python_version <= \"3.14\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and python_version <= \"3.14\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
 files = [
     {file = "nvidia_cublas-13.10.0.20-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:dcc6d63884c53d07e267ce7e6feac17b2538cebaafec5db865736c3e28e4dc84"},
     {file = "nvidia_cublas-13.10.0.20-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:c5f3418c0a845232a8cabc58f6fa52cfae7d8bd3680d94c3907aca710fd48d70"},
@@ -4062,13 +4169,48 @@ files = [
 nvidia-cuda-nvrtc = "*"
 
 [[package]]
+name = "nvidia-cuda-crt"
+version = "13.5.37"
+description = "CUDA C Runtime"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" or sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cuda_crt-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:9ed2c565fdf3244fa6719769a80a466b85bfd4b1467ea339353bc91c971d09e0"},
+    {file = "nvidia_cuda_crt-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e898b7f73d3035fa89915a3f7bf3b54a73e90249746111aed295822c4729bb29"},
+    {file = "nvidia_cuda_crt-13.5.37-py3-none-win_amd64.whl", hash = "sha256:30cded98a895e80586b4e233afd4e09e511205c767f1921a28710900a2399818"},
+    {file = "nvidia_cuda_crt-13.5.37-py3-none-win_arm64.whl", hash = "sha256:a737531f9da5224958c771a5c428e007d8ffd5606d758f945713eac02517a2f9"},
+]
+
+[[package]]
+name = "nvidia-cuda-nvcc"
+version = "13.5.37"
+description = "CUDA nvcc"
+optional = true
+python-versions = ">=3"
+groups = ["main"]
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" or sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+files = [
+    {file = "nvidia_cuda_nvcc-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:588eda18eb5076ae859fe272844b526459228af22df0b117f54eec3aa82bc9c8"},
+    {file = "nvidia_cuda_nvcc-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f5c4f7ead5d964fb4af42bbf1e6d3ec3c1e6e9d83b53749f691d387e7fcaa3a7"},
+    {file = "nvidia_cuda_nvcc-13.5.37-py3-none-win_amd64.whl", hash = "sha256:2e33114ed3109eabfaa820cf8ddd534d0b98c47065f8390a56e6eaae04dcca31"},
+    {file = "nvidia_cuda_nvcc-13.5.37-py3-none-win_arm64.whl", hash = "sha256:90cd227f071d1e36daf4f70ef7b57fd03f9f1c5a53ed9e9e47aece05f5af3c39"},
+]
+
+[package.dependencies]
+nvidia-cuda-crt = "*"
+nvidia-cuda-runtime = "*"
+nvidia-nvvm = "*"
+
+[[package]]
 name = "nvidia-cuda-nvrtc"
 version = "13.5.37"
 description = "NVRTC native runtime libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" or sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
 files = [
     {file = "nvidia_cuda_nvrtc-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:86b4d68058807988b7d9af5b44917a0601e9c337f35ccd657bfb3c759ff8d8bc"},
     {file = "nvidia_cuda_nvrtc-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:36e4fa2a8ada293f5693d308e531c196ab6f91cf7a0ff479bf96a537d43a6096"},
@@ -4083,7 +4225,7 @@ description = "CUDA Runtime native Libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" or sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
 files = [
     {file = "nvidia_cuda_runtime-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:de2dc5a7367974228b0a69588a9acc9340d3768bef1bf38bf0801eb08497cd2d"},
     {file = "nvidia_cuda_runtime-13.5.37-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:df2b79a8852f10d1fef8c848489c49eebb5754051bf870202a862831412b179d"},
@@ -4098,7 +4240,7 @@ description = "CUDLA native runtime libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "platform_system == \"Linux\" and platform_machine == \"aarch64\" and extra == \"gpu\" and python_version <= \"3.14\""
+markers = "platform_machine == \"aarch64\" and extra == \"gpu\" and platform_system == \"Linux\""
 files = [
     {file = "nvidia_cudla-13.5.25-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1bf70ed15c0e37773193c9bbb69067b91578282aa896b54e057eba05d3063f52"},
 ]
@@ -4130,7 +4272,7 @@ description = "CUFFT native runtime libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and python_version <= \"3.14\" or sys_platform == \"linux\" and extra == \"gpu\" and python_version <= \"3.14\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"
 files = [
     {file = "nvidia_cufft-12.5.0.14-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:091cde103312d6e09366122fe3f67092dcfd94cc9785029d695d6bcffaa76fdf"},
     {file = "nvidia_cufft-12.5.0.14-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b8be26837a5abad2b5b74f3e92dd29f622a42934b355be0961a48712cbba23ad"},
@@ -4148,7 +4290,7 @@ description = "cuFile GPUDirect libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" and python_version <= \"3.14\""
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\""
 files = [
     {file = "nvidia_cufile-1.20.0.107-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:cbd04b0f7b7ae24c1e7c3c52514b80cf89e7157db19c9ae6f3c274fc72af83e6"},
     {file = "nvidia_cufile-1.20.0.107-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:d134f10ce336c411664d79e3538e4797b38a41d3388edad1ec4a1a8c64c8c03a"},
@@ -4161,7 +4303,7 @@ description = "CURAND native runtime libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and python_version <= \"3.14\" or sys_platform == \"linux\" and extra == \"gpu\" and python_version <= \"3.14\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"
 files = [
     {file = "nvidia_curand-10.4.5.25-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:07c75d8ba14b627d1a01d2c1bfa1eece88f25d564d3aae7e6b6fb44f7bbec9c1"},
     {file = "nvidia_curand-10.4.5.25-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:22bb226a857e5888fe6b54ae465fc4371296bcff13a35f79e19691bcf454f529"},
@@ -4176,7 +4318,7 @@ description = "CUDA solver native runtime libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"linux\" and python_version <= \"3.14\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or sys_platform == \"win32\" and python_version <= \"3.14\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
 files = [
     {file = "nvidia_cusolver-12.4.1.2-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:1f54c8e0d5b1ebd183b4c5a79f0709fa90241e8254da381ca5b969ee97c8de32"},
     {file = "nvidia_cusolver-12.4.1.2-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:b3b8e02fd2f2df869369af075dc3a179d43f6f7b85e94632a7dce556697be044"},
@@ -4196,7 +4338,7 @@ description = "CUSPARSE native runtime libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\") and python_version <= \"3.14\" or sys_platform == \"linux\" and extra == \"gpu\" and python_version <= \"3.14\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\")"
 files = [
     {file = "nvidia_cusparse-12.9.4.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:e2ce97f185c9c4b285e4a8fbf02cb96dd1b8dd66736ebe2f0a8da5f6012a4fb7"},
     {file = "nvidia_cusparse-12.9.4.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:072667e58c851a318738f5527a12eb225cbf058803f2ea451c722d8cf8edddec"},
@@ -4214,7 +4356,7 @@ description = "NVIDIA compiler library for fatbin interaction"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" or sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
 files = [
     {file = "nvidia_nvfatbin-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:35e17e8abcfc1fb5ffe08746ca6bc4e497e9305beab28b17d722a8f2f50f7581"},
     {file = "nvidia_nvfatbin-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f0f5795d078a00be414e623f39e51e5b6f0dd932762b74db595a2fded3bd2ef0"},
@@ -4229,7 +4371,7 @@ description = "Nvidia JIT LTO Library"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "extra == \"gpu\""
 files = [
     {file = "nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:280d7cb9649704145f074b8dbde500de04ce02d0872e066e20a83c17bcaa93eb"},
     {file = "nvidia_nvjitlink-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:893f6f9a55b2720ed94913b5ba3332e972da8c78dfa2863d0244403dbd528ffc"},
@@ -4244,7 +4386,7 @@ description = "NVVM Libraries"
 optional = true
 python-versions = ">=3"
 groups = ["main"]
-markers = "python_version <= \"3.14\" and sys_platform == \"linux\" and extra == \"gpu\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") or python_version <= \"3.14\" and sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
+markers = "sys_platform == \"linux\" and (platform_machine == \"aarch64\" or platform_machine == \"x86_64\") and extra == \"gpu\" or sys_platform == \"win32\" and extra == \"gpu\" and (platform_machine == \"ARM64\" or platform_machine == \"AMD64\")"
 files = [
     {file = "nvidia_nvvm-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:c41bfa362e407405163f103c2229f0765f8cc2ed7d148b754dc77f228bf7e070"},
     {file = "nvidia_nvvm-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b659bd3115b7ac7ec8931e67d0e2c0dd09cd35b08a6a7372df6f8f22c67da80a"},
@@ -6705,7 +6847,7 @@ description = "Backported and Experimental Type Hints for Python 3.9+"
 optional = true
 python-versions = ">=3.9"
 groups = ["main"]
-markers = "python_version == \"3.10\" and (extra == \"docs\" or extra == \"dev\" or extra == \"test\") or extra == \"docs\" or extra == \"dev\""
+markers = "(python_version < \"3.12\" or extra == \"docs\" or extra == \"dev\") and (python_version == \"3.10\" or extra == \"docs\" or extra == \"dev\" or extra == \"gpu\") and (extra == \"docs\" or extra == \"dev\" or extra == \"gpu\" or extra == \"test\")"
 files = [
     {file = "typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"},
     {file = "typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"},
@@ -6882,10 +7024,10 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 [extras]
 dev = ["black", "build", "flake8", "ipython", "isort", "notebook", "openpyxl", "pygments", "pytest", "pytest-cov", "sphinx", "sphinx-copybutton", "sphinx-toggleprompt", "xlsxwriter"]
 docs = ["ipython", "notebook", "openpyxl", "pygments", "sphinx", "sphinx-copybutton", "sphinx-toggleprompt", "xlsxwriter"]
-gpu = ["cupy-cuda13x", "nvmath-python"]
+gpu = ["cupy-cuda13x", "numba-cuda-mlir", "nvmath-python"]
 test = ["pytest", "pytest-cov"]
 
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10"
-content-hash = "da4f38bcd8fa551292a477d8cfad680b0cdf79bb053680f2901c9579374f709d"
+content-hash = "0599b014d854c6fcc94d5ad2c053caf001e6b8b2528e7f7009b617431cbf1742"

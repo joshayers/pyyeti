@@ -15,7 +15,6 @@ import scipy.signal as signal
 import scipy.interpolate as interp
 from pyyeti import dsp, psd
 
-
 # FIXME: We need the str/repr formatting used in Numpy < 1.14.
 try:
     np.set_printoptions(legacy="1.13")
@@ -477,7 +476,7 @@ def _mk_par_globals(wn, sig, srsmax, hist):
 def _dosrs_nohist(args):
     """Utility routine for parallel processing for when
     `getresp` is False"""
-    (j, (coeffunc, Q, dT, methfunc, S)) = args
+    j, (coeffunc, Q, dT, methfunc, S) = args
     b, a = coeffunc(Q, dT, WN_[j])
     resphist = signal.lfilter(b, a, SIG_, axis=0)
     SRSmax_[j] = methfunc(resphist[S:])
@@ -486,7 +485,7 @@ def _dosrs_nohist(args):
 def _dosrs(args):
     """Utility routine for parallel processing for when
     `getresp` is True"""
-    (j, (coeffunc, Q, dT, methfunc, S)) = args
+    j, (coeffunc, Q, dT, methfunc, S) = args
     b, a = coeffunc(Q, dT, WN_[j])
     resphist = signal.lfilter(b, a, SIG_, axis=0)
     SRSmax_[j] = methfunc(resphist[S:])
@@ -506,7 +505,7 @@ def _mk_par_globals_ic(wn, sig, icvals, srsmax, hist):
 def _dosrs_nohist_ic(args):
     """Utility routine for parallel processing for when
     `getresp` is False"""
-    (j, (coeffunc, Q, dT, methfunc, S, stype)) = args
+    j, (coeffunc, Q, dT, methfunc, S, stype) = args
     b, a = coeffunc(Q, dT, WN_[j])
     resphist = signal.lfilter(b, a, SIG_, axis=0)
     if stype == "reldisp":
@@ -522,7 +521,7 @@ def _dosrs_nohist_ic(args):
 def _dosrs_ic(args):
     """Utility routine for parallel processing for when
     `getresp` is True"""
-    (j, (coeffunc, Q, dT, methfunc, S, stype)) = args
+    j, (coeffunc, Q, dT, methfunc, S, stype) = args
     b, a = coeffunc(Q, dT, WN_[j])
     resphist = signal.lfilter(b, a, SIG_, axis=0)
     if stype == "reldisp":
@@ -641,7 +640,7 @@ def _add_one_cycle(sig, freq, sr, H, ic, s1):
     return sig, sig.shape[0]
 
 
-def srs(
+def srs(  # noqa: C901
     sig,
     sr,
     freq,
@@ -1009,7 +1008,7 @@ def srs(
     if Q <= 0.5:
         raise ValueError("Q must be > 0.5 since SRS assumes underdamped equations.")
 
-    (coeffunc, methfunc, rollfunc, ptr) = _process_inputs(stype, peak, rolloff, time)
+    coeffunc, methfunc, rollfunc, ptr = _process_inputs(stype, peak, rolloff, time)
     freq = np.atleast_1d(freq)
     wn = 2 * pi * freq
     LF = len(freq)
@@ -1411,7 +1410,7 @@ def vrs(spec, freq, Q, linear, Fn=None, getmiles=False, getresp=False):
     return z_vrs
 
 
-def srs_frf(
+def srs_frf(  # noqa: C901
     frf,
     frf_frq,
     srs_frq,
@@ -1419,7 +1418,7 @@ def srs_frf(
     *,
     getresp=False,
     return_srs_frq=None,
-    scale_by_Q_only=False
+    scale_by_Q_only=False,
 ):
     r"""
     Compute SRS from frequency response functions.
