@@ -139,7 +139,7 @@ def absacce(Q: float, dT: float, wn: npt.NDArray, ab_coeff: npt.NDArray):
         E2 = E * E
         B = dT * wd
         C = E * cos(B)
-        if wn == 0:
+        if wn[tid] == 0:
             ab_coeff[tid, 2] = 0.0
             ab_coeff[tid, 3] = 0.0
             ab_coeff[tid, 4] = 0.0
