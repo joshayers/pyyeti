@@ -253,7 +253,7 @@ def pacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = 0.0
         else:
             S = E * sin(B)
-            f = dT * wn
+            f = dT * wn[tid]
             q = (2.0 * zeta * zeta - 1) / sqz
             two_q_s = 2.0 * q * S
             ab_coeff[tid, 2] = ((1.0 - C) / Q - q * S - wn[tid] * dT) / f
