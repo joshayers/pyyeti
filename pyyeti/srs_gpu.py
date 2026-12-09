@@ -9,6 +9,7 @@ import multiprocessing as mp
 import os
 from math import sin, cos, exp, sqrt, pi
 from warnings import warn
+import numba
 import numpy as np
 import scipy.signal as signal
 import scipy.interpolate as interp
@@ -103,7 +104,7 @@ SRSmax_ = None
 WN_ = None
 
 
-@cuda.jit
+@cuda.jit(fastmath=True)
 def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get absolute acceleration
@@ -133,7 +134,7 @@ def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = E2 - Sb
 
 
-@cuda.jit
+@cuda.jit(fastmath=True)
 def relacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get relative acceleration
@@ -163,7 +164,7 @@ def relacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = -1.0 * Sb
 
 
-@cuda.jit
+@cuda.jit(fastmath=True)
 def reldisp(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get relative displacement
@@ -197,7 +198,7 @@ def reldisp(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
 
 
-@cuda.jit
+@cuda.jit(fastmath=True)
 def pvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get pseudo-velocity
@@ -229,7 +230,7 @@ def pvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
 
 
-@cuda.jit
+@cuda.jit(fastmath=True)
 def pacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get pseudo-acceleration
@@ -261,7 +262,7 @@ def pacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
 
 
-@cuda.jit
+@cuda.jit(fastmath=True)
 def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get relative velocity
@@ -292,6 +293,57 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 2] = (C + Sz - 1.0) / f
             ab_coeff[tid, 3] = (1.0 - E2 - 2.0 * Sz) / f
             ab_coeff[tid, 4] = (E2 + Sz - C) / f
+
+
+@numba.jit
+def srs_step(
+    ab_coeffs: cpt.ArrayLike,
+    resp: cpt.ArrayLike,
+    i: int,
+    sig_im0: float,
+    sig_im1: float,
+    sig_im2: float,
+) -> float:
+    """One SRS step."""
+    im0 = (i - 0) % 4
+    im1 = (i - 1) % 4
+    im2 = (i - 2) % 4
+    resp[im0] = (
+        ab_coeffs[0] * resp[im1]
+        + ab_coeffs[1] * resp[im2]
+        + ab_coeffs[2] * sig_im0
+        + ab_coeffs[3] * sig_im1
+        + ab_coeffs[4] * sig_im2
+    )
+    return resp[im0]
+
+
+@cuda.jit(fastmath=True)
+def apply_srs_noresp(
+    sig: cpt.ArrayLike,
+    wn: cpt.ArrayLike,
+    ab_coeffs: cpt.ArrayLike,
+    primary: bool,
+    residual: bool,
+    resp: cpt.ArrayLike,
+    output: cpt.ArrayLike,
+):
+    """Apply the SRS."""
+    i = cuda.grid(1)
+    if i < wn.shape[0]:
+        n_steps = sig.shape[0]
+        ab_coeffs_i = ab_coeffs[i, :]
+        resp_i = resp[i, :]
+        max_i = -np.inf
+
+        j = 0
+        srs_step(ab_coeffs_i, resp_i, i, sig[j], sig[j], sig[j])
+
+        j = 1
+        srs_step(ab_coeffs_i, resp_i, i, sig[j], sig[j - 1], sig[j - 1])
+
+        for j in range(2, n_steps):
+            srs_step(ab_coeffs_i, resp_i, i, sig[j], sig[j - 1], sig[j - 2])
 
 
 def _absmeth(resp):
