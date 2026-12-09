@@ -230,6 +230,8 @@ def _srs_step(
 
 def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
     """Create an SRS function with the specified envelope."""
+    # TODO: move primary into factory function, which turns it into a compile-time
+    #       constant
 
     @cuda.jit(fastmath=True)
     def srs_noresp(
@@ -249,23 +251,22 @@ def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
             resp_i = resp[i, :]
             resp_i[:] = 0.0
             ab_coeffs_i = ab_coeffs[i, :]
-            primary_switch = 1.0 if primary else 0.0
             env_i = env_initial
 
             # time step 0
             j = 0
             next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j], sig[j])
-            env_i = envelope_func(env_i, next, primary_switch)
+            env_i = envelope_func(env_i, next, primary)
 
             # time step 1
             j = 1
             next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 1])
-            env_i = envelope_func(env_i, next, primary_switch)
+            env_i = envelope_func(env_i, next, primary)
 
             # time steps 2 through n_steps - 1
             for j in range(2, n_steps):
                 next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
-                env_i = envelope_func(env_i, next, primary_switch)
+                env_i = envelope_func(env_i, next, primary)
 
             freq_i = freq[i]
             if freq_i == 0.0 or not residual:
@@ -277,17 +278,17 @@ def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
             if n_residual > 0:
                 j = n_steps
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, sig[j - 1], sig[j - 2])
-                env_i = envelope_func(env_i, next, 1.0)
+                env_i = envelope_func(env_i, next, True)
 
             # time step n_steps
             if n_residual > 1:
                 j = n_steps + 1
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, sig[j - 2])
-                env_i = envelope_func(env_i, next, 1.0)
+                env_i = envelope_func(env_i, next, True)
 
             for j in range(n_steps + 2, n_steps + n_residual):
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, 0.0)
-                env_i = envelope_func(env_i, next, 1.0)
+                env_i = envelope_func(env_i, next, True)
 
             output[i] = env_i
 
@@ -295,25 +296,15 @@ def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
 
 
 @cuda.jit(device=True, fastmath=True)
-def _absmeth(max_i: float, next: float, switch: float) -> float:
-    return max(max_i, abs(next) * switch)
+def _absmeth(env_i: float, next: float, switch: bool) -> float:
+    return max(env_i, abs(next)) if switch else env_i
 
 
-def _posmeth(resp):
-    return abs(resp.max(axis=0))
+@cuda.jit(device=True, fastmath=True)
+def _possmeth(env_i: float, next: float, switch: bool) -> float:
+    return max(env_i, next) if switch else env_i
 
 
-def _possmeth(resp):
-    return resp.max(axis=0)
-
-
-def _negmeth(resp):
-    return abs(resp.min(axis=0))
-
-
-def _negsmeth(resp):
-    return resp.min(axis=0)
-
-
-def _rmsmeth(resp):
-    return np.sqrt((resp**2).mean(axis=0))
+@cuda.jit(device=True, fastmath=True)
+def _negsmeth(env_i: float, next: float, switch: bool) -> float:
+    return min(env_i, next) if switch else env_i
