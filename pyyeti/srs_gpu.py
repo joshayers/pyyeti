@@ -4,7 +4,8 @@ Tools for calculating the shock response spectrum. Adapted and
 enhanced from the Yeti version.
 """
 
-from math import cos, exp, sin, sqrt
+from math import ceil, cos, exp, sin, sqrt
+from typing import Callable
 import cupy.typing as cpt
 import numpy as np
 from numba_cuda_mlir import cuda
@@ -208,7 +209,7 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
 
 
 @cuda.jit(device=True, fastmath=True)
-def srs_step(
+def _srs_step(
     ab_coeffs: cpt.ArrayLike,
     resp: cpt.ArrayLike,
     j: int,
@@ -227,47 +228,75 @@ def srs_step(
     return next
 
 
-@cuda.jit(fastmath=True)
-def apply_srs_noresp(
-    sig: cpt.ArrayLike,
-    wn: cpt.ArrayLike,
-    ab_coeffs: cpt.ArrayLike,
-    primary: bool,
-    residual: bool,
-    resp: cpt.ArrayLike,
-    output: cpt.ArrayLike,
-):
-    """Apply the SRS."""
-    i = cuda.grid(1)
-    if i < wn.shape[0]:
-        n_steps = sig.shape[0]
-        resp_i = resp[i, :]
-        resp_i[:] = 0.0
-        ab_coeffs_i = ab_coeffs[i, :]
-        primary_switch = 1.0 if primary else 0.0
-        max_i = -np.inf
+def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
+    """Create an SRS function with the specified envelope."""
 
-        # time step 0
-        j = 0
-        next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j], sig[j])
-        max_i = max(max_i, abs(next) * primary_switch)
+    @cuda.jit(fastmath=True)
+    def srs_noresp(
+        sig: cpt.ArrayLike,
+        sr: float,
+        freq: cpt.ArrayLike,
+        ab_coeffs: cpt.ArrayLike,
+        primary: bool,
+        residual: bool,
+        resp: cpt.ArrayLike,
+        output: cpt.ArrayLike,
+    ):
+        """Apply the SRS."""
+        i = cuda.grid(1)
+        if i < freq.shape[0]:
+            n_steps = sig.shape[0]
+            resp_i = resp[i, :]
+            resp_i[:] = 0.0
+            ab_coeffs_i = ab_coeffs[i, :]
+            primary_switch = 1.0 if primary else 0.0
+            env_i = env_initial
 
-        # time step 1
-        j = 1
-        next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 1])
-        max_i = max(max_i, abs(next) * primary_switch)
+            # time step 0
+            j = 0
+            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j], sig[j])
+            env_i = envelope_func(env_i, next, primary_switch)
 
-        # time steps 2 through n_steps - 1
-        for j in range(2, n_steps):
-            next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
-            max_i = max(max_i, abs(next) * primary_switch)
+            # time step 1
+            j = 1
+            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 1])
+            env_i = envelope_func(env_i, next, primary_switch)
 
-        output[i] = max_i
+            # time steps 2 through n_steps - 1
+            for j in range(2, n_steps):
+                next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
+                env_i = envelope_func(env_i, next, primary_switch)
+
+            freq_i = freq[i]
+            if freq_i == 0.0 or not residual:
+                n_residual = 0
+            else:
+                n_residual = ceil(sr / freq_i)
+
+            # time step n_steps
+            if n_residual > 0:
+                j = n_steps
+                next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, sig[j - 1], sig[j - 2])
+                env_i = envelope_func(env_i, next, 1.0)
+
+            # time step n_steps
+            if n_residual > 1:
+                j = n_steps + 1
+                next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, sig[j - 2])
+                env_i = envelope_func(env_i, next, 1.0)
+
+            for j in range(n_steps + 2, n_steps + n_residual):
+                next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, 0.0)
+                env_i = envelope_func(env_i, next, 1.0)
+
+            output[i] = env_i
+
+    return srs_noresp
 
 
 @cuda.jit(device=True, fastmath=True)
-def absmeth(max_i: float, next: float) -> float:
-    return max(max_i, abs(next))
+def _absmeth(max_i: float, next: float, switch: float) -> float:
+    return max(max_i, abs(next) * switch)
 
 
 def _posmeth(resp):
