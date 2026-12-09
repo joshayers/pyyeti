@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-import scipy.linalg as la
-import numpy as np
-from ._base_ode_class import _BaseODE
 import cupy as cp
+import numpy as np
+import scipy.linalg as la
+from ._base_ode_class import _BaseODE
 
 # FIXME: We need the str/repr formatting used in Numpy < 1.14.
 try:
@@ -725,7 +725,12 @@ class SolveNewmark(_BaseODE):
             # because of the - 1 subscript, do first step outside of
             # the loop:
             d[self.nonrf, 1] = (
-                force[:, 1] + force[:, 0] + F_1 + N + cp.asnumpy(self.A1) @ d0 + cp.asnumpy(self.A0) @ u_1
+                force[:, 1]
+                + force[:, 0]
+                + F_1
+                + N
+                + cp.asnumpy(self.A1) @ d0
+                + cp.asnumpy(self.A0) @ u_1
             )
 
         a[self.nonrf, 0] = (d[self.nonrf, 1] - 2 * d0 + u_1) / (h * h)

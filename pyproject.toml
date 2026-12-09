@@ -65,7 +65,7 @@ dev = [
     # Linting
     "black",
     "flake8",
-    "isort",
+    "isort ==8.0.1", # isort 9.0 prints its version in a different format which does not work
     # Build tools
     "build",
 ]
