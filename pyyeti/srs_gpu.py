@@ -295,27 +295,28 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = (E2 + Sz - C) / f
 
 
-@numba.jit
+@cuda.jit(device=True)
 def srs_step(
     ab_coeffs: cpt.ArrayLike,
     resp: cpt.ArrayLike,
     i: int,
-    sig_im0: float,
-    sig_im1: float,
-    sig_im2: float,
+    j:int,
+    sig_jm0: float,
+    sig_jm1: float,
+    sig_jm2: float,
 ) -> float:
     """One SRS step."""
-    im0 = (i - 0) % 4
-    im1 = (i - 1) % 4
-    im2 = (i - 2) % 4
-    resp[im0] = (
-        ab_coeffs[0] * resp[im1]
-        + ab_coeffs[1] * resp[im2]
-        + ab_coeffs[2] * sig_im0
-        + ab_coeffs[3] * sig_im1
-        + ab_coeffs[4] * sig_im2
+    jm0 = (j - 0) % 4
+    jm1 = (j - 1) % 4
+    jm2 = (j - 2) % 4
+    resp[jm0] = (
+        -ab_coeffs[0] * resp[jm1]
+        - ab_coeffs[1] * resp[jm2]
+        + ab_coeffs[2] * sig_jm0
+        + ab_coeffs[3] * sig_jm1
+        + ab_coeffs[4] * sig_jm2
     )
-    return resp[im0]
+    return resp[jm0]
 
 
 @cuda.jit(fastmath=True)
@@ -332,18 +333,25 @@ def apply_srs_noresp(
     i = cuda.grid(1)
     if i < wn.shape[0]:
         n_steps = sig.shape[0]
-        ab_coeffs_i = ab_coeffs[i, :]
-        resp_i = resp[i, :]
+        resp[i,0] = 0.0
+        resp[i,1] = 0.0
+        resp[i,2] = 0.0
+        resp[i,3] = 0.0
         max_i = -np.inf
 
         j = 0
-        srs_step(ab_coeffs_i, resp_i, i, sig[j], sig[j], sig[j])
+        next = srs_step(ab_coeffs[i, :], resp[i, :], i,j, sig[j], sig[j], sig[j])
+        max_i = max(max_i, abs(next))
 
         j = 1
-        srs_step(ab_coeffs_i, resp_i, i, sig[j], sig[j - 1], sig[j - 1])
+        next = srs_step(ab_coeffs[i, :], resp[i, :], i,j, sig[j], sig[j-1], sig[j-1])
+        max_i = max(max_i, abs(next))
 
         for j in range(2, n_steps):
-            srs_step(ab_coeffs_i, resp_i, i, sig[j], sig[j - 1], sig[j - 2])
+            next = srs_step(ab_coeffs[i, :], resp[i, :], i,j, sig[j], sig[j-1], sig[j-2])
+            max_i = max(max_i, abs(next))
+
+        output[i] = max_i
 
 
 def _absmeth(resp):
