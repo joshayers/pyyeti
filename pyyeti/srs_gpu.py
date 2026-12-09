@@ -6,7 +6,6 @@ enhanced from the Yeti version.
 
 import itertools as it
 import multiprocessing as mp
-import ctypes
 import os
 from math import sin, cos, exp, sqrt, pi
 from warnings import warn
@@ -14,7 +13,7 @@ import numpy as np
 import scipy.signal as signal
 import scipy.interpolate as interp
 from pyyeti import dsp, psd
-from numpy import typing as npt
+import cupy.typing as cpt
 from numba_cuda_mlir import cuda
 
 # FIXME: We need the str/repr formatting used in Numpy < 1.14.
@@ -104,27 +103,8 @@ SRSmax_ = None
 WN_ = None
 
 
-def createSharedArray(dimensions, ctype=ctypes.c_double):
-    """
-    Creates array in shared memory segment and fills with zeros
-    """
-    shared_arr = mp.RawArray(ctype, int(np.prod(dimensions)))
-    return shared_arr
-
-
-def copyToSharedArray(arr, ctype=ctypes.c_double):
-    """
-    Create array in shared memory segment
-    """
-    shared_arr = mp.RawArray(ctype, arr.size)
-    # convert to numpy array (shared memory) and reshape:
-    a = np.frombuffer(shared_arr).reshape(arr.shape)
-    a[:] = arr
-    return shared_arr
-
-
 @cuda.jit
-def absacce(Q: float, dT: float, wn: npt.NDArray, ab_coeff: npt.NDArray):
+def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get absolute acceleration
     digital filter coefficients. Returns (b, a) for use in
@@ -139,151 +119,179 @@ def absacce(Q: float, dT: float, wn: npt.NDArray, ab_coeff: npt.NDArray):
         E2 = E * E
         B = dT * wd
         C = E * cos(B)
-        if wn[tid] == 0:
+        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 1] = E2
+        if wn[tid] == 0.0:
             ab_coeff[tid, 2] = 0.0
             ab_coeff[tid, 3] = 0.0
             ab_coeff[tid, 4] = 0.0
         else:
             S = E * sin(B)
             Sb = S / B
-            beta0 = 1.0 - Sb
-            beta1 = 2.0 * (Sb - C)
-            beta2 = E2 - Sb
-            ab_coeff[tid, 2] = beta0
-            ab_coeff[tid, 3] = beta1
-            ab_coeff[tid, 4] = beta2
-        ab_coeff[tid, 0] = -2.0 * C
-        ab_coeff[tid, 1] = E2
+            ab_coeff[tid, 2] = 1.0 - Sb
+            ab_coeff[tid, 3] = 2.0 * (Sb - C)
+            ab_coeff[tid, 4] = E2 - Sb
 
 
-def relacce(Q, dT, wn):
+@cuda.jit
+def relacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get relative acceleration
     digital filter coefficients. Returns (b, a) for use in
     :func:`scipy.signal.lfilter`.
     """
-    zeta = 1 / 2 / Q
-    sqz = sqrt(1 - zeta * zeta)
-    wd = wn * sqz
-    E = exp(-zeta * wn * dT)
-    E2 = E * E
-    B = dT * wd
-    C = E * cos(B)
-    b = np.array([-1.0, 2.0, -1.0])
-    if wn != 0.0:
-        b *= (E * sin(B)) / B
-    a = np.array([1, -2 * C, E2])
-    return b, a
+    tid = cuda.grid(1)
+    if tid < wn.shape[0]:
+        zeta = 1.0 / 2.0 / Q
+        sqz = sqrt(1 - zeta * zeta)
+        wd = wn[tid] * sqz
+        E = exp(-zeta * wn * dT)
+        E2 = E * E
+        B = dT * wd
+        C = E * cos(B)
+        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 1] = E2
+        if wn[tid] == 0.0:
+            ab_coeff[tid, 2] = -1.0
+            ab_coeff[tid, 3] = 2.0
+            ab_coeff[tid, 4] = -1.0
+        else:
+            S = E * sin(B)
+            Sb = S / B
+            ab_coeff[tid, 2] = -1.0 * Sb
+            ab_coeff[tid, 3] = 2.0 * Sb
+            ab_coeff[tid, 4] = -1.0 * Sb
 
 
-def reldisp(Q, dT, wn):
+@cuda.jit
+def reldisp(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get relative displacement
     digital filter coefficients. Returns (b, a) for use in
     :func:`scipy.signal.lfilter`.
     """
-    zeta = 1 / 2 / Q
-    E = exp(-zeta * wn * dT)
-    E2 = E * E
-    sqz = sqrt(1 - zeta * zeta)
-    wd = wn * sqz
-    B = dT * wd
-    C = E * cos(B)
-    if wn == 0:
-        # See notes above for the derivation of these coefficients:
-        b = np.array([-1.0, -4.0, -1.0]) * dT**2 / 6
-    else:
-        S = E * sin(B)
-        f = dT * wn * wn * wn
-        q = (2 * zeta * zeta - 1) / sqz
-        beta0 = ((1 - C) / Q - q * S - wn * dT) / f
-        beta1 = (2 * C * wn * dT - (1 - E2) / Q + 2 * q * S) / f
-        beta2 = (-E2 * (wn * dT + 1 / Q) + C / Q - q * S) / f
-        b = np.array([beta0, beta1, beta2])
-    a = np.array([1, -2 * C, E2])
-    return b, a
+    tid = cuda.grid(1)
+    if tid < wn.shape[0]:
+        zeta = 1.0 / 2.0 / Q
+        E = exp(-zeta * wn[tid] * dT)
+        E2 = E * E
+        sqz = sqrt(1 - zeta * zeta)
+        wd = wn[tid] * sqz
+        B = dT * wd
+        C = E * cos(B)
+        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 1] = E2
+        if wn[tid] == 0:
+            # See notes above for the derivation of these coefficients:
+            F = dT * dT / 6.0
+            ab_coeff[tid, 2] = -1.0 * F
+            ab_coeff[tid, 3] = -4.0 * F
+            ab_coeff[tid, 4] = -1.0 * F
+        else:
+            S = E * sin(B)
+            f = dT * wn[tid] * wn[tid] * wn[tid]
+            q = (2.0 * zeta * zeta - 1.0) / sqz
+            two_q_s = 2.0 * q * S
+            ab_coeff[tid, 2] = ((1.0 - C) / Q - q * S - wn[tid] * dT) / f
+            ab_coeff[tid, 3] = (2.0 * C * wn[tid] * dT - (1.0 - E2) / Q + two_q_s) / f
+            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
 
 
-def pvelo(Q, dT, wn):
+@cuda.jit
+def pvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get pseudo-velocity
     (relative displacement * omega) digital filter coefficients.
     Returns (b, a) for use in :func:`scipy.signal.lfilter`.
     """
-    zeta = 1 / 2 / Q
-    sqz = sqrt(1 - zeta * zeta)
-    wd = wn * sqz
-    E = exp(-zeta * wn * dT)
-    E2 = E * E
-    B = dT * wd
-    C = E * cos(B)
-    if wn == 0:
-        b = np.array([0.0, 0.0, 0.0])
-    else:
-        S = E * sin(B)
-        f = dT * wn * wn
-        q = (2 * zeta * zeta - 1) / sqz
-        beta0 = ((1 - C) / Q - q * S - wn * dT) / f
-        beta1 = (2 * C * wn * dT - (1 - E2) / Q + 2 * q * S) / f
-        beta2 = (-E2 * (wn * dT + 1 / Q) + C / Q - q * S) / f
-        b = np.array([beta0, beta1, beta2])
-    a = np.array([1, -2 * C, E2])
-    return b, a
+    tid = cuda.grid(1)
+    if tid < wn.shape[0]:
+        zeta = 1.0 / 2.0 / Q
+        sqz = sqrt(1 - zeta * zeta)
+        wd = wn[tid] * sqz
+        E = exp(-zeta * wn[tid] * dT)
+        E2 = E * E
+        B = dT * wd
+        C = E * cos(B)
+        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 1] = E2
+        if wn[tid] == 0:
+            ab_coeff[tid, 2] = 0.0
+            ab_coeff[tid, 3] = 0.0
+            ab_coeff[tid, 4] = 0.0
+        else:
+            S = E * sin(B)
+            f = dT * wn[tid] * wn[tid]
+            q = (2.0 * zeta * zeta - 1.0) / sqz
+            two_q_s = 2.0 * q * S
+            ab_coeff[tid, 2] = ((1.0 - C) / Q - q * S - wn[tid] * dT) / f
+            ab_coeff[tid, 3] = (2.0 * C * wn[tid] * dT - (1.0 - E2) / Q + two_q_s) / f
+            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
 
 
-def pacce(Q, dT, wn):
+@cuda.jit
+def pacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get pseudo-acceleration
     (relative displacement * omega^2) digital filter coefficients.
     Returns (b, a) for use in :func:`scipy.signal.lfilter`.
     """
-    zeta = 1 / 2 / Q
-    sqz = sqrt(1 - zeta * zeta)
-    wd = wn * sqz
-    E = exp(-zeta * wn * dT)
-    E2 = E * E
-    B = dT * wd
-    C = E * cos(B)
-    if wn == 0:
-        b = np.array([0.0, 0.0, 0.0])
-    else:
-        S = E * sin(B)
-        f = dT * wn
-        q = (2 * zeta * zeta - 1) / sqz
-        beta0 = ((1 - C) / Q - q * S - wn * dT) / f
-        beta1 = (2 * C * wn * dT - (1 - E2) / Q + 2 * q * S) / f
-        beta2 = (-E2 * (wn * dT + 1 / Q) + C / Q - q * S) / f
-        b = np.array([beta0, beta1, beta2])
-    a = np.array([1, -2 * C, E2])
-    return b, a
+    tid = cuda.grid(1)
+    if tid < wn.shape[0]:
+        zeta = 1.0 / 2.0 / Q
+        sqz = sqrt(1 - zeta * zeta)
+        wd = wn[tid] * sqz
+        E = exp(-zeta * wn[tid] * dT)
+        E2 = E * E
+        B = dT * wd
+        C = E * cos(B)
+        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 1] = E2
+        if wn[tid] == 0:
+            ab_coeff[tid, 2] = 0.0
+            ab_coeff[tid, 3] = 0.0
+            ab_coeff[tid, 4] = 0.0
+        else:
+            S = E * sin(B)
+            f = dT * wn
+            q = (2.0 * zeta * zeta - 1) / sqz
+            two_q_s = 2.0 * q * S
+            ab_coeff[tid, 2] = ((1.0 - C) / Q - q * S - wn[tid] * dT) / f
+            ab_coeff[tid, 3] = (2.0 * C * wn[tid] * dT - (1.0 - E2) / Q + two_q_s) / f
+            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
 
 
-def relvelo(Q, dT, wn):
+@cuda.jit
+def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     """
     Utility routine used by :func:`srs` to get relative velocity
     digital filter coefficients. Returns (b, a) for use in
     :func:`scipy.signal.lfilter`.
     """
-    if wn == 0.0:
-        b = np.array([-1.0, -1.0]) * dT / 2
-        a = np.array([1.0, -1.0])
-    else:
-        zeta = 1 / 2 / Q
-        sqz = sqrt(1 - zeta * zeta)
-        wd = wn * sqz
-        E = exp(-zeta * wn * dT)
-        E2 = E * E
-        B = dT * wd
-        C = E * cos(B)
-        S = E * sin(B)
-        Sz = S * zeta / sqz
-        f = dT * wn * wn
-        beta0 = (C + Sz - 1) / f
-        beta1 = (1 - E2 - 2 * Sz) / f
-        beta2 = (E2 + Sz - C) / f
-        a = np.array([1, -2 * C, E2])
-        b = np.array([beta0, beta1, beta2])
-    return b, a
+    tid = cuda.grid(1)
+    if tid < wn.shape[0]:
+        if wn[tid] == 0.0:  # original implementation only has two coeffs ########
+            ab_coeff[tid, 0] = -1.0
+            ab_coeff[tid, 1] = -1.0
+            ab_coeff[tid, 2] = -1.0 * dT / 2.0
+            ab_coeff[tid, 3] = -1.0 * dT / 2.0
+            ab_coeff[tid, 4] = -1.0 * dT / 2.0
+        else:
+            zeta = 1.0 / 2.0 / Q
+            sqz = sqrt(1 - zeta * zeta)
+            wd = wn[tid] * sqz
+            E = exp(-zeta * wn[tid] * dT)
+            E2 = E * E
+            B = dT * wd
+            C = E * cos(B)
+            S = E * sin(B)
+            Sz = S * zeta / sqz
+            f = dT * wn[tid] * wn[tid]
+            ab_coeff[tid, 0] = -2.0 * C
+            ab_coeff[tid, 1] = E2
+            ab_coeff[tid, 2] = (C + Sz - 1.0) / f
+            ab_coeff[tid, 3] = (1.0 - E2 - 2.0 * Sz) / f
+            ab_coeff[tid, 4] = (E2 + Sz - C) / f
 
 
 def _absmeth(resp):
