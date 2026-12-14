@@ -1,15 +1,19 @@
 import numpy as np
+import numpy.typing as npt
+import scipy.signal as signal
 
 try:
     import cupy as cp
+    from pyyeti import srs_gpu
     from pyyeti.ode import solvenewmark_gpu
 
     CUPY_AVAILABLE = True
 except ImportError:
     CUPY_AVAILABLE = False
 
-from pyyeti.ode import solvenewmark
 import time as time_module
+from pyyeti import srs
+from pyyeti.ode import solvenewmark
 
 n_outputs = 3000
 n_modes = 1000
@@ -18,7 +22,7 @@ n_steps = 5001
 mc_cases = 5
 
 
-def cpu() -> None:
+def cpu() -> npt.NDArray:
     """CPU loop."""
     rng = np.random.default_rng(seed=12345)
 
@@ -51,7 +55,7 @@ def cpu() -> None:
     return max_min_overall
 
 
-def gpu() -> None:
+def gpu() -> npt.NDArray:
     """GPU loop."""
     rng = np.random.default_rng(seed=12345)
 
@@ -86,6 +90,44 @@ def gpu() -> None:
         print(f"max min iteration {i} {time_module.perf_counter() - start:.3f}")
     print(f"MC loop {time_module.perf_counter() - loop_start}")
     return max_min_overall
+
+
+def srs() -> None:
+    Q = 10
+    freq = np.arange(1.0, 15.0, 0.4).astype("f4")
+    nfreq = len(freq)
+    j = 2 * nfreq // 3
+    sr = 200
+    t = np.arange(0.0, 0.2, 1.0 / sr)
+    w = 2 * np.pi * freq
+    zdd: npt.NDArray = (
+        np.random.randn(len(t)) + np.sin(2.0 * np.pi * freq[j] * t) + 1.15
+    )
+    b, a = signal.butter(3, 30.0 / (sr / 2.0))
+    zdd = signal.filtfilt(b, a, zdd).astype("f4")
+
+    peak = "abs"
+    stype = "absacce"
+    time = "total"
+    cpu = srs.srs(
+        zdd,
+        sr,
+        freq,
+        Q,
+        ic="zero",
+        peak=peak,
+        stype=stype,
+        rolloff="none",
+        time=time,
+        getresp=False,
+        parallel=False,
+    )
+
+    zdd_cp = cp.asarray(zdd)
+    freq_cp = cp.asarray(freq)
+    gpu = srs_gpu.srs(
+        zdd_cp, sr, freq_cp, Q, ic="zero", stype=stype, peak=peak, time=time
+    )
 
 
 if __name__ == "__main__":

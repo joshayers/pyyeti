@@ -4,8 +4,10 @@ Tools for calculating the shock response spectrum. Adapted and
 enhanced from the Yeti version.
 """
 
-from math import ceil, cos, exp, sin, sqrt
-from typing import Callable
+from functools import cache
+from math import ceil, cos, exp, pi, sin, sqrt
+from typing import Callable, Literal
+import cupy as cp
 import cupy.typing as cpt
 import numpy as np
 from numba_cuda_mlir import cuda
@@ -228,10 +230,38 @@ def _srs_step(
     return next
 
 
-def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
+@cache
+def _make_srs_noresp(
+    primary: bool,
+    residual: bool,
+    peak: Literal["abs", "pos", "neg", "poss", "negs", "rms"],
+) -> Callable[
+    [
+        cpt.ArrayLike,
+        float,
+        cpt.ArrayLike,
+        cpt.ArrayLike,
+        cpt.ArrayLike,
+        cpt.ArrayLike,
+    ],
+    None,
+]:
     """Create an SRS function with the specified envelope."""
-    # TODO: move primary into factory function, which turns it into a compile-time
-    #       constant
+    if peak in ("abs", "pos", "poss"):
+        peak_initial = -np.inf
+    elif peak in ("neg", "negs", "rms"):
+        peak_initial = np.inf
+    else:
+        raise ValueError
+    peak_func = {
+        "abs": _absmeth,
+        "pos": _possmeth,
+        "neg": _negsmeth,
+        "poss": _possmeth,
+        "negs": _negsmeth,
+        "rms": None,
+    }[peak]
+    post_func = _abspost if peak in ("pos", "neg") else _nullpost
 
     @cuda.jit(fastmath=True)
     def srs_noresp(
@@ -239,8 +269,6 @@ def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
         sr: float,
         freq: cpt.ArrayLike,
         ab_coeffs: cpt.ArrayLike,
-        primary: bool,
-        residual: bool,
         resp: cpt.ArrayLike,
         output: cpt.ArrayLike,
     ):
@@ -251,22 +279,22 @@ def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
             resp_i = resp[i, :]
             resp_i[:] = 0.0
             ab_coeffs_i = ab_coeffs[i, :]
-            env_i = env_initial
+            peak_i = peak_initial
 
             # time step 0
             j = 0
             next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j], sig[j])
-            env_i = envelope_func(env_i, next, primary)
+            peak_i = peak_func(peak_i, next, primary)
 
             # time step 1
             j = 1
             next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 1])
-            env_i = envelope_func(env_i, next, primary)
+            peak_i = peak_func(peak_i, next, primary)
 
             # time steps 2 through n_steps - 1
             for j in range(2, n_steps):
                 next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
-                env_i = envelope_func(env_i, next, primary)
+                peak_i = peak_func(peak_i, next, primary)
 
             freq_i = freq[i]
             if freq_i == 0.0 or not residual:
@@ -278,33 +306,71 @@ def make_srs_noresp(env_initial: float, envelope_func: Callable) -> Callable:
             if n_residual > 0:
                 j = n_steps
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, sig[j - 1], sig[j - 2])
-                env_i = envelope_func(env_i, next, True)
+                peak_i = peak_func(peak_i, next, residual)
 
             # time step n_steps
             if n_residual > 1:
                 j = n_steps + 1
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, sig[j - 2])
-                env_i = envelope_func(env_i, next, True)
+                peak_i = peak_func(peak_i, next, residual)
 
             for j in range(n_steps + 2, n_steps + n_residual):
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, 0.0)
-                env_i = envelope_func(env_i, next, True)
+                peak_i = peak_func(peak_i, next, residual)
 
-            output[i] = env_i
+            output[i] = post_func(peak_i)
 
     return srs_noresp
 
 
 @cuda.jit(device=True, fastmath=True)
-def _absmeth(env_i: float, next: float, switch: bool) -> float:
-    return max(env_i, abs(next)) if switch else env_i
+def _absmeth(peak_i: float, next: float, switch: bool) -> float:
+    return max(peak_i, abs(next)) if switch else peak_i
 
 
 @cuda.jit(device=True, fastmath=True)
-def _possmeth(env_i: float, next: float, switch: bool) -> float:
-    return max(env_i, next) if switch else env_i
+def _possmeth(peak_i: float, next: float, switch: bool) -> float:
+    return max(peak_i, next) if switch else peak_i
 
 
 @cuda.jit(device=True, fastmath=True)
-def _negsmeth(env_i: float, next: float, switch: bool) -> float:
-    return min(env_i, next) if switch else env_i
+def _negsmeth(peak_i: float, next: float, switch: bool) -> float:
+    return min(peak_i, next) if switch else peak_i
+
+
+@cuda.jit(device=True, fastmath=True)
+def _abspost(peak_i: float) -> float:
+    return abs(peak_i)
+
+
+@cuda.jit(device=True, fastmath=True)
+def _nullpost(peak_i: float) -> float:
+    return peak_i
+
+
+def srs(
+    sig: cpt.ArrayLike,
+    sr: float,
+    freq: cpt.ArrayLike,
+    q: float,
+    ic: Literal["zero"],
+    stype: Literal["absacce", "relacce", "reldisp", "pvelo", "pacce"],
+    peak: Literal["abs", "pos", "neg", "poss", "negs", "rms"],
+    time: Literal["primary", "residual", "total"],
+) -> cpt.ArrayLike:
+    primary = time in ("primary", "total")
+    residual = time in ("residual", "total")
+    srs_func = _make_srs_noresp(primary, residual, peak)
+    stype_func = {
+        "absacce": absacce,
+        "relacce": relacce,
+        "reldisp": reldisp,
+        "pvelo": pvelo,
+        "pacce": pacce,
+    }[stype]
+    ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
+    stype_func(q, 1.0 / sr, freq / (2.0 * pi), ab_coeffs)
+    resp = cp.empty((freq.shape[0], 3), sig.dtype)
+    output = cp.empty(freq.shape[0], sig.dtype)
+    srs_func(sig, sr, freq, ab_coeffs, resp, output)
+    return output
