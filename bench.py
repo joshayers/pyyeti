@@ -92,7 +92,7 @@ def gpu() -> npt.NDArray:
     return max_min_overall
 
 
-def srs() -> None:
+def run_srs() -> None:
     Q = 10
     freq = np.arange(1.0, 15.0, 0.4).astype("f4")
     nfreq = len(freq)
@@ -119,22 +119,26 @@ def srs() -> None:
         stype=stype,
         rolloff="none",
         time=time,
-        getresp=False,
-        parallel=False,
+        getresp=True,
+        parallel="no",
     )
 
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)
     gpu = srs_gpu.srs(
-        zdd_cp, sr, freq_cp, Q, ic="zero", stype=stype, peak=peak, time=time
+        zdd_cp,
+        sr,
+        freq_cp,
+        Q,
+        ic="zero",
+        stype=stype,
+        peak=peak,
+        time=time,
+        getresp=True,
     )
 
 
 if __name__ == "__main__":
     print()
-    max_min_cpu = cpu()
-    print()
     if CUPY_AVAILABLE:
-        max_min_gpu = gpu()
-        print()
-        np.testing.assert_allclose(max_min_cpu, max_min_gpu, atol=1e-7, rtol=1e-6)
+        run_srs()

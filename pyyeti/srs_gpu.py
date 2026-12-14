@@ -211,23 +211,13 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
 
 
 @cuda.jit(device=True, fastmath=True)
-def _srs_step(
-    ab_coeffs: cpt.ArrayLike,
-    resp: cpt.ArrayLike,
-    j: int,
-    sig_jm0: float,
-    sig_jm1: float,
-    sig_jm2: float,
-) -> float:
-    """One SRS step."""
-    jm0 = (j - 0) % 4
-    jm1 = (j - 1) % 4
-    jm2 = (j - 2) % 4
-    a1, a2 = ab_coeffs[0], ab_coeffs[1]
-    b0, b1, b2 = ab_coeffs[2], ab_coeffs[3], ab_coeffs[4]
-    next = -a1 * resp[jm1] - a2 * resp[jm2] + b0 * sig_jm0 + b1 * sig_jm1 + b2 * sig_jm2
-    resp[jm0] = next
-    return next
+def _getresp_true(index: int) -> int:
+    return index
+
+
+@cuda.jit(device=True, fastmath=True)
+def _getresp_false(index: int) -> int:
+    return index % 4
 
 
 @cache
@@ -235,6 +225,7 @@ def _make_srs_noresp(
     primary: bool,
     residual: bool,
     peak: Literal["abs", "pos", "neg", "poss", "negs", "rms"],
+    getresp: bool,
 ) -> Callable[
     [
         cpt.ArrayLike,
@@ -262,6 +253,32 @@ def _make_srs_noresp(
         "rms": None,
     }[peak]
     post_func = _abspost if peak in ("pos", "neg") else _nullpost
+    getresp_func = _getresp_true if getresp else _getresp_false
+
+    @cuda.jit(device=True, fastmath=True)
+    def _srs_step(
+        ab_coeffs: cpt.ArrayLike,
+        resp: cpt.ArrayLike,
+        j: int,
+        sig_jm0: float,
+        sig_jm1: float,
+        sig_jm2: float,
+    ) -> float:
+        """One SRS step."""
+        jm0 = getresp_func(j - 0)
+        jm1 = getresp_func(j - 1)
+        jm2 = getresp_func(j - 2)
+        a1, a2 = ab_coeffs[0], ab_coeffs[1]
+        b0, b1, b2 = ab_coeffs[2], ab_coeffs[3], ab_coeffs[4]
+        next = (
+            -a1 * resp[jm1]
+            - a2 * resp[jm2]
+            + b0 * sig_jm0
+            + b1 * sig_jm1
+            + b2 * sig_jm2
+        )
+        resp[jm0] = next
+        return next
 
     @cuda.jit(fastmath=True)
     def srs_noresp(
@@ -277,7 +294,7 @@ def _make_srs_noresp(
         if i < freq.shape[0]:
             n_steps = sig.shape[0]
             resp_i = resp[i, :]
-            resp_i[:] = 0.0
+            resp_i[0:4] = 0.0
             ab_coeffs_i = ab_coeffs[i, :]
             peak_i = peak_initial
 
@@ -308,12 +325,13 @@ def _make_srs_noresp(
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, sig[j - 1], sig[j - 2])
                 peak_i = peak_func(peak_i, next, residual)
 
-            # time step n_steps
+            # time step n_steps + 1
             if n_residual > 1:
                 j = n_steps + 1
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, sig[j - 2])
                 peak_i = peak_func(peak_i, next, residual)
 
+            # time step n_steps + 2 through n_steps + n_residual - 1
             for j in range(n_steps + 2, n_steps + n_residual):
                 next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, 0.0)
                 peak_i = peak_func(peak_i, next, residual)
@@ -357,6 +375,7 @@ def srs(
     stype: Literal["absacce", "relacce", "reldisp", "pvelo", "pacce"],
     peak: Literal["abs", "pos", "neg", "poss", "negs", "rms"],
     time: Literal["primary", "residual", "total"],
+    getresp: bool,
 ) -> cpt.ArrayLike:
     primary = time in ("primary", "total")
     residual = time in ("residual", "total")
@@ -369,8 +388,14 @@ def srs(
         "pacce": pacce,
     }[stype]
     ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
-    stype_func(q, 1.0 / sr, freq / (2.0 * pi), ab_coeffs)
-    resp = cp.empty((freq.shape[0], 3), sig.dtype)
+    stype_func.forall(freq.shape[0])(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
+    if getresp:
+        pv = (freq > 0).nonzero()[0]
+        minf = freq[pv].min()
+        resp_ncols = int(ceil(sr / minf))
+    else:
+        resp_ncols = 4
+    resp = cp.empty((freq.shape[0], resp_ncols), sig.dtype)
     output = cp.empty(freq.shape[0], sig.dtype)
-    srs_func(sig, sr, freq, ab_coeffs, resp, output)
-    return output
+    srs_func.forall(freq.shape[0])(sig, sr, freq, ab_coeffs, resp, output)
+    return (output, resp) if getresp else output
