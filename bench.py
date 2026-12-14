@@ -109,7 +109,7 @@ def run_srs() -> None:
     peak = "abs"
     stype = "absacce"
     time = "total"
-    cpu = srs.srs(
+    cpu, resp_cpu = srs.srs(
         zdd,
         sr,
         freq,
@@ -125,7 +125,7 @@ def run_srs() -> None:
 
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)
-    gpu = srs_gpu.srs(
+    gpu, resp_gpu = srs_gpu.srs(
         zdd_cp,
         sr,
         freq_cp,
@@ -136,6 +136,7 @@ def run_srs() -> None:
         time=time,
         getresp=True,
     )
+
 
 
 if __name__ == "__main__":

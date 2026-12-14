@@ -379,7 +379,7 @@ def srs(
 ) -> cpt.ArrayLike:
     primary = time in ("primary", "total")
     residual = time in ("residual", "total")
-    srs_func = _make_srs_noresp(primary, residual, peak)
+    srs_func = _make_srs_noresp(primary, residual, peak, getresp)
     stype_func = {
         "absacce": absacce,
         "relacce": relacce,
