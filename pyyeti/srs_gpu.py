@@ -300,12 +300,12 @@ def _make_srs_noresp(
 
             # time step 0
             j = 0
-            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j], sig[j])
+            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], 0.0, 0.0)
             peak_i = peak_func(peak_i, next, primary)
 
             # time step 1
             j = 1
-            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 1])
+            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], 0.0)
             peak_i = peak_func(peak_i, next, primary)
 
             # time steps 2 through n_steps - 1
