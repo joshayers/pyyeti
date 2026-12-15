@@ -6,7 +6,7 @@ from pyyeti.tests.test_srs import get_params
 
 
 @pytest.mark.parametrize(
-    ("peak", "stype", "time"),
+    ("peak", "stype", "time", "dtype"),
     [
         ("abs", "absacce", "primary", "f4"),
         ("abs", "absacce", "residual", "f4"),
@@ -18,6 +18,7 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
     q, freq, nfreq, j, k, sr, t, w, B, K, zdd = get_params()
     freq = freq.astype(dtype)
     zdd = freq.astype(dtype)
+    zdd = zdd[:, None]
     # no response
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)

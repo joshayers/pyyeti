@@ -4,6 +4,7 @@ Tools for calculating the shock response spectrum. Adapted and
 enhanced from the Yeti version.
 """
 
+import warnings
 from functools import cache
 from math import ceil, cos, exp, pi, sin, sqrt
 from typing import Callable, Literal
@@ -11,6 +12,7 @@ import cupy as cp
 import cupy.typing as cpt
 import numpy as np
 from numba_cuda_mlir import cuda
+from numba_cuda_mlir.numba_cuda.core.errors import NumbaPerformanceWarning
 
 # FIXME: We need the str/repr formatting used in Numpy < 1.14.
 try:
@@ -390,7 +392,9 @@ def srs(
         "pacce": pacce,
     }[stype]
     ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
-    coeffunc.forall(n_freq)(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", NumbaPerformanceWarning)
+        coeffunc.forall(n_freq)(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
     if getresp:
         pv = (freq > 0.0).nonzero()[0]
         minf = freq[pv].min()
@@ -400,9 +404,11 @@ def srs(
     else:
         resp_ncols = 4
         resp = cp.empty((freq.shape[0], 1, resp_ncols), sig.dtype)
-    output = cp.empty(n_signals, freq.shape[0], sig.dtype)
-    for i in range(n_signals):
-        resp_i = resp[:, i if getresp else 0, :]
-        output_i = output[i, :, :]
-        calc_srs.forall(n_freq)(sig, sr, freq, ab_coeffs, resp_i, output_i)
-    return (output, resp) if getresp else output
+    output = cp.empty((n_signals, freq.shape[0]), sig.dtype)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", NumbaPerformanceWarning)
+        for i in range(n_signals):
+            resp_i = resp[:, i if getresp else 0, :]
+            output_i = output[i, :]
+            calc_srs.forall(n_freq)(sig[:, i], sr, freq, ab_coeffs, resp_i, output_i)
+    return (output.T, resp) if getresp else output.T
