@@ -1,3 +1,4 @@
+import math
 import numpy as np
 import numpy.typing as npt
 import scipy.signal as signal
@@ -99,7 +100,6 @@ def run_srs() -> None:
     j = 2 * nfreq // 3
     sr = 200
     t = np.arange(0.0, 0.2, 1.0 / sr)
-    w = 2 * np.pi * freq
     zdd: npt.NDArray = (
         np.random.randn(len(t)) + np.sin(2.0 * np.pi * freq[j] * t) + 1.15
     )
@@ -109,6 +109,20 @@ def run_srs() -> None:
     peak = "abs"
     stype = "absacce"
     time = "total"
+
+    ab_coeff_cpu = np.empty((nfreq, 5), "f4")
+    coeffunc = {"absacce": srs.absacce}[stype]
+    for i in range(nfreq):
+        b, a = coeffunc(Q, 1.0 / sr, 2.0 * math.pi * freq[i])
+        ab_coeff_cpu[i, 0:2] = a[1:]
+        ab_coeff_cpu[i, 2:] = b
+
+    ab_coeff_gpu = cp.empty((nfreq, 5), "f4")
+    coeffunc = {"absacce": srs_gpu.absacce}[stype]
+    coeffunc(Q, 1.0 / sr, 2.0 * math.pi * freq, ab_coeff_gpu)
+
+    breakpoint()
+
     cpu, resp_cpu = srs.srs(
         zdd,
         sr,
@@ -122,6 +136,7 @@ def run_srs() -> None:
         getresp=True,
         parallel="no",
     )
+    breakpoint()
 
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)
@@ -138,8 +153,6 @@ def run_srs() -> None:
     )
 
 
-
 if __name__ == "__main__":
     print()
-    if CUPY_AVAILABLE:
-        run_srs()
+    run_srs()

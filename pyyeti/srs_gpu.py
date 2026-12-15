@@ -380,7 +380,7 @@ def srs(
     primary = time in ("primary", "total")
     residual = time in ("residual", "total")
     srs_func = _make_srs_noresp(primary, residual, peak, getresp)
-    stype_func = {
+    coeffunc = {
         "absacce": absacce,
         "relacce": relacce,
         "reldisp": reldisp,
@@ -388,14 +388,16 @@ def srs(
         "pacce": pacce,
     }[stype]
     ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
-    stype_func.forall(freq.shape[0])(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
+    coeffunc.forall(freq.shape[0])(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
     if getresp:
-        pv = (freq > 0).nonzero()[0]
+        pv = (freq > 0.0).nonzero()[0]
         minf = freq[pv].min()
-        resp_ncols = int(ceil(sr / minf))
+        residual_ncols = int(ceil(sr / minf)) if residual else 0
+        resp_ncols = sig.shape[0] + residual_ncols
+        resp = cp.zeros((freq.shape[0], resp_ncols), sig.dtype)
     else:
         resp_ncols = 4
-    resp = cp.empty((freq.shape[0], resp_ncols), sig.dtype)
+        resp = cp.empty((freq.shape[0], resp_ncols), sig.dtype)
     output = cp.empty(freq.shape[0], sig.dtype)
     srs_func.forall(freq.shape[0])(sig, sr, freq, ab_coeffs, resp, output)
     return (output, resp) if getresp else output
