@@ -211,17 +211,17 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
 
 
 @cuda.jit(device=True, fastmath=True)
-def _getresp_true(index: int) -> int:
+def _index_getresp_true(index: int) -> int:
     return index
 
 
 @cuda.jit(device=True, fastmath=True)
-def _getresp_false(index: int) -> int:
+def _index_getresp_false(index: int) -> int:
     return index % 4
 
 
 @cache
-def _make_srs_noresp(
+def _make_calc_srs(
     primary: bool,
     residual: bool,
     peak: Literal["abs", "pos", "neg", "poss", "negs", "rms"],
@@ -253,7 +253,7 @@ def _make_srs_noresp(
         "rms": None,
     }[peak]
     post_func = _abspost if peak in ("pos", "neg") else _nullpost
-    getresp_func = _getresp_true if getresp else _getresp_false
+    index_func = _index_getresp_true if getresp else _index_getresp_false
 
     @cuda.jit(device=True, fastmath=True)
     def _srs_step(
@@ -265,9 +265,9 @@ def _make_srs_noresp(
         sig_jm2: float,
     ) -> float:
         """One SRS step."""
-        jm0 = getresp_func(j - 0)
-        jm1 = getresp_func(j - 1)
-        jm2 = getresp_func(j - 2)
+        jm0 = index_func(j - 0)
+        jm1 = index_func(j - 1)
+        jm2 = index_func(j - 2)
         a1, a2 = ab_coeffs[0], ab_coeffs[1]
         b0, b1, b2 = ab_coeffs[2], ab_coeffs[3], ab_coeffs[4]
         next = (
@@ -281,7 +281,7 @@ def _make_srs_noresp(
         return next
 
     @cuda.jit(fastmath=True)
-    def srs_noresp(
+    def calc_srs(
         sig: cpt.ArrayLike,
         sr: float,
         freq: cpt.ArrayLike,
@@ -338,7 +338,7 @@ def _make_srs_noresp(
 
             output[i] = post_func(peak_i)
 
-    return srs_noresp
+    return calc_srs
 
 
 @cuda.jit(device=True, fastmath=True)
@@ -377,9 +377,11 @@ def srs(
     time: Literal["primary", "residual", "total"],
     getresp: bool,
 ) -> cpt.ArrayLike:
+    n_signals = sig.shape[1]
+    n_freq = freq.shape[0]
     primary = time in ("primary", "total")
     residual = time in ("residual", "total")
-    srs_func = _make_srs_noresp(primary, residual, peak, getresp)
+    calc_srs = _make_calc_srs(primary, residual, peak, getresp)
     coeffunc = {
         "absacce": absacce,
         "relacce": relacce,
@@ -388,16 +390,19 @@ def srs(
         "pacce": pacce,
     }[stype]
     ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
-    coeffunc.forall(freq.shape[0])(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
+    coeffunc.forall(n_freq)(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
     if getresp:
         pv = (freq > 0.0).nonzero()[0]
         minf = freq[pv].min()
         residual_ncols = int(ceil(sr / minf)) if residual else 0
         resp_ncols = sig.shape[0] + residual_ncols
-        resp = cp.zeros((freq.shape[0], resp_ncols), sig.dtype)
+        resp = cp.zeros((freq.shape[0], n_signals, resp_ncols), sig.dtype)
     else:
         resp_ncols = 4
-        resp = cp.empty((freq.shape[0], resp_ncols), sig.dtype)
-    output = cp.empty(freq.shape[0], sig.dtype)
-    srs_func.forall(freq.shape[0])(sig, sr, freq, ab_coeffs, resp, output)
+        resp = cp.empty((freq.shape[0], 1, resp_ncols), sig.dtype)
+    output = cp.empty(n_signals, freq.shape[0], sig.dtype)
+    for i in range(n_signals):
+        resp_i = resp[:, i if getresp else 0, :]
+        output_i = output[i, :, :]
+        calc_srs.forall(n_freq)(sig, sr, freq, ab_coeffs, resp_i, output_i)
     return (output, resp) if getresp else output

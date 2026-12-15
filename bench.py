@@ -100,11 +100,14 @@ def run_srs() -> None:
     j = 2 * nfreq // 3
     sr = 200
     t = np.arange(0.0, 0.2, 1.0 / sr)
-    zdd: npt.NDArray = (
-        np.random.randn(len(t)) + np.sin(2.0 * np.pi * freq[j] * t) + 1.15
-    )
+    rng = np.random.default_rng(seed=12345)
+    zdd1: npt.NDArray = rng.randn(len(t)) + np.sin(2.0 * np.pi * freq[j] * t) + 1.15
     b, a = signal.butter(3, 30.0 / (sr / 2.0))
-    zdd = signal.filtfilt(b, a, zdd).astype("f4")
+    zdd1 = signal.filtfilt(b, a, zdd1).astype("f4")
+    zdd2: npt.NDArray = rng.randn(len(t)) + np.sin(1.5 * np.pi * freq[j] * t) - 1.15
+    b, a = signal.butter(3, 30.0 / (sr / 2.0))
+    zdd2 = signal.filtfilt(b, a, zdd2).astype("f4")
+    zdd = np.vstack((zdd1, zdd2)).T
 
     peak = "abs"
     stype = "absacce"
@@ -134,7 +137,6 @@ def run_srs() -> None:
         getresp=True,
         parallel="no",
     )
-    breakpoint()
 
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)
@@ -149,6 +151,7 @@ def run_srs() -> None:
         time=time,
         getresp=True,
     )
+    breakpoint()
 
 
 if __name__ == "__main__":
