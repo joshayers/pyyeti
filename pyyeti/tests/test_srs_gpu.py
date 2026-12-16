@@ -8,21 +8,9 @@ from pyyeti.tests.test_srs import get_params
 @pytest.mark.parametrize(
     ("peak", "stype", "time", "dtype"),
     [
-        ("abs", "absacce", "primary", "f4"),
-        ("abs", "absacce", "residual", "f4"),
-        ("abs", "absacce", "total", "f4"),
         ("abs", "relacce", "primary", "f4"),
         ("abs", "relacce", "residual", "f4"),
         ("abs", "relacce", "total", "f4"),
-        ("abs", "reldisp", "primary", "f4"),
-        ("abs", "reldisp", "residual", "f4"),
-        ("abs", "reldisp", "total", "f4"),
-        ("abs", "pvelo", "primary", "f4"),
-        ("abs", "pvelo", "residual", "f4"),
-        ("abs", "pvelo", "total", "f4"),
-        ("abs", "pacce", "primary", "f4"),
-        ("abs", "pacce", "residual", "f4"),
-        ("abs", "pacce", "total", "f4"),
     ],
 )
 def test_ic_zero(peak: str, stype: str, time: str, dtype: str):

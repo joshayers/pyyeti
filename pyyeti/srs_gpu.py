@@ -63,7 +63,7 @@ def relacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
         zeta = 1.0 / 2.0 / Q
         sqz = sqrt(1 - zeta * zeta)
         wd = wn[tid] * sqz
-        E = exp(-zeta * wn * dT)
+        E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
         B = dT * wd
         C = E * cos(B)
@@ -400,6 +400,7 @@ def srs(
         minf = freq[pv].min()
         residual_ncols = int(ceil(sr / minf)) if residual else 0
         resp_ncols = sig.shape[0] + residual_ncols
+        resp_start = 0 if time in ('primary', 'total') else sig.shape[0]
         resp = cp.zeros((freq.shape[0], n_signals, resp_ncols), sig.dtype)
     else:
         resp_ncols = 4
@@ -411,4 +412,4 @@ def srs(
             resp_i = resp[:, i if getresp else 0, :]
             output_i = output[i, :]
             calc_srs.forall(n_freq)(sig[:, i], sr, freq, ab_coeffs, resp_i, output_i)
-    return (output.T, resp) if getresp else output.T
+    return (output.T, resp[:, :, resp_start:].T) if getresp else output.T
