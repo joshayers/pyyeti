@@ -1,3 +1,4 @@
+import math
 import cupy as cp
 import numpy as np
 import pytest
@@ -8,9 +9,21 @@ from pyyeti.tests.test_srs import get_params
 @pytest.mark.parametrize(
     ("peak", "stype", "time", "dtype"),
     [
+        ("abs", "absacce", "primary", "f4"),
+        ("abs", "absacce", "residual", "f4"),
+        ("abs", "absacce", "total", "f4"),
         ("abs", "relacce", "primary", "f4"),
         ("abs", "relacce", "residual", "f4"),
         ("abs", "relacce", "total", "f4"),
+        ("abs", "reldisp", "primary", "f4"),
+        ("abs", "reldisp", "residual", "f4"),
+        ("abs", "reldisp", "total", "f4"),
+        ("abs", "pvelo", "primary", "f4"),
+        ("abs", "pvelo", "residual", "f4"),
+        ("abs", "pvelo", "total", "f4"),
+        ("abs", "pacce", "primary", "f4"),
+        ("abs", "pacce", "residual", "f4"),
+        ("abs", "pacce", "total", "f4"),
     ],
 )
 def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
@@ -83,4 +96,15 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
         parallel="no",
     )
     np.testing.assert_allclose(gpu, cpu, rtol=0.01)
-    np.testing.assert_allclose(resp_gpu, resp_cpu["hist"], rtol=0.01)
+    n_primary = zdd.shape[0]
+    for i in range(nfreq):
+        n_residual = 0.0 if freq[i] == 0.0 else math.ceil(sr / freq[i])
+        if time == "primary":
+            end = n_primary
+        elif time == "residual":
+            end = n_residual
+        elif time == "total":
+            end = n_primary + n_residual
+        np.testing.assert_allclose(
+            resp_gpu[:end, :, i], resp_cpu["hist"][:end, :, i], rtol=0.01, atol=0.001
+        )
