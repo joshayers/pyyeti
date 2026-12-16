@@ -24,6 +24,18 @@ from pyyeti.tests.test_srs import get_params
         ("abs", "pacce", "primary", "f4"),
         ("abs", "pacce", "residual", "f4"),
         ("abs", "pacce", "total", "f4"),
+        ("pos", "absacce", "primary", "f4"),
+        ("pos", "absacce", "residual", "f4"),
+        ("pos", "absacce", "total", "f4"),
+        ("neg", "absacce", "primary", "f4"),
+        ("neg", "absacce", "residual", "f4"),
+        ("neg", "absacce", "total", "f4"),
+        ("poss", "absacce", "primary", "f4"),
+        ("poss", "absacce", "residual", "f4"),
+        ("poss", "absacce", "total", "f4"),
+        ("negs", "absacce", "primary", "f4"),
+        ("negs", "absacce", "residual", "f4"),
+        ("negs", "absacce", "total", "f4"),
     ],
 )
 def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
