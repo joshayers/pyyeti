@@ -29,6 +29,7 @@ def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    zero = ab_coeff.dtype.type(0.0)
     one = ab_coeff.dtype.type(1.0)
     two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
@@ -42,9 +43,9 @@ def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
         ab_coeff[tid, 0] = -two * C
         ab_coeff[tid, 1] = E2
         if wn[tid] == 0.0:
-            ab_coeff[tid, 2] = 0.0
-            ab_coeff[tid, 3] = 0.0
-            ab_coeff[tid, 4] = 0.0
+            ab_coeff[tid, 2] = zero
+            ab_coeff[tid, 3] = zero
+            ab_coeff[tid, 4] = zero
         else:
             S = E * sin(B)
             Sb = S / B
@@ -61,26 +62,28 @@ def relacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    one = ab_coeff.dtype.type(1.0)
+    two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
-        zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1.0 - zeta * zeta)
+        zeta = one / two / Q
+        sqz = sqrt(one - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
         B = dT * wd
         C = E * cos(B)
-        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 0] = -two * C
         ab_coeff[tid, 1] = E2
         if wn[tid] == 0.0:
-            ab_coeff[tid, 2] = -1.0
-            ab_coeff[tid, 3] = 2.0
-            ab_coeff[tid, 4] = -1.0
+            ab_coeff[tid, 2] = -one
+            ab_coeff[tid, 3] = two
+            ab_coeff[tid, 4] = -one
         else:
             S = E * sin(B)
             Sb = S / B
-            ab_coeff[tid, 2] = -1.0 * Sb
-            ab_coeff[tid, 3] = 2.0 * Sb
-            ab_coeff[tid, 4] = -1.0 * Sb
+            ab_coeff[tid, 2] = -one * Sb
+            ab_coeff[tid, 3] = two * Sb
+            ab_coeff[tid, 4] = -one * Sb
 
 
 @cuda.jit(fastmath=True)
@@ -91,30 +94,32 @@ def reldisp(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    one = ab_coeff.dtype.type(1.0)
+    two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
-        zeta = 1.0 / 2.0 / Q
+        zeta = one / two / Q
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
-        sqz = sqrt(1.0 - zeta * zeta)
+        sqz = sqrt(one - zeta * zeta)
         wd = wn[tid] * sqz
         B = dT * wd
         C = E * cos(B)
-        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 0] = -two * C
         ab_coeff[tid, 1] = E2
         if wn[tid] == 0:
             # See notes above for the derivation of these coefficients:
             F = dT * dT / 6.0
-            ab_coeff[tid, 2] = -1.0 * F
+            ab_coeff[tid, 2] = -one * F
             ab_coeff[tid, 3] = -4.0 * F
-            ab_coeff[tid, 4] = -1.0 * F
+            ab_coeff[tid, 4] = -one * F
         else:
             S = E * sin(B)
             f = dT * wn[tid] * wn[tid] * wn[tid]
-            q = (2.0 * zeta * zeta - 1.0) / sqz
-            two_q_s = 2.0 * q * S
-            ab_coeff[tid, 2] = ((1.0 - C) / Q - q * S - wn[tid] * dT) / f
-            ab_coeff[tid, 3] = (2.0 * C * wn[tid] * dT - (1.0 - E2) / Q + two_q_s) / f
-            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
+            q = (two * zeta * zeta - one) / sqz
+            two_q_s = two * q * S
+            ab_coeff[tid, 2] = ((one - C) / Q - q * S - wn[tid] * dT) / f
+            ab_coeff[tid, 3] = (two * C * wn[tid] * dT - (one - E2) / Q + two_q_s) / f
+            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + one / Q) + C / Q - q * S) / f
 
 
 @cuda.jit(fastmath=True)
@@ -125,28 +130,31 @@ def pvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     Returns (b, a) for use in :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    zero = ab_coeff.dtype.type(0.0)
+    one = ab_coeff.dtype.type(1.0)
+    two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
-        zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1.0 - zeta * zeta)
+        zeta = one / two / Q
+        sqz = sqrt(one - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
         B = dT * wd
         C = E * cos(B)
-        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 0] = -two * C
         ab_coeff[tid, 1] = E2
         if wn[tid] == 0:
-            ab_coeff[tid, 2] = 0.0
-            ab_coeff[tid, 3] = 0.0
-            ab_coeff[tid, 4] = 0.0
+            ab_coeff[tid, 2] = zero
+            ab_coeff[tid, 3] = zero
+            ab_coeff[tid, 4] = zero
         else:
             S = E * sin(B)
             f = dT * wn[tid] * wn[tid]
-            q = (2.0 * zeta * zeta - 1.0) / sqz
-            two_q_s = 2.0 * q * S
-            ab_coeff[tid, 2] = ((1.0 - C) / Q - q * S - wn[tid] * dT) / f
-            ab_coeff[tid, 3] = (2.0 * C * wn[tid] * dT - (1.0 - E2) / Q + two_q_s) / f
-            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
+            q = (two * zeta * zeta - one) / sqz
+            two_q_s = two * q * S
+            ab_coeff[tid, 2] = ((one - C) / Q - q * S - wn[tid] * dT) / f
+            ab_coeff[tid, 3] = (two * C * wn[tid] * dT - (one - E2) / Q + two_q_s) / f
+            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + one / Q) + C / Q - q * S) / f
 
 
 @cuda.jit(fastmath=True)
@@ -157,28 +165,31 @@ def pacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     Returns (b, a) for use in :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    zero = ab_coeff.dtype.type(0.0)
+    one = ab_coeff.dtype.type(1.0)
+    two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
-        zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1.0 - zeta * zeta)
+        zeta = one / two / Q
+        sqz = sqrt(one - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
         B = dT * wd
         C = E * cos(B)
-        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 0] = -two * C
         ab_coeff[tid, 1] = E2
         if wn[tid] == 0:
-            ab_coeff[tid, 2] = 0.0
-            ab_coeff[tid, 3] = 0.0
-            ab_coeff[tid, 4] = 0.0
+            ab_coeff[tid, 2] = zero
+            ab_coeff[tid, 3] = zero
+            ab_coeff[tid, 4] = zero
         else:
             S = E * sin(B)
             f = dT * wn[tid]
-            q = (2.0 * zeta * zeta - 1) / sqz
-            two_q_s = 2.0 * q * S
-            ab_coeff[tid, 2] = ((1.0 - C) / Q - q * S - wn[tid] * dT) / f
-            ab_coeff[tid, 3] = (2.0 * C * wn[tid] * dT - (1.0 - E2) / Q + two_q_s) / f
-            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + 1.0 / Q) + C / Q - q * S) / f
+            q = (two * zeta * zeta - 1) / sqz
+            two_q_s = two * q * S
+            ab_coeff[tid, 2] = ((one - C) / Q - q * S - wn[tid] * dT) / f
+            ab_coeff[tid, 3] = (two * C * wn[tid] * dT - (one - E2) / Q + two_q_s) / f
+            ab_coeff[tid, 4] = (-E2 * (wn[tid] * dT + one / Q) + C / Q - q * S) / f
 
 
 @cuda.jit(fastmath=True)
@@ -189,16 +200,18 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    one = ab_coeff.dtype.type(1.0)
+    two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
         if wn[tid] == 0.0:  # original implementation only has two coeffs ########
-            ab_coeff[tid, 0] = -1.0
-            ab_coeff[tid, 1] = -1.0
-            ab_coeff[tid, 2] = -1.0 * dT / 2.0
-            ab_coeff[tid, 3] = -1.0 * dT / 2.0
-            ab_coeff[tid, 4] = -1.0 * dT / 2.0
+            ab_coeff[tid, 0] = -one
+            ab_coeff[tid, 1] = -one
+            ab_coeff[tid, 2] = -one * dT / two
+            ab_coeff[tid, 3] = -one * dT / two
+            ab_coeff[tid, 4] = -one * dT / two
         else:
-            zeta = 1.0 / 2.0 / Q
-            sqz = sqrt(1.0 - zeta * zeta)
+            zeta = one / two / Q
+            sqz = sqrt(one - zeta * zeta)
             wd = wn[tid] * sqz
             E = exp(-zeta * wn[tid] * dT)
             E2 = E * E
@@ -207,10 +220,10 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             S = E * sin(B)
             Sz = S * zeta / sqz
             f = dT * wn[tid] * wn[tid]
-            ab_coeff[tid, 0] = -2.0 * C
+            ab_coeff[tid, 0] = -two * C
             ab_coeff[tid, 1] = E2
-            ab_coeff[tid, 2] = (C + Sz - 1.0) / f
-            ab_coeff[tid, 3] = (1.0 - E2 - 2.0 * Sz) / f
+            ab_coeff[tid, 2] = (C + Sz - one) / f
+            ab_coeff[tid, 3] = (one - E2 - two * Sz) / f
             ab_coeff[tid, 4] = (E2 + Sz - C) / f
 
 
@@ -416,7 +429,6 @@ def srs(
     n_freq = freq.shape[0]
     primary = time in ("primary", "total")
     residual = time in ("residual", "total")
-    calc_srs = _make_calc_srs(primary, residual, peak, getresp)
     coeffunc = {
         "absacce": absacce,
         "relacce": relacce,
@@ -444,6 +456,7 @@ def srs(
         resp_ncols = 4
         resp = cp.empty((freq.shape[0], 1, resp_ncols), sig.dtype)
     output = cp.empty((n_signals, freq.shape[0]), sig.dtype)
+    calc_srs = _make_calc_srs(primary, residual, peak, getresp)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", NumbaPerformanceWarning)
         for i in range(n_signals):
