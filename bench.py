@@ -5,6 +5,7 @@ import scipy.signal as signal
 
 try:
     import cupy as cp
+    from cupyx.profiler import benchmark
     from pyyeti import srs_gpu
     from pyyeti.ode import solvenewmark_gpu
 
@@ -94,65 +95,61 @@ def gpu() -> npt.NDArray:
 
 
 def run_srs() -> None:
+    dtype = "f4"
     Q = 10
-    freq = np.arange(1.0, 15.0, 0.4).astype("f4")
+    freq = np.arange(1.0, 15.0, 0.004).astype(dtype)
     nfreq = len(freq)
     j = 2 * nfreq // 3
-    sr = 200
+    sr = 400
     t = np.arange(0.0, 0.2, 1.0 / sr)
     rng = np.random.default_rng(seed=12345)
     zdd1: npt.NDArray = rng.randn(len(t)) + np.sin(2.0 * np.pi * freq[j] * t) + 1.15
     b, a = signal.butter(3, 30.0 / (sr / 2.0))
-    zdd1 = signal.filtfilt(b, a, zdd1).astype("f4")
+    zdd1 = signal.filtfilt(b, a, zdd1)
     zdd2: npt.NDArray = rng.randn(len(t)) + np.sin(1.5 * np.pi * freq[j] * t) - 1.15
     b, a = signal.butter(3, 30.0 / (sr / 2.0))
-    zdd2 = signal.filtfilt(b, a, zdd2).astype("f4")
-    zdd = np.vstack((zdd1, zdd2)).T
+    zdd2 = signal.filtfilt(b, a, zdd2)
+    zdd = np.vstack((zdd1, zdd2)).T.astype(dtype)
 
     peak = "abs"
     stype = "absacce"
     time = "total"
 
-    ab_coeff_cpu = np.empty((nfreq, 5), "f4")
-    coeffunc = {"absacce": srs.absacce}[stype]
-    for i in range(nfreq):
-        b, a = coeffunc(Q, 1.0 / sr, 2.0 * math.pi * freq[i])
-        ab_coeff_cpu[i, 0:2] = a[1:]
-        ab_coeff_cpu[i, 2:] = b
-
-    ab_coeff_gpu = cp.empty((nfreq, 5), "f4")
-    coeffunc = {"absacce": srs_gpu.absacce}[stype]
-    coeffunc.forall(nfreq)(Q, 1.0 / sr, 2.0 * math.pi * freq, ab_coeff_gpu)
-
-    start = time.perf_counter()
-    cpu = srs.srs(
-        zdd,
-        sr,
-        freq,
-        Q,
-        ic="zero",
-        peak=peak,
-        stype=stype,
-        rolloff="none",
-        time=time,
-        getresp=False,
-        parallel="no",
-    )
+    times = []
+    for _ in range(5):
+        start = time.perf_counter()
+        srs.srs(
+            zdd,
+            sr,
+            freq,
+            Q,
+            ic="zero",
+            peak=peak,
+            stype=stype,
+            rolloff="none",
+            time=time,
+            getresp=False,
+            parallel="no",
+        )
+        times.append(time.perf_counter() - start)
+    print(min(times))
 
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)
-    gpu = srs_gpu.srs(
-        zdd_cp,
-        sr,
-        freq_cp,
-        Q,
-        ic="zero",
-        stype=stype,
-        peak=peak,
-        time=time,
-        getresp=False,
+    print(
+        benchmark(
+            srs_gpu.srs,
+            (zdd_cp, sr, freq_cp, Q),
+            {
+                "ic": "zero",
+                "stype": stype,
+                "peak": peak,
+                "time": time,
+                "getresp": False,
+            },
+            n_warmup=3,
+        )
     )
-    breakpoint()
 
 
 if __name__ == "__main__":

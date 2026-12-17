@@ -31,7 +31,7 @@ def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     tid = cuda.grid(1)
     if tid < wn.shape[0]:
         zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1 - zeta * zeta)
+        sqz = sqrt(1.0 - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
@@ -61,7 +61,7 @@ def relacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     tid = cuda.grid(1)
     if tid < wn.shape[0]:
         zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1 - zeta * zeta)
+        sqz = sqrt(1.0 - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
@@ -93,7 +93,7 @@ def reldisp(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
         zeta = 1.0 / 2.0 / Q
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
-        sqz = sqrt(1 - zeta * zeta)
+        sqz = sqrt(1.0 - zeta * zeta)
         wd = wn[tid] * sqz
         B = dT * wd
         C = E * cos(B)
@@ -125,7 +125,7 @@ def pvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     tid = cuda.grid(1)
     if tid < wn.shape[0]:
         zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1 - zeta * zeta)
+        sqz = sqrt(1.0 - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
@@ -157,7 +157,7 @@ def pacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     tid = cuda.grid(1)
     if tid < wn.shape[0]:
         zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1 - zeta * zeta)
+        sqz = sqrt(1.0 - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
@@ -196,7 +196,7 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
             ab_coeff[tid, 4] = -1.0 * dT / 2.0
         else:
             zeta = 1.0 / 2.0 / Q
-            sqz = sqrt(1 - zeta * zeta)
+            sqz = sqrt(1.0 - zeta * zeta)
             wd = wn[tid] * sqz
             E = exp(-zeta * wn[tid] * dT)
             E2 = E * E
@@ -302,16 +302,18 @@ def _make_calc_srs(
             resp_i = resp[i, :]
             resp_i[0:4] = 0.0
             ab_coeffs_i = ab_coeffs[i, :]
-            peak_i, cmpnsation = peak_initial, 0.0
+            peak_i = sig.dtype.type(peak_initial)
+            cmpnsation = sig.dtype.type(0.0)
+            zero = sig.dtype.type(0.0)
 
             # time step 0
             j = 0
-            next = srs_step(ab_coeffs_i, resp_i, j, sig[j], 0.0, 0.0)
+            next = srs_step(ab_coeffs_i, resp_i, j, sig[j], zero, zero)
             peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
 
             # time step 1
             j = 1
-            next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], 0.0)
+            next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], zero)
             peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
 
             # time steps 2 through n_steps - 1
@@ -328,18 +330,18 @@ def _make_calc_srs(
             # time step n_steps
             if n_residual > 0:
                 j = n_steps
-                next = srs_step(ab_coeffs_i, resp_i, j, 0.0, sig[j - 1], sig[j - 2])
+                next = srs_step(ab_coeffs_i, resp_i, j, zero, sig[j - 1], sig[j - 2])
                 peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
 
             # time step n_steps + 1
             if n_residual > 1:
                 j = n_steps + 1
-                next = srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, sig[j - 2])
+                next = srs_step(ab_coeffs_i, resp_i, j, zero, zero, sig[j - 2])
                 peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
 
             # time step n_steps + 2 through n_steps + n_residual - 1
             for j in range(n_steps + 2, n_steps + n_residual):
-                next = srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, 0.0)
+                next = srs_step(ab_coeffs_i, resp_i, j, zero, zero, zero)
                 peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
 
             output[i] = post_func(peak_i)
@@ -420,6 +422,9 @@ def srs(
         "pvelo": pvelo,
         "pacce": pacce,
     }[stype]
+    sr = sig.dtype.type(sr)
+    freq = freq.astype(sig.dtype)
+    q = sig.dtype.type(q)
     ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", NumbaPerformanceWarning)
