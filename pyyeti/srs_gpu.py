@@ -242,23 +242,40 @@ def _make_calc_srs(
     """Create an SRS function with the specified envelope."""
     if peak in ("abs", "pos", "poss"):
         peak_initial = -np.inf
-    elif peak in ("neg", "negs", "rms"):
+    elif peak in ("neg", "negs"):
         peak_initial = np.inf
+    elif peak in ("rms",):
+        peak_initial = 0.0
     else:
         raise ValueError
+    peak = {
+        "abs": -np.inf,
+        "pos": -np.inf,
+        "neg": np.inf,
+        "poss": -np.inf,
+        "negs": np.inf,
+        "rms": 0.0,
+    }[peak]
     peak_func = {
         "abs": _absmeth,
         "pos": _possmeth,
         "neg": _negsmeth,
         "poss": _possmeth,
         "negs": _negsmeth,
-        "rms": None,
+        "rms": _meansquaremeth,
     }[peak]
-    post_func = _abspost if peak in ("pos", "neg") else _nullpost
+    post_func = {
+        "abs": _nullpost,
+        "pos": _abspost,
+        "neg": _abspost,
+        "poss": _nullpost,
+        "negs": _nullpost,
+        "rms": _sqrtpost,
+    }[peak]
     index_func = _index_getresp_true if getresp else _index_getresp_false
 
     @cuda.jit(device=True, fastmath=True)
-    def _srs_step(
+    def srs_step(
         ab_coeffs: cpt.ArrayLike,
         resp: cpt.ArrayLike,
         j: int,
@@ -270,15 +287,10 @@ def _make_calc_srs(
         jm0 = index_func(j - 0)
         jm1 = index_func(j - 1)
         jm2 = index_func(j - 2)
+        rsp_jm1, rsp_jm2 = resp[jm1], resp[jm2]
         a1, a2 = ab_coeffs[0], ab_coeffs[1]
         b0, b1, b2 = ab_coeffs[2], ab_coeffs[3], ab_coeffs[4]
-        next = (
-            -a1 * resp[jm1]
-            - a2 * resp[jm2]
-            + b0 * sig_jm0
-            + b1 * sig_jm1
-            + b2 * sig_jm2
-        )
+        next = -a1 * rsp_jm1 - a2 * rsp_jm2 + b0 * sig_jm0 + b1 * sig_jm1 + b2 * sig_jm2
         resp[jm0] = next
         return next
 
@@ -298,22 +310,22 @@ def _make_calc_srs(
             resp_i = resp[i, :]
             resp_i[0:4] = 0.0
             ab_coeffs_i = ab_coeffs[i, :]
-            peak_i = peak_initial
+            peak_i, cmpnsation = peak_initial, 0.0
 
             # time step 0
             j = 0
-            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], 0.0, 0.0)
-            peak_i = peak_func(peak_i, next, primary)
+            next = srs_step(ab_coeffs_i, resp_i, j, sig[j], 0.0, 0.0)
+            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
 
             # time step 1
             j = 1
-            next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], 0.0)
-            peak_i = peak_func(peak_i, next, primary)
+            next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], 0.0)
+            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
 
             # time steps 2 through n_steps - 1
             for j in range(2, n_steps):
-                next = _srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
-                peak_i = peak_func(peak_i, next, primary)
+                next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
 
             freq_i = freq[i]
             if freq_i == 0.0 or not residual:
@@ -324,19 +336,19 @@ def _make_calc_srs(
             # time step n_steps
             if n_residual > 0:
                 j = n_steps
-                next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, sig[j - 1], sig[j - 2])
-                peak_i = peak_func(peak_i, next, residual)
+                next = srs_step(ab_coeffs_i, resp_i, j, 0.0, sig[j - 1], sig[j - 2])
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
 
             # time step n_steps + 1
             if n_residual > 1:
                 j = n_steps + 1
-                next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, sig[j - 2])
-                peak_i = peak_func(peak_i, next, residual)
+                next = srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, sig[j - 2])
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
 
             # time step n_steps + 2 through n_steps + n_residual - 1
             for j in range(n_steps + 2, n_steps + n_residual):
-                next = _srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, 0.0)
-                peak_i = peak_func(peak_i, next, residual)
+                next = srs_step(ab_coeffs_i, resp_i, j, 0.0, 0.0, 0.0)
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
 
             output[i] = post_func(peak_i)
 
@@ -344,23 +356,48 @@ def _make_calc_srs(
 
 
 @cuda.jit(device=True, fastmath=True)
-def _absmeth(peak_i: float, next: float, switch: bool) -> float:
-    return max(peak_i, abs(next)) if switch else peak_i
+def _absmeth(
+    peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
+) -> tuple[float, float]:
+    return (max(peak_i, abs(next)) if switch else peak_i), 0.0
 
 
 @cuda.jit(device=True, fastmath=True)
-def _possmeth(peak_i: float, next: float, switch: bool) -> float:
-    return max(peak_i, next) if switch else peak_i
+def _possmeth(
+    peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
+) -> tuple[float, float]:
+    return (max(peak_i, next) if switch else peak_i), 0.0
 
 
 @cuda.jit(device=True, fastmath=True)
-def _negsmeth(peak_i: float, next: float, switch: bool) -> float:
-    return min(peak_i, next) if switch else peak_i
+def _negsmeth(
+    peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
+) -> tuple[float, float]:
+    return (min(peak_i, next) if switch else peak_i), 0.0
+
+
+@cuda.jit(device=True, fastmath=True)
+def _meansquaremeth(
+    peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
+) -> tuple[float, float]:
+    count = j + 1
+    next2 = next * next
+    delta = (next2 - peak_i) / count
+    y = delta - cmpnsation
+    t = peak_i + y
+    cmpnsation = (t - peak_i) - y
+    peak_i = t
+    return peak_i, cmpnsation
 
 
 @cuda.jit(device=True, fastmath=True)
 def _abspost(peak_i: float) -> float:
     return abs(peak_i)
+
+
+@cuda.jit(device=True, fastmath=True)
+def _sqrtpost(peak_i: float) -> float:
+    return sqrt(peak_i)
 
 
 @cuda.jit(device=True, fastmath=True)
@@ -400,7 +437,7 @@ def srs(
         minf = freq[pv].min()
         residual_ncols = int(ceil(sr / minf)) if residual else 0
         resp_ncols = sig.shape[0] + residual_ncols
-        resp_start = 0 if time in ('primary', 'total') else sig.shape[0]
+        resp_start = 0 if time in ("primary", "total") else sig.shape[0]
         resp = cp.zeros((freq.shape[0], n_signals, resp_ncols), sig.dtype)
     else:
         resp_ncols = 4

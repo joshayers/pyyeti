@@ -124,7 +124,8 @@ def run_srs() -> None:
     coeffunc = {"absacce": srs_gpu.absacce}[stype]
     coeffunc.forall(nfreq)(Q, 1.0 / sr, 2.0 * math.pi * freq, ab_coeff_gpu)
 
-    cpu, resp_cpu = srs.srs(
+    start = time.perf_counter()
+    cpu = srs.srs(
         zdd,
         sr,
         freq,
@@ -134,13 +135,13 @@ def run_srs() -> None:
         stype=stype,
         rolloff="none",
         time=time,
-        getresp=True,
+        getresp=False,
         parallel="no",
     )
 
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)
-    gpu, resp_gpu = srs_gpu.srs(
+    gpu = srs_gpu.srs(
         zdd_cp,
         sr,
         freq_cp,
@@ -149,7 +150,7 @@ def run_srs() -> None:
         stype=stype,
         peak=peak,
         time=time,
-        getresp=True,
+        getresp=False,
     )
     breakpoint()
 

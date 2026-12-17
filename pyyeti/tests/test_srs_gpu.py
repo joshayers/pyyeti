@@ -12,6 +12,9 @@ from pyyeti.tests.test_srs import get_params
         ("abs", "absacce", "primary", "f4"),
         ("abs", "absacce", "residual", "f4"),
         ("abs", "absacce", "total", "f4"),
+        ("abs", "absacce", "primary", "f8"),
+        ("abs", "absacce", "residual", "f8"),
+        ("abs", "absacce", "total", "f8"),
         ("abs", "relacce", "primary", "f4"),
         ("abs", "relacce", "residual", "f4"),
         ("abs", "relacce", "total", "f4"),
@@ -36,11 +39,15 @@ from pyyeti.tests.test_srs import get_params
         ("negs", "absacce", "primary", "f4"),
         ("negs", "absacce", "residual", "f4"),
         ("negs", "absacce", "total", "f4"),
+        ("rms", "absacce", "primary", "f4"),
+        ("rms", "absacce", "residual", "f4"),
+        ("rms", "absacce", "total", "f4"),
     ],
 )
 def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
     """Test SRS with zero initial conditions."""
-    q, freq, nfreq, j, k, sr, t, w, B, K, zdd = get_params()
+    atol, rtol = (1e-3, 1e-2) if dtype == "f4" else (1e-8, 1e-8)
+    q, freq, nfreq, _, _, sr, _, _, _, _, zdd = get_params()
     freq = freq.astype(dtype)
     zdd = freq.astype(dtype)
     zdd = zdd[:, None]
@@ -74,7 +81,7 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
         getresp=False,
         parallel="no",
     )
-    np.testing.assert_allclose(gpu, cpu, rtol=0.01)
+    np.testing.assert_allclose(gpu, cpu, rtol=rtol)
 
     # with response
     gpu, resp_gpu = srs_gpu.srs(
@@ -107,7 +114,7 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
         getresp=True,
         parallel="no",
     )
-    np.testing.assert_allclose(gpu, cpu, rtol=0.01)
+    np.testing.assert_allclose(gpu, cpu, rtol=rtol)
     n_primary = zdd.shape[0]
     for i in range(nfreq):
         n_residual = 0.0 if freq[i] == 0.0 else math.ceil(sr / freq[i])
@@ -118,5 +125,5 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
         elif time == "total":
             end = n_primary + n_residual
         np.testing.assert_allclose(
-            resp_gpu[:end, :, i], resp_cpu["hist"][:end, :, i], rtol=0.01, atol=0.001
+            resp_gpu[:end, :, i], resp_cpu["hist"][:end, :, i], rtol=atol, atol=atol
         )
