@@ -240,15 +240,7 @@ def _make_calc_srs(
     None,
 ]:
     """Create an SRS function with the specified envelope."""
-    if peak in ("abs", "pos", "poss"):
-        peak_initial = -np.inf
-    elif peak in ("neg", "negs"):
-        peak_initial = np.inf
-    elif peak in ("rms",):
-        peak_initial = 0.0
-    else:
-        raise ValueError
-    peak = {
+    peak_initial = {
         "abs": -np.inf,
         "pos": -np.inf,
         "neg": np.inf,
