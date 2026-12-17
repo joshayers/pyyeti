@@ -125,5 +125,5 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
         elif time == "total":
             end = n_primary + n_residual
         np.testing.assert_allclose(
-            resp_gpu[:end, :, i], resp_cpu["hist"][:end, :, i], rtol=atol, atol=atol
+            resp_gpu[:end, :, i], resp_cpu["hist"][:end, :, i], rtol=rtol, atol=atol
         )
