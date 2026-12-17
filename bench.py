@@ -1,4 +1,3 @@
-import math
 import numpy as np
 import numpy.typing as npt
 import scipy.signal as signal
@@ -109,14 +108,14 @@ def run_srs() -> None:
     zdd2: npt.NDArray = rng.normal(size=(len(t),)) + np.sin(1.5 * np.pi * freq[j] * t) - 1.15
     b, a = signal.butter(3, 30.0 / (sr / 2.0))
     zdd2 = signal.filtfilt(b, a, zdd2)
-    zdd = np.vstack((zdd1, zdd2)).T.astype(dtype)
+    zdd = np.vstack((zdd1, zdd2, zdd1, zdd2, zdd2, zdd1)).T.astype(dtype)
 
     peak = "abs"
     stype = "absacce"
     time = "total"
 
     print()
-    print(nfreq, t.shape[0])
+    print(nfreq, t.shape[0], zdd.shape[1])
 
     times = []
     for _ in range(5):
