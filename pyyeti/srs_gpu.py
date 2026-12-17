@@ -29,15 +29,17 @@ def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    one = ab_coeff.dtype.type(1.0)
+    two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
-        zeta = 1.0 / 2.0 / Q
-        sqz = sqrt(1.0 - zeta * zeta)
+        zeta = one / two / Q
+        sqz = sqrt(one - zeta * zeta)
         wd = wn[tid] * sqz
         E = exp(-zeta * wn[tid] * dT)
         E2 = E * E
         B = dT * wd
         C = E * cos(B)
-        ab_coeff[tid, 0] = -2.0 * C
+        ab_coeff[tid, 0] = -two * C
         ab_coeff[tid, 1] = E2
         if wn[tid] == 0.0:
             ab_coeff[tid, 2] = 0.0
@@ -46,8 +48,8 @@ def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
         else:
             S = E * sin(B)
             Sb = S / B
-            ab_coeff[tid, 2] = 1.0 - Sb
-            ab_coeff[tid, 3] = 2.0 * (Sb - C)
+            ab_coeff[tid, 2] = one - Sb
+            ab_coeff[tid, 3] = two * (Sb - C)
             ab_coeff[tid, 4] = E2 - Sb
 
 
@@ -425,10 +427,12 @@ def srs(
     sr = sig.dtype.type(sr)
     freq = freq.astype(sig.dtype)
     q = sig.dtype.type(q)
+    one = sig.dtype.type(1.0)
+    two_pi = sig.dtype.type(2.0 * pi)
     ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", NumbaPerformanceWarning)
-        coeffunc.forall(n_freq)(q, 1.0 / sr, (2.0 * pi) * freq, ab_coeffs)
+        coeffunc.forall(n_freq)(q, one / sr, two_pi * freq, ab_coeffs)
     if getresp:
         pv = (freq > 0.0).nonzero()[0]
         minf = freq[pv].min()

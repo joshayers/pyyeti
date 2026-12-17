@@ -100,13 +100,13 @@ def run_srs() -> None:
     freq = np.arange(1.0, 15.0, 0.004).astype(dtype)
     nfreq = len(freq)
     j = 2 * nfreq // 3
-    sr = 400
+    sr = 800
     t = np.arange(0.0, 0.2, 1.0 / sr)
     rng = np.random.default_rng(seed=12345)
-    zdd1: npt.NDArray = rng.randn(len(t)) + np.sin(2.0 * np.pi * freq[j] * t) + 1.15
+    zdd1: npt.NDArray = rng.normal(size=(len(t),)) + np.sin(2.0 * np.pi * freq[j] * t) + 1.15
     b, a = signal.butter(3, 30.0 / (sr / 2.0))
     zdd1 = signal.filtfilt(b, a, zdd1)
-    zdd2: npt.NDArray = rng.randn(len(t)) + np.sin(1.5 * np.pi * freq[j] * t) - 1.15
+    zdd2: npt.NDArray = rng.normal(size=(len(t),)) + np.sin(1.5 * np.pi * freq[j] * t) - 1.15
     b, a = signal.butter(3, 30.0 / (sr / 2.0))
     zdd2 = signal.filtfilt(b, a, zdd2)
     zdd = np.vstack((zdd1, zdd2)).T.astype(dtype)
@@ -115,9 +115,12 @@ def run_srs() -> None:
     stype = "absacce"
     time = "total"
 
+    print()
+    print(nfreq, t.shape[0])
+
     times = []
     for _ in range(5):
-        start = time.perf_counter()
+        start = time_module.perf_counter()
         srs.srs(
             zdd,
             sr,
@@ -131,7 +134,7 @@ def run_srs() -> None:
             getresp=False,
             parallel="no",
         )
-        times.append(time.perf_counter() - start)
+        times.append(time_module.perf_counter() - start)
     print(min(times))
 
     zdd_cp = cp.asarray(zdd)
