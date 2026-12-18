@@ -17,7 +17,7 @@ from pyyeti.tests.test_srs import get_params
         ("reldisp", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
         ("pvelo", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
         ("pacce", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
-        ("relvelo", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),        
+        ("relvelo", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
     ],
 )
 def test_coeffs(func: str, q: float, dT: float, wn: npt.NDArray):
@@ -30,16 +30,23 @@ def test_coeffs(func: str, q: float, dT: float, wn: npt.NDArray):
         "reldisp": (srs_gpu.reldisp, srs.reldisp),
         "pvelo": (srs_gpu.pvelo, srs.pvelo),
         "pacce": (srs_gpu.pacce, srs.pacce),
-        "relvelo": (srs_gpu.relvelo, srs.relvelo),                
+        "relvelo": (srs_gpu.relvelo, srs.relvelo),
     }[func]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", NumbaPerformanceWarning)
         coeffunc_gpu.forall(wn_cp.shape[0])(q, dT, wn_cp, ab_coeff_gpu)
     for i in range(wn.shape[0]):
         b, a = coeffunc_cpu(q, dT, wn[i])
+        ab_coeff_gpu_i = cp.asnumpy(ab_coeff_gpu[i, :])
         assert math.isclose(a[0], 1.0)
-        np.testing.assert_allclose(cp.asnumpy(ab_coeff_gpu)[i, 0:2], a[1:])
-        np.testing.assert_allclose(cp.asnumpy(ab_coeff_gpu)[i, 2:5], b)
+        if func == "relvelo" and math.isclose(wn[i], 0.0):
+            assert a.shape == (2,)
+            assert b.shape == (2,)
+            np.testing.assert_allclose(ab_coeff_gpu_i[0:2], [a[1], 0.0])
+            np.testing.assert_allclose(ab_coeff_gpu_i[2:5], [b[0], b[1], 0.0])
+        else:
+            np.testing.assert_allclose(ab_coeff_gpu_i[0:2], a[1:])
+            np.testing.assert_allclose(ab_coeff_gpu_i[2:5], b)
 
 
 @pytest.mark.parametrize(

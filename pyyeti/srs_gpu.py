@@ -200,15 +200,16 @@ def relvelo(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
     :func:`scipy.signal.lfilter`.
     """
     tid = cuda.grid(1)
+    zero = ab_coeff.dtype.type(0.0)
     one = ab_coeff.dtype.type(1.0)
     two = ab_coeff.dtype.type(2.0)
     if tid < wn.shape[0]:
         if wn[tid] == 0.0:  # original implementation only has two coeffs ########
             ab_coeff[tid, 0] = -one
-            ab_coeff[tid, 1] = -one
-            ab_coeff[tid, 2] = -one * dT / two
-            ab_coeff[tid, 3] = -one * dT / two
-            ab_coeff[tid, 4] = -one * dT / two
+            ab_coeff[tid, 1] = zero
+            ab_coeff[tid, 2] = -dT / two
+            ab_coeff[tid, 3] = -dT / two
+            ab_coeff[tid, 4] = zero
         else:
             zeta = one / two / Q
             sqz = sqrt(one - zeta * zeta)
