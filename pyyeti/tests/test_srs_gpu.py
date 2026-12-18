@@ -1,8 +1,10 @@
 import math
+import warnings
 import cupy as cp
 import numpy as np
 import numpy.typing as npt
 import pytest
+from numba_cuda_mlir.numba_cuda.core.errors import NumbaPerformanceWarning
 from pyyeti import srs, srs_gpu
 from pyyeti.tests.test_srs import get_params
 
@@ -12,6 +14,10 @@ from pyyeti.tests.test_srs import get_params
     [
         ("absacce", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
         ("relacce", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
+        ("reldisp", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
+        ("pvelo", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
+        ("pacce", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
+        ("relvelo", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),        
     ],
 )
 def test_coeffs(func: str, q: float, dT: float, wn: npt.NDArray):
@@ -21,13 +27,19 @@ def test_coeffs(func: str, q: float, dT: float, wn: npt.NDArray):
     coeffunc_gpu, coeffunc_cpu = {
         "absacce": (srs_gpu.absacce, srs.absacce),
         "relacce": (srs_gpu.relacce, srs.relacce),
+        "reldisp": (srs_gpu.reldisp, srs.reldisp),
+        "pvelo": (srs_gpu.pvelo, srs.pvelo),
+        "pacce": (srs_gpu.pacce, srs.pacce),
+        "relvelo": (srs_gpu.relvelo, srs.relvelo),                
     }[func]
-    coeffunc_gpu(q, dT, wn_cp, ab_coeff_gpu)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", NumbaPerformanceWarning)
+        coeffunc_gpu.forall(wn_cp.shape[0])(q, dT, wn_cp, ab_coeff_gpu)
     for i in range(wn.shape[0]):
         b, a = coeffunc_cpu(q, dT, wn[i])
         assert math.isclose(a[0], 1.0)
-        np.testing.assert_allclose(ab_coeff_gpu[i, 1:3], a)
-        np.testing.assert_allclose(ab_coeff_gpu[i, 3:5], b)
+        np.testing.assert_allclose(cp.asnumpy(ab_coeff_gpu)[i, 0:2], a[1:])
+        np.testing.assert_allclose(cp.asnumpy(ab_coeff_gpu)[i, 2:5], b)
 
 
 @pytest.mark.parametrize(
