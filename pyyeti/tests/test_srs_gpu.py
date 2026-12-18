@@ -166,8 +166,8 @@ def test_ic_zero_rms(stype: str, time: str, dtype: str):
     for i in range(nfreq):
         args = (zdd, sr, freq[i : i + 1], q)
         cpu = srs.srs(*args, **kwargs, rolloff="none", parallel="no", getresp=False)
-        assert cpu.shape == (1,)
-        assert math.isclose(gpu[i], cpu[0], rel_tol=rtol)
+        assert cpu.shape == (1, 1)
+        assert math.isclose(gpu[i, 0], cpu[0, 0], rel_tol=rtol)
 
     # with response
     args = (zdd_cp, sr, freq_cp, q)
@@ -184,9 +184,9 @@ def test_ic_zero_rms(stype: str, time: str, dtype: str):
         cpu, resp_cpu = srs.srs(
             *args, **kwargs, rolloff="none", parallel="no", getresp=True
         )
-        assert cpu.shape == (1,)
-        assert math.isclose(gpu[i], cpu[0], rel_tol=rtol)
-        end = resp_cpu.shape[0]
+        assert cpu.shape == (1, 1)
+        assert math.isclose(gpu[i, 0], cpu[0, 0], rel_tol=rtol)
+        end = resp_cpu["hist"].shape[0]
         np.testing.assert_allclose(
             resp_gpu[:end, :, i], resp_cpu["hist"][:, :, 0], rtol=rtol, atol=atol
         )

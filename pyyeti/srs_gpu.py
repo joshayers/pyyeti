@@ -321,21 +321,25 @@ def _make_calc_srs(
             peak_i = sig.dtype.type(peak_initial)
             cmpnsation = sig.dtype.type(0.0)
             zero = sig.dtype.type(0.0)
+            count = 0
 
             # time step 0
             j = 0
             next = srs_step(ab_coeffs_i, resp_i, j, sig[j], zero, zero)
-            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
+            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, primary)
+            count = count + 1 if primary else count
 
             # time step 1
             j = 1
             next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], zero)
-            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
+            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, primary)
+            count = count + 1 if primary else count
 
             # time steps 2 through n_steps - 1
             for j in range(2, n_steps):
                 next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, primary)
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, primary)
+                count = count + 1 if primary else count
 
             freq_i = freq[i]
             if freq_i == 0.0 or not residual:
@@ -347,18 +351,21 @@ def _make_calc_srs(
             if n_residual > 0:
                 j = n_steps
                 next = srs_step(ab_coeffs_i, resp_i, j, zero, sig[j - 1], sig[j - 2])
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, residual)
+                count = count + 1 if residual else count
 
             # time step n_steps + 1
             if n_residual > 1:
                 j = n_steps + 1
                 next = srs_step(ab_coeffs_i, resp_i, j, zero, zero, sig[j - 2])
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, residual)
+                count = count + 1 if residual else count
 
             # time step n_steps + 2 through n_steps + n_residual - 1
             for j in range(n_steps + 2, n_steps + n_residual):
                 next = srs_step(ab_coeffs_i, resp_i, j, zero, zero, zero)
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, j, residual)
+                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, residual)
+                count = count + 1 if residual else count
 
             output[i] = post_func(peak_i)
 
@@ -390,6 +397,8 @@ def _negsmeth(
 def _meansquaremeth(
     peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
 ) -> tuple[float, float]:
+    if not switch:
+        return peak_i, cmpnsation
     count = j + 1
     next2 = next * next
     delta = (next2 - peak_i) / count
