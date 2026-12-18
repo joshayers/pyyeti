@@ -82,9 +82,6 @@ def test_coeffs(func: str, q: float, dT: float, wn: npt.NDArray):
         ("negs", "absacce", "primary", "f4"),
         ("negs", "absacce", "residual", "f4"),
         ("negs", "absacce", "total", "f4"),
-        # ("rms", "absacce", "primary", "f4"),
-        # ("rms", "absacce", "residual", "f4"),
-        # ("rms", "absacce", "total", "f4"),
     ],
 )
 def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
@@ -96,66 +93,30 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
     zdd = zdd[:, None]
     zdd_cp = cp.asarray(zdd)
     freq_cp = cp.asarray(freq)
+    kwargs = {"ic": "zero", "stype": stype, "peak": peak, "time": time}
+
     # no response
-    gpu = srs_gpu.srs(
-        zdd_cp,
-        sr,
-        freq_cp,
-        q,
-        ic="zero",
-        stype=stype,
-        peak=peak,
-        time=time,
-        getresp=False,
-    )
+    args = (zdd_cp, sr, freq_cp, q)
+    gpu = srs_gpu.srs(*args, **kwargs, getresp=False)
     assert isinstance(gpu, cp.ndarray)
     assert gpu.dtype == cp.dtype(dtype)
     gpu = cp.asnumpy(gpu)
-    cpu = srs.srs(
-        zdd,
-        sr,
-        freq,
-        q,
-        ic="zero",
-        peak=peak,
-        stype=stype,
-        rolloff="none",
-        time=time,
-        getresp=False,
-        parallel="no",
-    )
+    args = (zdd, sr, freq, q)
+    cpu = srs.srs(*args, **kwargs, rolloff="none", parallel="no", getresp=False)
     np.testing.assert_allclose(gpu, cpu, rtol=rtol)
 
     # with response
-    gpu, resp_gpu = srs_gpu.srs(
-        zdd_cp,
-        sr,
-        freq_cp,
-        q,
-        ic="zero",
-        stype=stype,
-        peak=peak,
-        time=time,
-        getresp=True,
-    )
+    args = (zdd_cp, sr, freq_cp, q)
+    gpu, resp_gpu = srs_gpu.srs(*args, **kwargs, getresp=True)
     assert isinstance(gpu, cp.ndarray)
     assert gpu.dtype == cp.dtype(dtype)
     assert isinstance(resp_gpu, cp.ndarray)
     assert resp_gpu.dtype == cp.dtype(dtype)
     gpu = cp.asnumpy(gpu)
     resp_gpu = cp.asnumpy(resp_gpu)
+    args = (zdd, sr, freq, q)
     cpu, resp_cpu = srs.srs(
-        zdd,
-        sr,
-        freq,
-        q,
-        ic="zero",
-        peak=peak,
-        stype=stype,
-        rolloff="none",
-        time=time,
-        getresp=True,
-        parallel="no",
+        *args, **kwargs, rolloff="none", parallel="no", getresp=True
     )
     np.testing.assert_allclose(gpu, cpu, rtol=rtol)
     n_primary = zdd.shape[0]
@@ -170,3 +131,63 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
         np.testing.assert_allclose(
             resp_gpu[:end, :, i], resp_cpu["hist"][:end, :, i], rtol=rtol, atol=atol
         )
+        np.testing.assert_allclose(resp_gpu[end:, :, i], 0.0)
+
+
+@pytest.mark.parametrize(
+    ("stype", "time", "dtype"),
+    [
+        ("absacce", "primary", "f4"),
+        ("absacce", "residual", "f4"),
+        ("absacce", "total", "f4"),
+        ("absacce", "primary", "f8"),
+        ("absacce", "residual", "f8"),
+        ("absacce", "total", "f8"),
+    ],
+)
+def test_ic_zero_rms(stype: str, time: str, dtype: str):
+    """Test SRS with zero initial conditions."""
+    peak = "rms"
+    atol, rtol = (1e-3, 1e-2) if dtype == "f4" else (1e-8, 1e-8)
+    q, freq, nfreq, _, _, sr, _, _, _, _, zdd = get_params()
+    freq = freq.astype(dtype)
+    zdd = freq.astype(dtype)
+    zdd = zdd[:, None]
+    zdd_cp = cp.asarray(zdd)
+    freq_cp = cp.asarray(freq)
+    kwargs = {"ic": "zero", "stype": stype, "peak": peak, "time": time}
+
+    # no response
+    args = (zdd_cp, sr, freq_cp, q)
+    gpu = srs_gpu.srs(*args, **kwargs, getresp=False)
+    assert isinstance(gpu, cp.ndarray)
+    assert gpu.dtype == cp.dtype(dtype)
+    gpu = cp.asnumpy(gpu)
+    for i in range(nfreq):
+        args = (zdd, sr, freq[i : i + 1], q)
+        cpu = srs.srs(*args, **kwargs, rolloff="none", parallel="no", getresp=False)
+        assert cpu.shape == (1,)
+        assert math.isclose(gpu[i], cpu[0], rel_tol=rtol)
+
+    # with response
+    args = (zdd_cp, sr, freq_cp, q)
+    kwargs = {"ic": "zero", "stype": stype, "peak": peak, "time": time}
+    gpu, resp_gpu = srs_gpu.srs(*args, **kwargs, getresp=True)
+    assert isinstance(gpu, cp.ndarray)
+    assert gpu.dtype == cp.dtype(dtype)
+    assert isinstance(resp_gpu, cp.ndarray)
+    assert resp_gpu.dtype == cp.dtype(dtype)
+    gpu = cp.asnumpy(gpu)
+    resp_gpu = cp.asnumpy(resp_gpu)
+    for i in range(nfreq):
+        args = (zdd, sr, freq[i : i + 1], q)
+        cpu, resp_cpu = srs.srs(
+            *args, **kwargs, rolloff="none", parallel="no", getresp=True
+        )
+        assert cpu.shape == (1,)
+        assert math.isclose(gpu[i], cpu[0], rel_tol=rtol)
+        end = resp_cpu.shape[0]
+        np.testing.assert_allclose(
+            resp_gpu[:end, :, i], resp_cpu["hist"][:, :, 0], rtol=rtol, atol=atol
+        )
+        np.testing.assert_allclose(resp_gpu[end:, :, i], 0.0)
