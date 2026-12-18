@@ -100,6 +100,7 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
     gpu = srs_gpu.srs(*args, **kwargs, getresp=False)
     assert isinstance(gpu, cp.ndarray)
     assert gpu.dtype == cp.dtype(dtype)
+    assert gpu.shape == (nfreq, zdd.shape[1])
     gpu = cp.asnumpy(gpu)
     args = (zdd, sr, freq, q)
     cpu = srs.srs(*args, **kwargs, rolloff="none", parallel="no", getresp=False)
@@ -110,8 +111,12 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
     gpu, resp_gpu = srs_gpu.srs(*args, **kwargs, getresp=True)
     assert isinstance(gpu, cp.ndarray)
     assert gpu.dtype == cp.dtype(dtype)
+    assert gpu.shape == (nfreq, zdd.shape[1])
     assert isinstance(resp_gpu, cp.ndarray)
     assert resp_gpu.dtype == cp.dtype(dtype)
+    assert resp_gpu.shape[0] >= zdd.shape[0]
+    assert resp_gpu.shape[1] == zdd.shape[1]
+    assert resp_gpu.shape[2] == nfreq
     gpu = cp.asnumpy(gpu)
     resp_gpu = cp.asnumpy(resp_gpu)
     args = (zdd, sr, freq, q)
@@ -146,7 +151,7 @@ def test_ic_zero(peak: str, stype: str, time: str, dtype: str):
     ],
 )
 def test_ic_zero_rms(stype: str, time: str, dtype: str):
-    """Test SRS with zero initial conditions."""
+    """Test SRS with zero initial conditions and peak equal to RMS."""
     peak = "rms"
     atol, rtol = (1e-3, 1e-2) if dtype == "f4" else (1e-8, 1e-8)
     q, freq, nfreq, _, _, sr, _, _, _, _, zdd = get_params()
@@ -162,6 +167,7 @@ def test_ic_zero_rms(stype: str, time: str, dtype: str):
     gpu = srs_gpu.srs(*args, **kwargs, getresp=False)
     assert isinstance(gpu, cp.ndarray)
     assert gpu.dtype == cp.dtype(dtype)
+    assert gpu.shape == (nfreq, zdd.shape[1])
     gpu = cp.asnumpy(gpu)
     for i in range(nfreq):
         args = (zdd, sr, freq[i : i + 1], q)
@@ -175,8 +181,12 @@ def test_ic_zero_rms(stype: str, time: str, dtype: str):
     gpu, resp_gpu = srs_gpu.srs(*args, **kwargs, getresp=True)
     assert isinstance(gpu, cp.ndarray)
     assert gpu.dtype == cp.dtype(dtype)
+    assert gpu.shape == (nfreq, zdd.shape[1])
     assert isinstance(resp_gpu, cp.ndarray)
     assert resp_gpu.dtype == cp.dtype(dtype)
+    assert resp_gpu.shape[0] >= zdd.shape[0]
+    assert resp_gpu.shape[1] == zdd.shape[1]
+    assert resp_gpu.shape[2] == nfreq
     gpu = cp.asnumpy(gpu)
     resp_gpu = cp.asnumpy(resp_gpu)
     for i in range(nfreq):

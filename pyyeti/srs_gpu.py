@@ -20,6 +20,8 @@ try:
 except TypeError:
     pass
 
+RESP_BUFFER_SIZE = 4
+
 
 @cuda.jit(fastmath=True)
 def absacce(Q: float, dT: float, wn: cpt.ArrayLike, ab_coeff: cpt.ArrayLike):
@@ -235,7 +237,7 @@ def _index_getresp_true(index: int) -> int:
 
 @cuda.jit(device=True, fastmath=True)
 def _index_getresp_false(index: int) -> int:
-    return index % 4
+    return index % RESP_BUFFER_SIZE
 
 
 @cache
@@ -316,29 +318,29 @@ def _make_calc_srs(
         if i < freq.shape[0]:
             n_steps = sig.shape[0]
             resp_i = resp[i, :]
-            resp_i[0:4] = 0.0
+            resp_i[:RESP_BUFFER_SIZE] = 0.0
             ab_coeffs_i = ab_coeffs[i, :]
             peak_i = sig.dtype.type(peak_initial)
-            cmpnsation = sig.dtype.type(0.0)
+            cmpnstion = sig.dtype.type(0.0)
             zero = sig.dtype.type(0.0)
             count = 0
 
             # time step 0
             j = 0
             next = srs_step(ab_coeffs_i, resp_i, j, sig[j], zero, zero)
-            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, primary)
+            peak_i, cmpnstion = peak_func(peak_i, next, cmpnstion, count, primary)
             count = count + 1 if primary else count
 
             # time step 1
             j = 1
             next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], zero)
-            peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, primary)
+            peak_i, cmpnstion = peak_func(peak_i, next, cmpnstion, count, primary)
             count = count + 1 if primary else count
 
             # time steps 2 through n_steps - 1
             for j in range(2, n_steps):
                 next = srs_step(ab_coeffs_i, resp_i, j, sig[j], sig[j - 1], sig[j - 2])
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, primary)
+                peak_i, cmpnstion = peak_func(peak_i, next, cmpnstion, count, primary)
                 count = count + 1 if primary else count
 
             freq_i = freq[i]
@@ -351,20 +353,20 @@ def _make_calc_srs(
             if n_residual > 0:
                 j = n_steps
                 next = srs_step(ab_coeffs_i, resp_i, j, zero, sig[j - 1], sig[j - 2])
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, residual)
+                peak_i, cmpnstion = peak_func(peak_i, next, cmpnstion, count, residual)
                 count = count + 1 if residual else count
 
             # time step n_steps + 1
             if n_residual > 1:
                 j = n_steps + 1
                 next = srs_step(ab_coeffs_i, resp_i, j, zero, zero, sig[j - 2])
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, residual)
+                peak_i, cmpnstion = peak_func(peak_i, next, cmpnstion, count, residual)
                 count = count + 1 if residual else count
 
             # time step n_steps + 2 through n_steps + n_residual - 1
             for j in range(n_steps + 2, n_steps + n_residual):
                 next = srs_step(ab_coeffs_i, resp_i, j, zero, zero, zero)
-                peak_i, cmpnsation = peak_func(peak_i, next, cmpnsation, count, residual)
+                peak_i, cmpnstion = peak_func(peak_i, next, cmpnstion, count, residual)
                 count = count + 1 if residual else count
 
             output[i] = post_func(peak_i)
@@ -376,21 +378,21 @@ def _make_calc_srs(
 def _absmeth(
     peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
 ) -> tuple[float, float]:
-    return (max(peak_i, abs(next)) if switch else peak_i), 0.0
+    return (max(peak_i, abs(next)) if switch else peak_i), cmpnsation
 
 
 @cuda.jit(device=True, fastmath=True)
 def _possmeth(
     peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
 ) -> tuple[float, float]:
-    return (max(peak_i, next) if switch else peak_i), 0.0
+    return (max(peak_i, next) if switch else peak_i), cmpnsation
 
 
 @cuda.jit(device=True, fastmath=True)
 def _negsmeth(
     peak_i: float, next: float, cmpnsation: float, j: int, switch: bool
 ) -> tuple[float, float]:
-    return (min(peak_i, next) if switch else peak_i), 0.0
+    return (min(peak_i, next) if switch else peak_i), cmpnsation
 
 
 @cuda.jit(device=True, fastmath=True)
@@ -399,6 +401,7 @@ def _meansquaremeth(
 ) -> tuple[float, float]:
     if not switch:
         return peak_i, cmpnsation
+    # running mean-square using Kahan summation
     count = j + 1
     next2 = next * next
     delta = (next2 - peak_i) / count
@@ -449,6 +452,7 @@ def srs(
     sr = sig.dtype.type(sr)
     freq = freq.astype(sig.dtype)
     q = sig.dtype.type(q)
+    zero = sig.dtype.type(0.0)
     one = sig.dtype.type(1.0)
     two_pi = sig.dtype.type(2.0 * pi)
     ab_coeffs = cp.empty((freq.shape[0], 5), sig.dtype)
@@ -456,14 +460,14 @@ def srs(
         warnings.simplefilter("ignore", NumbaPerformanceWarning)
         coeffunc.forall(n_freq)(q, one / sr, two_pi * freq, ab_coeffs)
     if getresp:
-        pv = (freq > 0.0).nonzero()[0]
+        pv = (freq > zero).nonzero()[0]
         minf = freq[pv].min()
         residual_ncols = int(ceil(sr / minf)) if residual else 0
         resp_ncols = sig.shape[0] + residual_ncols
         resp_start = 0 if time in ("primary", "total") else sig.shape[0]
         resp = cp.zeros((freq.shape[0], n_signals, resp_ncols), sig.dtype)
     else:
-        resp_ncols = 4
+        resp_ncols = RESP_BUFFER_SIZE
         resp = cp.empty((freq.shape[0], 1, resp_ncols), sig.dtype)
     output = cp.empty((n_signals, freq.shape[0]), sig.dtype)
     calc_srs = _make_calc_srs(primary, residual, peak, getresp)
