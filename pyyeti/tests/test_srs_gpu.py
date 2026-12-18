@@ -1,9 +1,33 @@
 import math
 import cupy as cp
 import numpy as np
+import numpy.typing as npt
 import pytest
 from pyyeti import srs, srs_gpu
 from pyyeti.tests.test_srs import get_params
+
+
+@pytest.mark.parametrize(
+    ("func", "q", "dT", "wn"),
+    [
+        ("absacce", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
+        ("relacce", 10.0, 0.01, np.array([0.0, 1.0, 1.1, 2.0], "f8")),
+    ],
+)
+def test_coeffs(func: str, q: float, dT: float, wn: npt.NDArray):
+    """Test the filter coefficient functions."""
+    ab_coeff_gpu = cp.empty((wn.shape[0], 5), "f8")
+    wn_cp = cp.asarray(wn, dtype="f4")
+    coeffunc_gpu, coeffunc_cpu = {
+        "absacce": (srs_gpu.absacce, srs.absacce),
+        "relacce": (srs_gpu.relacce, srs.relacce),
+    }[func]
+    coeffunc_gpu(q, dT, wn_cp, ab_coeff_gpu)
+    for i in range(wn.shape[0]):
+        b, a = coeffunc_cpu(q, dT, wn[i])
+        assert math.isclose(a[0], 1.0)
+        np.testing.assert_allclose(ab_coeff_gpu[i, 1:3], a)
+        np.testing.assert_allclose(ab_coeff_gpu[i, 3:5], b)
 
 
 @pytest.mark.parametrize(
