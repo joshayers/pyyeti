@@ -3,7 +3,6 @@ import scipy.linalg as la
 import numpy as np
 from ._base_ode_class import _BaseODE
 
-
 # FIXME: We need the str/repr formatting used in Numpy < 1.14.
 try:
     np.set_printoptions(legacy="1.13")

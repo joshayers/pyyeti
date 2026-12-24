@@ -1,12 +1,12 @@
 import numpy as np
+import pytest
+import scipy.signal as signal
+import scipy.stats as stats
 from scipy.integrate import odeint
 from pyyeti import srs
-import scipy.stats as stats
-import scipy.signal as signal
-import pytest
 
 
-def get_params():
+def get_params(seed: int = None):
     Q = 10
     zeta = 1 / 2 / Q
     freq = np.arange(1, 15, 0.4)
@@ -18,7 +18,8 @@ def get_params():
     w = 2 * np.pi * freq
     B = 2 * zeta * w
     K = w**2
-    zdd = np.random.randn(len(t)) + np.sin(2 * np.pi * freq[j] * t) + 1.15
+    rng = np.random.default_rng(seed=seed)
+    zdd = rng.normal(size=(len(t),)) + np.sin(2 * np.pi * freq[j] * t) + 1.15
     b, a = signal.butter(3, 30 / (sr / 2))
     zdd = signal.filtfilt(b, a, zdd)
     return Q, freq, nfreq, j, k, sr, t, w, B, K, zdd
@@ -1223,7 +1224,7 @@ def test_srs_frf_3():
 
 
 def test_srsmap():
-    from pyyeti import ytools, dsp
+    from pyyeti import dsp, ytools
 
     sig, ts, fs = ytools.gensweep(10, 1, 50, 4)
     sr = 1 / ts[1]
